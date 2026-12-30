@@ -30,6 +30,22 @@ sending the Render credential over cleartext HTTP. The local Vite proxy is a
 development convenience only; set `SENTINELTI_API_KEY` in the Vite server
 process when using it.
 
+## Require tests before production
+
+Both services track `main`. The [GitHub Actions workflow](../.github/workflows/backend-tests.yml)
+runs `pytest` and `frontend` on every push. Keep these job names stable.
+
+- In Render, select **Settings → Auto-Deploy → After CI Checks Pass**.
+  The blueprint sets `autoDeployTrigger: checksPass` for new services too.
+- In Vercel, open **Settings → Build and Deployment → Deployment Checks**.
+  Import both GitHub checks, `pytest` and `frontend`, for **Production**.
+  Vercel can build immediately, but promotion waits for both checks.
+
+After a push, compare the commit SHA in GitHub Actions, Vercel and Render.
+If either job fails, fix it on `main` and check the next run. If promotion
+stalls, verify the required check names and the GitHub integration before
+attempting a manual release. Manual deployments can bypass automatic checks.
+
 ## Abuse controls: public launch gate
 
 The FastAPI rate limiter is process-local and is only a fallback. Render's
