@@ -1,6 +1,6 @@
 # SentinelTI Build Log
 
-This document tracks the step-by-step progress of building SentinelTI, a small threat intelligence aggregation tool.
+This historical log records early development. For current work, see the [roadmap](../ROADMAP.md).
 
 ---
 
@@ -16,7 +16,7 @@ This document tracks the step-by-step progress of building SentinelTI, a small t
 
 **Screenshot**
 
-![alt text](<Screenshot 2026-02-02 234806.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-02 234806.png>)
 ---
 
 ## Day 2 – URLhaus feed ingestion
@@ -34,9 +34,9 @@ This document tracks the step-by-step progress of building SentinelTI, a small t
 
 **Screenshots**
 
-[alt text](<Screenshot 2026-02-02 235031.png>)
+[Build screenshot](<screenshots/Screenshot 2026-02-02 235031.png>)
 
-![alt text](<Screenshot 2026-02-02 235331.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-02 235331.png>)
 
 # Day 3 – Threat Intel + ML URL Classifier
 
@@ -70,11 +70,11 @@ This sets up a clear pipeline: feature extraction → dataset → training → p
   ```bash
   python -c "from sentinelti.ml.features import extract_features; print(extract_features('http://example.com/login?user=1'))"
 
-![alt text](<Screenshot 2026-02-03 125702.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-03 125702.png>)
 
 - Build dummy dataset in dataset.py for demo
 turning the feature dicts into a numeric matrix X and label vector y,
-![alt text](<Screenshot 2026-02-03 132228.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-03 132228.png>)
 
 - Implement the train_url_model
     train_test_split gives a small test set to evaluate the model.
@@ -82,24 +82,24 @@ turning the feature dicts into a numeric matrix X and label vector y,
     classification_report prints precision/recall/F1 for each class so we can see how well the dummy model does.
 
     We save both the model and feature_names so prediction uses the same feature order later.
-![alt text](<Screenshot 2026-02-03 133338.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-03 133338.png>)
 
 - Implement the predict_url
-![alt text](<Screenshot 2026-02-03 133957.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-03 133957.png>)
 
 ---Day 3: Get real dataset + training -> real TI URL classifier
 
 - Added "Malicious and Benign URLS" dataset from Kaggle
-![alt text](<Screenshot 2026-02-04 132347.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-04 132347.png>)
 
 - Added and updated the dataset.py with build_real_dataset function
-![alt text](<Screenshot 2026-02-04 164419.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-04 164419.png>)
 
 - Updated train.py with adding build_real_dataset import and tried changing max_sample limit for troubleshooting
-![alt text](<Screenshot 2026-02-04 164823.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-04 164823.png>)
 
 - Updated predict.py with higher threshold 0.5 -> 0.9
-![alt text](<Screenshot 2026-02-04 164929.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-04 164929.png>)
 
 - Day log:
 We’ve basically taken SentinelTI from “toy ML” to a first real URL classifier. Here’s the short story, in order:
@@ -220,7 +220,7 @@ So, the model is performing very well on that dataset.
 - The helper queries `indicators` for `type='url'` and the `urlhaus` feed, returns a DataFrame with `url` and `label="malicious"`.  
 - Added basic validation: raises an error if no URLhaus indicators are found.
 
-![alt text](<Screenshot 2026-02-05 130003.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-05 130003.png>)
 
 ***
 
@@ -233,7 +233,7 @@ So, the model is performing very well on that dataset.
 - Normalized both sources to a unified schema (`url`, `label`), mapped labels to `0 = benign`, `1 = malicious`.  
 - Reused the existing URL feature extractor to build `X` (feature matrix), `y` (labels), and `feature_names`.
 
-![alt text](<Screenshot 2026-02-05 130053.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-05 130053.png>)
 
 ***
 
@@ -247,7 +247,7 @@ So, the model is performing very well on that dataset.
   - Train logistic regression with `max_iter=1000`.  
   - Print classification report and save model artifact (`url_classifier.joblib` with model + feature names).
 
-![alt text](<Screenshot 2026-02-05 130157.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-05 130157.png>)
 
 ***
 
@@ -259,7 +259,7 @@ So, the model is performing very well on that dataset.
   - Precision, recall, and F1 for both benign and malicious ≈ 0.99.  
   - Overall accuracy ≈ 0.99, confirming the combined dataset and pipeline are working well.
 
-![alt text](<Screenshot 2026-02-05 130157-1.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-05 130157-1.png>)
 
 ***
 
@@ -274,7 +274,7 @@ So, the model is performing very well on that dataset.
   - The model and prediction code are correct.  
   - With the current dataset size and feature set, predictions are generally good but not perfectly calibrated; threshold choice is an explicit trade-off between catching phish and avoiding false positives on some benign big-brand domains.
 
-![alt text](<Screenshot 2026-02-05 130330.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-05 130330.png>)
 
 ***
 
@@ -290,7 +290,7 @@ So, the model is performing very well on that dataset.
 - Repaired Python installation on Windows and ensured system uses Python 3.11.  
 - Recreated clean virtual environment (`.venv`) and reinstalled dependencies from `requirements.txt`.  
 - Verified database initialization and URLhaus ingestion complete successfully.  
-![alt text](<Screenshot 2026-02-08 123523.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-08 123523.png>)
 
 ***
 
@@ -300,7 +300,7 @@ So, the model is performing very well on that dataset.
 - Achieved ~99% accuracy, precision, and recall on a 600‑sample holdout set (balanced benign/malicious).  
 - Saved trained model to `sentinelti/models/url_classifier.joblib`.  
 
-![alt text](<Screenshot 2026-02-08 123623.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-08 123623.png>)
 
 ***
 
@@ -310,7 +310,7 @@ So, the model is performing very well on that dataset.
 - Tested with clearly benign URLs (Google, Microsoft, BBC) and clearly malicious / phishing‑style URLs.  
 - Observed sensible `label` and `prob_malicious` outputs for basic cases.  
 
-![alt text](<Screenshot 2026-02-08 123656.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-08 123656.png>)
 
 ***
 
@@ -325,7 +325,7 @@ So, the model is performing very well on that dataset.
 - Introduced `final_label` (`benign`, `suspicious`, `malicious`) and `risk` (`low`, `medium`, `high`) in CLI output.  
 - Example: `http://update-paypal.com@evil.com/secure` now returns `final_label='suspicious'` with clear reasons.  
 
-![alt text](<Screenshot 2026-02-08 123849.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-08 123849.png>)
 
 ***
 
@@ -371,7 +371,7 @@ Today was focused on turning SentinelTi’s URL scoring into a clean, reusable c
 - Makes results more explainable: we can say *why* a URL looks risky.
 - Keeps heuristic logic isolated and testable, instead of scattering it in the CLI.
 
-![alt text](<Screenshot 2026-02-09 151356.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-09 151356.png>)
 
 ***
 
@@ -404,7 +404,7 @@ Today was focused on turning SentinelTi’s URL scoring into a clean, reusable c
   - Combination and decisions live in `scoring.py`.
 - Makes it easy for the CLI, tests, and future FastAPI API to all use the same scoring logic.
 
-![alt text](<Screenshot 2026-02-09 151758.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-09 151758.png>)
 
 ***
 
@@ -430,7 +430,7 @@ Today was focused on turning SentinelTi’s URL scoring into a clean, reusable c
 - Guarantees that CLI and future API will always use the exact same scoring and heuristics.
 - Simplifies future changes: tuning thresholds or adding new heuristics only requires updating `heuristics.py` / `scoring.py`, not the CLI.
 
-![alt text](<Screenshot 2026-02-09 151954.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-09 151954.png>)
 
 ***
 
@@ -455,7 +455,7 @@ Today was focused on turning SentinelTi’s URL scoring into a clean, reusable c
 - Aligns with how the future FastAPI endpoints will behave (they will also speak JSON).
 - Improves usability when inspecting results manually (`--json-pretty` is much easier to read).
 
-![alt text](<Screenshot 2026-02-09 152100.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-09 152100.png>)
 ***
 
 ### 5. Added a basic unit test for the enriched scoring
@@ -474,7 +474,7 @@ Today was focused on turning SentinelTi’s URL scoring into a clean, reusable c
 - Gives an early warning if the structure of the enriched result changes unexpectedly.
 - Helps keep the public output contract stable as the project grows.
 
-![alt text](<Screenshot 2026-02-09 152409.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-09 152409.png>)
 
 ***
 
@@ -514,7 +514,7 @@ Overall, today’s work:
   - Bulk testing against new datasets.
   - Easy input/output for scripts and other tooling.
 
-![alt text](<Screenshot 2026-02-11 101247.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-11 101247.png>)
 
 ***
 
@@ -551,7 +551,7 @@ Overall, today’s work:
   - Obvious phishing constructs.
 - Serves as a stable reference set to catch regressions as you tweak heuristics or retrain the model.
 
-![alt text](<Screenshot 2026-02-11 101753.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-11 101753.png>)
 
 ***
 
@@ -603,7 +603,7 @@ Overall, today’s work:
 - Acts as a regression test:
   - After changing heuristics or thresholds, you can re‑run and see if behavior improved or got worse on this curated set.
 
-![alt text](<Screenshot 2026-02-11 101850.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-11 101850.png>)
 
 ***
 
@@ -626,7 +626,7 @@ Overall, today’s work:
 - Moves SentinelTi away from arbitrary rules toward **data‑informed thresholds**.
 - Helps align the final labels with what you, as the tool author, consider reasonable behavior on realistic URLs.
 
-![alt text](<Screenshot 2026-02-11 101938.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-11 101938.png>)
 
 ## Progress log – 2026‑02‑11
 
@@ -648,7 +648,7 @@ Today’s work focused on adding a real HTTP API on top of SentinelTi so other t
 - Makes SentinelTi ready to run as a web service, not just a CLI tool.
 - Ensures any future deployment (Render, Fly.io, etc.) can install the same dependencies.
 
-![alt text](<Screenshot 2026-02-11 232954.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-11 232954.png>)
 
 ***
 
@@ -678,7 +678,7 @@ Today’s work focused on adding a real HTTP API on top of SentinelTi so other t
 - The FastAPI app is the core of the HTTP API, describing available endpoints and metadata.
 - Pydantic models give a clear, validated schema for incoming JSON requests and power the automatic docs.
 
-![alt text](<Screenshot 2026-02-11 233029.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-11 233029.png>)
 
 ***
 
@@ -699,7 +699,7 @@ Today’s work focused on adding a real HTTP API on top of SentinelTi so other t
 - Provides a quick way to verify the API is running and reachable.
 - Useful for future monitoring and deployment checks (load balancers, uptime checks, etc.).
 
-![alt text](<Screenshot 2026-02-11 233224.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-11 233224.png>)
 
 ***
 
@@ -737,7 +737,7 @@ Today’s work focused on adding a real HTTP API on top of SentinelTi so other t
 - Exposes the core SentinelTi scoring function as a web API for any client (browser, tools, future UI).
 - Keeps a single source of truth for scoring logic (`enrich_score`), shared between CLI and API.
 
-![alt text](<Screenshot 2026-02-11 233337.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-11 233337.png>)
 
 ***
 
@@ -771,7 +771,7 @@ Today’s work focused on adding a real HTTP API on top of SentinelTi so other t
 - Makes it easy to score multiple URLs in one request, which is useful for browser extensions, log pipelines, or small tools.
 - Mirrors the batch behavior of your CLI `score-file` command, but over HTTP.
 
-![alt text](<Screenshot 2026-02-11 233605.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-11 233605.png>)
 
 ***
 
@@ -801,14 +801,14 @@ Wired the “malicious and benign URLs” Kaggle dataset into the ML pipeline as
 
 Verified label distribution: benign = 345,738, malicious = 104,438.​
 
-![alt text](<Screenshot 2026-02-12 145343.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-12 145343.png>)
 
 2) Dataset loading and sanitization (dataset.py)
 Implemented build_real_dataset and build_urlhaus_plus_benign_dataset to load arbitrary CSV paths instead of hardcoded filenames.​
 
 Added a small URL validation step to drop malformed URLs before feature extraction; training run dropped 1 invalid URL out of ~450k rows.​​
 
-![alt text](<Screenshot 2026-02-12 145531.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-12 145531.png>)
 
 3) Training pipeline refactor (train.py)
 Refactored training code to use a shared load_dataset_for_training helper that supports:
@@ -821,7 +821,7 @@ Dummy URLs (for quick tests).
 
 Cleaned up train_url_model to remove hardcoded paths and rely on csv_path for both Kaggle and URLHaus modes.​
 
-![alt text](<Screenshot 2026-02-12 145721.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-12 145721.png>)
 
 4) Logistic regression baseline training
 Trained a logistic regression classifier on Kaggle data (≈450k rows) using engineered URL features.
@@ -834,7 +834,7 @@ Malicious: precision 0.97, recall 0.81.
 
 Overall accuracy: 0.95.​
 
-![alt text](<Screenshot 2026-02-12 150651.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-12 150651.png>)
 
 5) XGBoost model integration and training
 Added XGBoost dependency and integrated XGBClassifier into train.py as train_url_model_xgb using the same features and dataset loader.​​
@@ -851,7 +851,7 @@ Overall accuracy: 0.95.
 
 Saved the new model artifact to sentinelti/models/url_classifier.joblib, compatible with existing prediction code.
 
-![alt text](<Screenshot 2026-02-12 151006.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-12 151006.png>)
 
 6) CLI UX improvements for training
 Added argparse CLI interface to train.py with:
@@ -884,7 +884,7 @@ malicious -> malicious: 15
 
 malicious -> suspicious: 7
 
-![alt text](<Screenshot 2026-02-13 234541.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-13 234541.png>)
 
 2) Scoring logic tuning (scoring.py)
 Updated enrich_score to refine final_label / risk based on:
@@ -907,7 +907,7 @@ For base hosts in TRUSTED_DOMAINS with p < 0.90 and h < 2.0, force final_label =
 
 Hostname extracted via urllib.parse.urlparse(url).hostname.​​
 
-![alt text](<Screenshot 2026-02-13 234700.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-13 234700.png>)
 
 3) Training pipeline review and metrics logging (train.py)
 Clarified and documented the training pipeline:
@@ -940,7 +940,7 @@ Updated metrics filenames to include model and source, e.g.:
 
 url_model_xgb_kaggle_<timestamp>.json.
 
-![alt text](<Screenshot 2026-02-13 234726.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-13 234726.png>)
 
 --- progress log (Feb 14, 2026)
 Enriched URLHaus dataset and verified training
@@ -952,7 +952,7 @@ Verified that the combined URLHaus + Kaggle dataset trains cleanly and produces 
 
 Ran manual checks on example URLs to confirm the model’s behavior matches expectations (e.g., clear phishing patterns are flagged as malicious or suspicious).
 
-![alt text](<Screenshot 2026-02-15 182641.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-15 182641.png>)
 
 Added header‑based API key auth to scoring endpoints
 Commit: Add header-based API key auth to scoring endpoints
@@ -963,7 +963,7 @@ Protected /score-url and /score-urls behind this API key dependency, while keepi
 
 Manually tested the endpoints with and without the header to confirm that unauthorized requests receive 401 and valid requests go through as expected.
 
-![alt text](<Screenshot 2026-02-15 182805.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-15 182805.png>)
 
 Added typed response models for scoring
 Commit: Add typed response model for scoring endpoints
@@ -974,7 +974,7 @@ Updated /score-url and /score-urls to return data that conforms to these models 
 
 Added schema_version = "1.0" and a meta block (e.g. model name/source) to make the API response contract explicit and versionable going forward.
 
-![alt text](<Screenshot 2026-02-15 182906.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-15 182906.png>)
 
 --- Progress Log (2026-02-15)
 
@@ -990,7 +990,7 @@ On allowed requests, the service sets X-RateLimit-Limit, X-RateLimit-Remaining, 
 
 This helps prevent abuse and gives consumers clear feedback on how close they are to the limit.
 
-![alt text](<Screenshot 2026-02-15 224129.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-15 224129.png>)
 
 Added request logging middleware with timing
 
@@ -1002,7 +1002,7 @@ The logs now follow a consistent format, for example:
 
 This provides better observability for performance and debugging, especially useful when monitoring latency for the scoring endpoints over time.
 
-![alt text](<Screenshot 2026-02-15 224208.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-15 224208.png>)
 
 Added CORS middleware to allow frontend access from localhost origins
 
@@ -1012,7 +1012,7 @@ Allowed origins currently include http://localhost and http://localhost:3000, wi
 
 This change keeps existing local tools (curl, Swagger UI) working as before while making the service ready to plug into a browser-based UI.
 
-![alt text](<Screenshot 2026-02-15 224417.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-15 224417.png>)
 
 SentinelTi – Progress Log (Feb 16, 2026)
 
@@ -1034,7 +1034,7 @@ Extended the Pydantic request models for /score-url and /score-urls with JSON sc
 
 This makes the autogenerated FastAPI docs more intuitive by pre-populating realistic example payloads that users can try directly from /docs.
 
-![alt text](<Screenshot 2026-02-17 094719.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-17 094719.png>)
 
 --- Progress log: 02/17/2026
 
@@ -1042,7 +1042,7 @@ This makes the autogenerated FastAPI docs more intuitive by pre-populating reali
    - Added a top-of-file docstring in `heuristics.py` describing the purpose of the heuristic URL analysis and clearly stating it is a lightweight signal layer that enriches the ML model, not a full detection engine.  
    - Captured known limitations in a structured comment block (typosquatting/IDN, open redirects, malware downloads, internal IPs, deep SSO paths, and limited brand impersonation scope).  
 
-  ![alt text](<Screenshot 2026-02-17 133524.png>)
+  ![Build screenshot](<screenshots/Screenshot 2026-02-17 133524.png>)
 
 
 2. Implemented IDN (Punycode) and leetspeak brand heuristics  
@@ -1051,7 +1051,7 @@ This makes the autogenerated FastAPI docs more intuitive by pre-populating reali
    - Updated the brand impersonation heuristic to match `BRAND_TOKENS` against the normalized hostname while still using the original host/path/query to look for phishing keywords.  
    - Verified via manual eval that Punycode lookalikes (e.g., `xn--pple-43d.com`) and leetspeak typo domains (e.g., `paypa1-secure.com`, `micr0soft-account.com`) are now scored at least “suspicious” and include clear brand-impersonation reasons.  
 
-  ![alt text](<Screenshot 2026-02-17 133613.png>)
+  ![Build screenshot](<screenshots/Screenshot 2026-02-17 133613.png>)
 
 3. Expanded manual evaluation dataset for URL heuristics  
    - Added new rows to `manual_eval_urls.csv` for:  
@@ -1068,7 +1068,7 @@ This makes the autogenerated FastAPI docs more intuitive by pre-populating reali
    - Cleaned up an extra, incorrectly defined test stub so the test suite remains clear and maintainable.  
    - Confirmed the full test suite passes after adjusting expectations to match the actual v1 behavior of the heuristics.  
 
-  ![alt text](<Screenshot 2026-02-17 133701.png>)
+  ![Build screenshot](<screenshots/Screenshot 2026-02-17 133701.png>)
 
 5. Overall impact  
    - Heuristic layer now explicitly handles two previously known gaps: IDN/Punycode lookalikes and simple leetspeak brand typos, improving coverage of common phishing domain tricks without significantly increasing noise on legitimate URLs.  
@@ -1085,7 +1085,7 @@ Expanded the heuristic module to cover additional phishing and malware indicator
 
 These changes collectively strengthened coverage for brand‑related phishing, payload delivery, and redirect abuse.  
 
-![alt text](<Screenshot 2026-02-19 092855.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-19 092855.png>)
 
 2) **Manual evaluation and dataset expansion (manual_eval.py / manual_eval_urls.csv)**  
 Extended the manual evaluation dataset to include new typosquatted, IDN, executable, and open‑redirect examples. Confirmed expected heuristic coverage through enrich_score output and confusion summaries.  
@@ -1107,14 +1107,14 @@ Created and refined behavioral regression tests to lock in heuristic expectation
 Tests confirm that brand impersonations, executable URLs, and redirect‑like parameters always return “suspicious” or “malicious.”  
 Regression runs were executed successfully with all new heuristics passing.  
 
-![alt text](<Screenshot 2026-02-19 092940.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-19 092940.png>)
 
 4) **Documentation and code organization updates**  
 - Added detailed top‑of‑file docstring for `heuristics.py` describing purpose, approach, and limitations.  
 - Included a “Current limitations of heuristic‑based URL analysis (v1)” block outlining remaining gaps to guide future improvements.  
 - Cleaned up imports, reused `base_domain` computation across sections, and improved inline comments for clarity.  
 
-![alt text](<Screenshot 2026-02-19 093017.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-19 093017.png>)
 
 **SentinelTi – Work Session Log (2026‑02‑19)**  
 
@@ -1124,7 +1124,7 @@ Regression runs were executed successfully with all new heuristics passing.
 - Added `test_private_or_local_ip_urls_are_not_benign` to ensure private/local IP URLs never regress to plain benign.  
 - Updated `manual_eval_urls.csv` with gray‑labeled private IP examples for manual verification.  
 
-![alt text](<Screenshot 2026-02-19 112355.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-19 112355.png>)
 
 2) **Improved open‑redirect detection (encoded and additional params)**  
 - Extended open‑redirect heuristic to repeatedly decode parameter values (up to two rounds) and detect nested `http://` or `https://` URLs even when URL‑encoded (e.g. `url=http%3A%2F%2Fevil.com`).  
@@ -1132,7 +1132,7 @@ Regression runs were executed successfully with all new heuristics passing.
 - Increased the heuristic score for detected nested URLs so such URLs are always at least suspicious under current scoring rules.  
 - Re‑enabled and passed the encoded and `target=` cases in `test_open_redirect_style_urls_are_not_benign`.  
 
-![alt text](<Screenshot 2026-02-19 112506.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-19 112506.png>)
 
 3) **Fragment‑based nested URL detection**  
 - Added logic to inspect the URL fragment (`#...`) and flag cases where it contains a nested `http://` or `https://` URL (e.g. `login#https://evil.com`).  
@@ -1140,7 +1140,7 @@ Regression runs were executed successfully with all new heuristics passing.
 - Verified behavior against existing manual eval examples that include nested URLs in fragments.  
 Screenshots: [fragment heuristic snippet ____], [manual_eval example with fragment ____].  
 
-![alt text](<Screenshot 2026-02-19 112610.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-19 112610.png>)
 
 ***
 
@@ -1163,7 +1163,7 @@ Screenshots: [fragment heuristic snippet ____], [manual_eval example with fragme
 - Internal/private URLs (e.g., `127.0.0.1`, `10.x.x.x`, `192.168.x.x`, `localhost`) now reliably avoid a benign label due to internal exposure/SSRF risk.  
 - Reserved ranges (e.g., `192.0.2.x`, `203.0.113.x`) and public raw IPs now clearly contribute to risk without being misidentified as private.  
 
-![alt text](<Screenshot 2026-02-24 222204.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-24 222204.png>)
 
 ***
 
@@ -1183,7 +1183,7 @@ Screenshots: [fragment heuristic snippet ____], [manual_eval example with fragme
 - Keeps strong hits for URLs like `paypal.com.verify-update.info`, `update-appleid.example.info`, `confirm-amazon-order.example.site`.  
 - Reduces false positives where a brand word appears in the registered domain or TLD but is not used as an impersonated subdomain.
 
-![alt text](<Screenshot 2026-02-24 222305.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-24 222305.png>)
 
 ***
 
@@ -1204,7 +1204,7 @@ Screenshots: [fragment heuristic snippet ____], [manual_eval example with fragme
 - URLs such as `http://micr0soft-account.com/recover` no longer end up benign; they are at least **suspicious**.  
 - Other brand recovery/ reset flows on non-trusted, suspicious-looking domains get a small but meaningful risk bump.
 
-![alt text](<Screenshot 2026-02-24 222338.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-24 222338.png>)
 
 ***
 
@@ -1222,7 +1222,7 @@ Screenshots: [fragment heuristic snippet ____], [manual_eval example with fragme
 - Legitimate SSO/OAuth URLs such as `https://auth.example.com/oauth2/authorize?...redirect_uri=...` now remain **benign** under normal conditions.  
 - Non-SSO pages with nested URLs (e.g., open redirects, tracker/callback links) remain clearly **suspicious**.
 
-![alt text](<Screenshot 2026-02-24 222510.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-24 222510.png>)
 
 ***
 
@@ -1240,7 +1240,7 @@ Screenshots: [fragment heuristic snippet ____], [manual_eval example with fragme
 - Brand impersonation, nested URL, and IP handling tests in `tests/test_manual_eval_behavior.py` now pass after adjustments.  
 - Internal/private IP URLs, reserved IP URLs, legit SSO URLs, and Microsoft-typo recovery URLs now align with their expected labels in tests.
 
-![alt text](<Screenshot 2026-02-24 222604.png>)
+![Build screenshot](<screenshots/Screenshot 2026-02-24 222604.png>)
 
 ***
 
@@ -1274,7 +1274,7 @@ Here’s a concise, human-style progress log for today, with placeholders where 
 - Limited the rule to non‑trusted base domains so legit Microsoft infrastructure is not penalized.  
 - Improved the reason text to clearly call out Microsoft 365 credential phishing patterns.
 
-![alt text](<Screenshot 2026-03-01 232357.png>)
+![Build screenshot](<screenshots/Screenshot 2026-03-01 232357.png>)
 
 ***
 
@@ -1285,7 +1285,7 @@ Here’s a concise, human-style progress log for today, with placeholders where 
 - Marked loopback and private IPs as internal, with explicit reasons about internal exposure and local-only services.  
 - Added more precise wording for reserved/documentation ranges and public raw IPs, aligning behavior with your documented limitations around IP/infrastructure scope.
 
-![alt text](<Screenshot 2026-03-01 232435.png>)
+![Build screenshot](<screenshots/Screenshot 2026-03-01 232435.png>)
 
 ***
 
@@ -1297,7 +1297,7 @@ Here’s a concise, human-style progress log for today, with placeholders where 
   - Documentation-only IP ranges (RFC 5737) get some heuristic signal instead of being treated as obviously safe.  
 - Strengthened confidence that internal-looking and test-net IPs are handled consistently going forward.
 
-![alt text](<Screenshot 2026-03-01 232530.png>)
+![Build screenshot](<screenshots/Screenshot 2026-03-01 232530.png>)
 
 ***
 
@@ -1307,7 +1307,7 @@ Here’s a concise, human-style progress log for today, with placeholders where 
 - Added a focused test that sends a URL with a bare public IP host and asserts that a raw-IP-related heuristic reason is attached.  
 - Ensured that using a direct public IP is always visible in the explanation layer, reflecting how bare IP infrastructure is often used in malicious hosting.
 
-![alt text](<Screenshot 2026-03-01 232610.png>)
+![Build screenshot](<screenshots/Screenshot 2026-03-01 232610.png>)
 
 ***
 
@@ -1323,7 +1323,7 @@ Here’s a concise, human-style progress log for today, with placeholders where 
 - Extended the enriched result to include an `infrastructure` section with fields for `ip`, `ip_class`, `is_internal`, `tld`, `asn`, and `reputation`.  
 - Wired `is_internal` and `tld` through from heuristic features, leaving the other fields as placeholders for future infrastructure work.  
 
-![alt text](<Screenshot 2026-03-02 185051.png>)
+![Build screenshot](<screenshots/Screenshot 2026-03-02 185051.png>)
 
 ***
 
@@ -1331,7 +1331,7 @@ Here’s a concise, human-style progress log for today, with placeholders where 
 - Created a small helper function to resolve hostnames to IPv4 addresses in a best‑effort, failure‑tolerant way.  
 - Added tests that monkeypatch the underlying resolution call to verify both success and failure paths without relying on real DNS.  
 
-![alt text](<Screenshot 2026-03-02 185202.png>)
+![Build screenshot](<screenshots/Screenshot 2026-03-02 185202.png>)
 
 ***
 
@@ -2364,3 +2364,8 @@ We will not bundle unrelated scoring, authentication, or infrastructure refactor
 Write the baseline and acceptance checklist, then choose a practical collection source for the missing benign groups.
 
 We already have enough code inspection for that. The next milestone is better data—not another refactor.
+
+## Additional screenshots
+
+- [Screenshot 2026-02-09 152042](<screenshots/Screenshot 2026-02-09 152042.png>)
+- [Screenshot 2026-02-11 101357](<screenshots/Screenshot 2026-02-11 101357.png>)

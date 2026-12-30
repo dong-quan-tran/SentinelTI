@@ -1,17 +1,10 @@
 # SentinelTI
 
-SentinelTI is a full-stack URL threat-scoring platform that combines machine learning, deterministic heuristic analysis, and threat-intelligence ingestion to classify URLs as **benign**, **suspicious**, or **malicious**.
+SentinelTI checks a URL for signs of phishing and other threats. It combines a machine learning score with URL rules and infrastructure checks, then explains the verdict and suggests what to do next.
 
-It provides:
+[Quick start](#quick-start) · [Frontend](#frontend) · [CLI](#cli-usage) · [API](#http-api) · [Documentation](docs/README.md) · [Improvement plan](docs/ROADMAP.md)
 
-- A Python CLI for ingestion and scoring workflows
-- A FastAPI REST API with authentication, rate limiting, structured responses, and OpenAPI documentation
-- A React frontend for interactive URL investigation
-- XGBoost-based URL classification with deterministic heuristic and infrastructure enrichment
-- SQLite-backed URLhaus threat-intelligence storage
-- Human-readable deterministic explanations and optional AI-assisted summaries
-
-The deterministic scoring pipeline remains the source of truth. Optional AI summaries are advisory only and cannot modify the model score, threshold, final label, or risk level.
+A **benign** verdict means the checks found little cause for concern. It cannot guarantee a page is safe. Optional AI summaries explain the result without changing it.
 
 ## Highlights
 
@@ -20,7 +13,7 @@ The deterministic scoring pipeline remains the source of truth. Optional AI summ
 - **Training scale:** Evaluated Logistic Regression, XGBoost, and LightGBM using **450,175 labeled URLs** across training and held-out evaluation sets.
 - **Scoring performance:** A 500-iteration warmed benchmark measured **0.9 ms median** and **1.0 ms p95** core-scoring latency, sustaining **1,110 URLs/second**.
 - **End-to-end enrichment:** The complete deterministic path—including DNS resolution, local IP reputation checks, risk fusion, and explanation generation—measured **104.2 ms median** and **123.6 ms p95** latency.
-- **Reliability:** Includes **574 backend tests** across API, ML, scoring, CLI, AI-service, and model-metadata behavior, plus frontend linting, tests, and production builds in CI.
+- [Continuous integration](.github/workflows/backend-tests.yml) runs the backend suite, frontend lint, tests and production build on pushes and pull requests.
 
 ## Architecture
 
@@ -205,6 +198,14 @@ JSON output:
 ```bash
 python -m sentinelti.cli score-urls "https://example.com" "http://192.168.0.1/login" --json
 python -m sentinelti.cli score-urls "https://example.com" "http://192.168.0.1/login" --json-pretty
+```
+
+### Score a file
+
+Try the [sample file](examples/urls.txt) from the repository root. Text files take one URL per line. CSV files use a column named `url` by default.
+
+```bash
+python -m sentinelti.cli score-file examples/urls.txt --output-format json --json-pretty
 ```
 
 The CLI and HTTP API share the same scoring pipeline to keep classifications and explanations consistent across interfaces.
@@ -601,13 +602,23 @@ End-to-end enrichment is network-sensitive because hostname resolution is includ
 
 ## Testing
 
-Run the full test suite:
+Run the backend suite from the repository root.
 
 ```bash
 python -m pytest
 ```
 
-Run focused test modules:
+Run frontend checks in a separate shell from the repository root.
+
+```bash
+cd sentinelti/frontend
+npm ci
+npm run lint
+npm run test -- --run
+npm run build
+```
+
+Run focused backend tests from the repository root.
 
 ```bash
 python -m pytest tests/test_api.py -q
@@ -622,86 +633,21 @@ The test suite covers API routes, authentication, rate limiting, CLI behavior, f
 
 ## Project structure
 
-```text
-SentinelTI/
-├── sentinelti/
-│   ├── api/
-│   │   ├── app.py
-│   │   ├── dependencies.py
-│   │   ├── routes.py
-│   │   └── schemas.py
-│   ├── enrich/
-│   ├── feeds/
-│   │   └── urlhaus.py
-│   ├── frontend/
-│   ├── ml/
-│   │   ├── dataset.py
-│   │   ├── evaluate_models.py
-│   │   ├── features.py
-│   │   ├── predict.py
-│   │   ├── threshold_analysis.py
-│   │   └── train.py
-│   ├── models/
-│   ├── services/
-│   │   ├── ai_explanations.py
-│   │   ├── ai_score_service.py
-│   │   ├── model_metadata.py
-│   │   └── scoring_service.py
-│   ├── cli.py
-│   ├── db.py
-│   ├── heuristics.py
-│   ├── homoglyphs.py
-│   ├── reputation.py
-│   ├── resolution.py
-│   └── scoring.py
-├── scripts/
-│   ├── __init__.py
-│   └── benchmark_scoring.py
-├── tests/
-├── docs/
-│   └── model_metrics/
-├── data/
-├── requirements.txt
-└── README.md
-```
-
-### Key modules
-
-- `sentinelti/api/app.py` — FastAPI application setup, middleware, exception handlers, and frontend mounting
-- `sentinelti/api/routes.py` — HTTP routes for health, scoring, model metadata, and AI-assisted explanations
-- `sentinelti/api/schemas.py` — Pydantic request/response models and OpenAPI documentation
-- `sentinelti/api/dependencies.py` — API-key authentication and request rate limiting
-- `sentinelti/cli.py` — CLI entry point for database, ingestion, and scoring workflows
-- `sentinelti/db.py` — SQLite initialization and connection handling
-- `sentinelti/heuristics.py` — deterministic URL heuristics and feature-oriented evidence
-- `sentinelti/homoglyphs.py` — look-alike and brand-impersonation signal handling
-- `sentinelti/reputation.py` — local IP reputation lookup behavior
-- `sentinelti/resolution.py` — hostname-resolution helpers
-- `sentinelti/scoring.py` — central ML, heuristic, infrastructure, risk, and explanation enrichment
-- `sentinelti/ml/` — URL feature extraction, training, model comparison, prediction, and threshold analysis
-- `sentinelti/services/model_metadata.py` — metadata normalization and API response shaping
-- `sentinelti/services/ai_explanations.py` — AI-provider abstraction, prompts, and response validation
-- `sentinelti/services/ai_score_service.py` — deterministic scoring and optional AI explanation orchestration
-- `sentinelti/feeds/urlhaus.py` — URLhaus ingestion helpers
-- `scripts/benchmark_scoring.py` — reproducible deterministic scoring benchmark with latency and throughput reporting
-- `tests/` — Pytest suite
-- `docs/model_metrics/` — persisted model-comparison, threshold-analysis, and benchmark results
+| Path | Contents |
+| --- | --- |
+| [sentinelti/](sentinelti/) | Python CLI, scoring rules, enrichment and feed ingestion |
+| [sentinelti/api/](sentinelti/api/) and [services/](sentinelti/services/) | FastAPI routes and shared application logic |
+| [sentinelti/frontend/](sentinelti/frontend/) | React application and API gateway |
+| [sentinelti/ml/](sentinelti/ml/) and [models/](sentinelti/models/) | Training, prediction and saved models |
+| [data/](data/) and [examples/](examples/) | Evaluation and training data, plus a small CLI example |
+| [tests/](tests/) and [scripts/](scripts/) | Backend tests and benchmarks |
+| [docs/](docs/README.md) | Guides, evaluation reports, roadmap and build history |
 
 ## Future improvements
 
-The core CLI, API, and frontend are implemented, but anonymous public deployment
-is not launch-ready until the edge abuse controls in the deployment guide have
-been configured and verified. Future iterations may explore:
+The [accuracy and usability roadmap](docs/ROADMAP.md) starts with keeping AI summaries tied to the right scan, improving verdict explanations and measuring false alarms on new domains.
 
-- Probability calibration and validation-derived threshold selection
-- Additional URL, host, DNS, and reputation features
-- Expanded threat-intelligence providers and external reputation sources
-- Optional asynchronous enrichment and DNS caching for higher batch throughput
-- CI-based linting, coverage reporting, and automated benchmark tracking
-- Enhanced frontend investigation workflows
-- Additional AI-provider adapters and provider-health checks
-
-These items are future enhancements, not prerequisites for the current release.
+Before enabling anonymous public access, configure and verify the [deployment controls](docs/VERCEL_RENDER_DEPLOYMENT.md#pre-launch-verification).
 
 ## Author
 
