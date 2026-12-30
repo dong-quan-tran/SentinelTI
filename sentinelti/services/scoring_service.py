@@ -1,10 +1,27 @@
 from __future__ import annotations
 
+import hashlib
+import json
 from typing import Any, Dict
 
 from sentinelti import scoring
 from sentinelti.ml import predict
 from sentinelti.services import model_metadata
+
+
+def score_fingerprint(result: Dict[str, Any]) -> str:
+    """Identify the evidence used for advice without retaining scan history."""
+    evidence = {
+        key: result.get(key)
+        for key in (
+            "url", "label", "prob_malicious", "threshold", "heuristic",
+            "final_label", "risk", "reasons", "explanation",
+        )
+    }
+    metadata = result.get("model_meta") or {}
+    evidence["recommended_threshold"] = metadata.get("recommended_threshold")
+    encoded = json.dumps(evidence, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(encoded.encode("utf-8")).hexdigest()
 
 
 def build_model_meta_response() -> Dict[str, Any]:
@@ -18,6 +35,7 @@ def build_score_response(url: str) -> Dict[str, Any]:
 
     return {
         "schema_version": "1.2",
+        "score_fingerprint": score_fingerprint(result),
         "url": result["url"],
         "label": result["label"],
         "prob_malicious": result["prob_malicious"],

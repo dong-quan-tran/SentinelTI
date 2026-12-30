@@ -1,6 +1,6 @@
 # Improving SentinelTI’s accuracy and usability
 
-**Status: planned.** The first change is to prevent a delayed AI response from showing advice for the wrong URL. The model stays unchanged while we build stronger evaluation evidence.
+**Status: step 1 implemented and tested locally.** Next, make the verdict easier to act on. The model stays unchanged while we build stronger evaluation evidence.
 
 [Documentation](README.md) · [Model acceptance policy](model_metrics/model_acceptance.md) · [Deployment checklist](VERCEL_RENDER_DEPLOYMENT.md)
 
@@ -18,13 +18,11 @@ The audit used [revision 94f4afd](https://github.com/dong-quan-tran/SentinelTI/t
 
 ## 1. Keep advice attached to the right scan
 
-**First change** · [App.jsx](../sentinelti/frontend/src/App.jsx) and [component tests](../sentinelti/frontend/src/App.test.jsx)
+- [x] [React tests](../sentinelti/frontend/src/App.test.jsx) cover late success, failure, loading state and repeated scans of the same URL.
+- [x] [Each scan](../sentinelti/frontend/src/App.jsx) has a unique cancellation signal. A new scan cancels the previous requests and ignores late updates.
+- [x] The frontend sends the original evidence fingerprint. The [AI service](../sentinelti/services/ai_score_service.py) scores again and rejects mismatches before generating advice. [API tests](../tests/test_api_ai.py) cover changed URLs, DNS and scores.
 
-- [ ] Add a regression test that starts summary A, finishes scan B, then resolves A. Repeat with a rejected request and with the same URL scanned twice.
-- [ ] Assign an ID to each scan. Cancel obsolete requests and ignore late success, error and loading updates. Keep the current scan usable while an earlier request finishes.
-- [ ] Review the [AI service](../sentinelti/services/ai_score_service.py), which scores again. Bind each summary to the original server-side result or reject a mismatch. Define expiration and avoid storing sensitive URL values unnecessarily.
-
-**Done when** the second result never displays the first summary, error or loading state, even with responses arriving out of order. A failed summary must leave the current verdict and guidance available.
+The browser discards the scan on replacement or unmount. The server retains no scan record for this check. It verifies current evidence on every request, so no server-side expiration timer is needed. See the [API contract](../README.md#ai-endpoint).
 
 ## 2. Make the verdict easier to act on
 

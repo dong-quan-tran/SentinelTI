@@ -29,6 +29,7 @@ from .schemas import (
 from ..services import ai_explanations
 from ..services.ai_score_service import (
     AIEndpointDisabledError,
+    ScoreChangedError,
     build_ai_explanation_response,
 )
 from ..services.scoring_service import (
@@ -280,6 +281,10 @@ async def ai_models():
             "model": UnauthorizedErrorResponse,
             "description": "Missing or invalid API key.",
         },
+        409: {
+            "model": ScoringErrorResponse,
+            "description": "Scan evidence changed. Run a new scan before retrying.",
+        },
         422: {
             "model": ScoringErrorResponse,
             "description": (
@@ -330,8 +335,15 @@ async def ai_explain_score(
         )
 
     try:
-        result = build_ai_explanation_response(body.url, ai_model=body.ai_model)
+        result = build_ai_explanation_response(
+            body.url, ai_model=body.ai_model, expected_fingerprint=body.expected_fingerprint
+        )
         return _build_ai_explain_public_response(result)
+    except ScoreChangedError as exc:
+        return JSONResponse(
+            status_code=status.HTTP_409_CONFLICT,
+            content={"detail": str(exc), "error_type": "score_changed"},
+        )
     except AIEndpointDisabledError as exc:
         return JSONResponse(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,

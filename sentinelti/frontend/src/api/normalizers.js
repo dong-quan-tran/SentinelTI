@@ -112,6 +112,7 @@ export function normalizeScoreResponse(value) {
 
   return {
     schema_version: toStringOrNull(payload.schema_version) || "1.2",
+    score_fingerprint: toStringOrNull(payload.score_fingerprint),
     url: toStringOrNull(payload.url) || "",
     label: toNumberOrNull(payload.label) ?? 0,
     prob_malicious: toNumberOrNull(payload.prob_malicious) ?? 0,

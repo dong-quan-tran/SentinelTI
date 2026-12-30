@@ -31,6 +31,10 @@ function normalizeAIError(error) {
   const errorType = String(error?.errorType || "").toLowerCase().trim();
   const detail = String(error?.detail || error?.message || "").trim();
 
+  if (errorType === "score_changed") {
+    return error;
+  }
+
   if (errorType === "ai_disabled") {
     return new Error(
       "AI summary is currently unavailable. Your deterministic verdict is still valid."
@@ -52,11 +56,12 @@ function normalizeAIError(error) {
   );
 }
 
-export async function fetchAIExplanation(url) {
+export async function fetchAIExplanation(url, { signal, fingerprint } = {}) {
   try {
     const response = await apiRequest("/ai-explain-score", {
       method: "POST",
-      body: JSON.stringify({ url }),
+      signal,
+      body: JSON.stringify({ url, expected_fingerprint: fingerprint }),
     });
 
     return normalizeAIExplainResponse(response);

@@ -134,6 +134,10 @@ class ModelInfoResponse(BaseModel):
 
 
 class ScoreResponse(BaseModel):
+    score_fingerprint: str = Field(
+        pattern=r"^[0-9a-f]{64}$",
+        description="Evidence fingerprint for a subsequent AI summary request.",
+    )
     schema_version: Literal["1.2"] = "1.2"
     url: str
     label: int
@@ -244,6 +248,11 @@ class AIRewriteExplanation(BaseModel):
 
 
 class AIExplainScoreRequest(BaseModel):
+    expected_fingerprint: str | None = Field(
+        default=None,
+        pattern=r"^[0-9a-f]{64}$",
+        description="If supplied, reject changes since the original score before generating a summary.",
+    )
     url: URLString = Field(
         ...,
         examples=["https://example.com"],

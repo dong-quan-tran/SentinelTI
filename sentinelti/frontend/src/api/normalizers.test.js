@@ -4,6 +4,7 @@ import { normalizeScoreResponse } from "./normalizers";
 const validResponse = {
   url: "https://example.com",
   label: 0,
+  score_fingerprint: "b".repeat(64),
   prob_malicious: 0.08,
   final_label: "benign",
   risk: "low",
@@ -19,7 +20,7 @@ const validResponse = {
 
 describe("normalizeScoreResponse", () => {
   it("accepts a valid scoring response", () => {
-    expect(normalizeScoreResponse(validResponse).final_label).toBe("benign");
+    expect(normalizeScoreResponse(validResponse)).toMatchObject(validResponse);
   });
 
   it.each([

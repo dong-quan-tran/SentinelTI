@@ -259,6 +259,7 @@ Example response:
 ```json
 {
   "schema_version": "1.2",
+  "score_fingerprint": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
   "url": "https://example.com",
   "label": 0,
   "prob_malicious": 0.02,
@@ -477,6 +478,15 @@ The AI layer is intentionally separated from deterministic scoring:
 
 ### AI endpoint
 
+To summarize an existing scan, send its original `url` and copy the
+`score_fingerprint` from `/score-url` into the `expected_fingerprint` field
+of `/ai-explain-score`. The frontend does this automatically. The server
+rechecks the evidence before calling the provider. If it changed, run a
+new scan and review the updated verdict. The fingerprint is a consistency
+check and grants no access.
+
+For a standalone explanation, omit the fingerprint to score the URL afresh.
+
 ```bash
 curl -X POST "http://localhost:8000/ai-explain-score" \
   -H "Content-Type: application/json" \
@@ -536,6 +546,7 @@ curl -X GET "http://localhost:8000/ai-models" \
 
 | Status | Error type | Meaning |
 |---:|---|---|
+| `409` | `score_changed` | The original scan no longer matches the current evidence |
 | `503` | `ai_disabled` | AI explanations are disabled |
 | `500` | `ai_explanation_error` | The AI provider failed after deterministic scoring succeeded |
 | `422` | `ai_model_unavailable` | The requested AI model is unavailable |
@@ -645,7 +656,7 @@ The test suite covers API routes, authentication, rate limiting, CLI behavior, f
 
 ## Future improvements
 
-The [accuracy and usability roadmap](docs/ROADMAP.md) starts with keeping AI summaries tied to the right scan, improving verdict explanations and measuring false alarms on new domains.
+The [accuracy and usability roadmap](docs/ROADMAP.md) tracks scan consistency, clearer verdict explanations and fewer false alarms on new domains.
 
 Before enabling anonymous public access, configure and verify the [deployment controls](docs/VERCEL_RENDER_DEPLOYMENT.md#pre-launch-verification).
 

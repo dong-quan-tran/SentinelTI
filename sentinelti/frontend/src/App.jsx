@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { scoreUrl } from "./api/scanApi";
 import { fetchAIExplanation } from "./api/aiApi";
 import UrlForm from "./components/UrlForm";
@@ -8,8 +8,16 @@ import ModelInsightPanel from "./components/ModelInsightPanel";
 import ErrorBoundary from "./components/ErrorBoundary";
 import useModelInfo from "./hooks/useModelInfo";
 
-function getAIFallbackTone(message) {
-  const normalized = String(message || "").toLowerCase();
+function getAIFallbackTone(error) {
+  const normalized = String(error?.message || "").toLowerCase();
+
+  if (error?.errorType === "score_changed") {
+    return {
+      title: "Scan results changed",
+      needsRescan: true,
+      detail: "Run a new scan before requesting another AI summary.",
+    };
+  }
 
   if (normalized.includes("currently unavailable")) {
     return {
@@ -52,46 +60,65 @@ export default function App() {
 
   const [aiExplanation, setAIExplanation] = useState(null);
   const [loadingAI, setLoadingAI] = useState(false);
-  const [aiError, setAIError] = useState("");
+  const [aiError, setAIError] = useState(null);
   const [aiExpanded, setAIExpanded] = useState(false);
 
+  // Each scan owns a unique signal, even when the URL is unchanged.
+  const activeScan = useRef(null);
+  useEffect(() => () => activeScan.current?.abort(), []);
+
   async function handleScan(url) {
+    activeScan.current?.abort();
+    activeScan.current = new AbortController();
+    const { signal } = activeScan.current;
+    setLoadingAI(false);
     setLoadingScan(true);
     setStatus("Analyzing URL...");
     setStatusKind("working");
     setResult(null);
     setAIExplanation(null);
-    setAIError("");
+    setAIError(null);
     setAIExpanded(false);
 
     try {
-      const data = await scoreUrl(url);
+      const data = await scoreUrl(url, { signal });
+      if (signal.aborted) return;
       setResult(data);
       setStatus("Scan complete.");
       setStatusKind("success");
     } catch (error) {
+      if (signal.aborted) return;
       setStatus(`Scan failed: ${error.message}`);
       setStatusKind("error");
     } finally {
-      setLoadingScan(false);
+      if (!signal.aborted) setLoadingScan(false);
     }
   }
 
   async function handleGenerateAISummary() {
-    if (!result?.url) return;
+    if (!result?.url || loadingAI) return;
+    const { signal } = activeScan.current;
 
     try {
       setLoadingAI(true);
-      setAIError("");
+      setAIError(null);
       setAIExpanded(true);
 
-      const data = await fetchAIExplanation(result.url);
+      if (!result.score_fingerprint) {
+        throw new Error("AI summary currently unavailable for this scan.");
+      }
+      const data = await fetchAIExplanation(result.url, {
+        signal,
+        fingerprint: result.score_fingerprint,
+      });
+      if (signal.aborted) return;
       setAIExplanation(data.ai);
     } catch (error) {
+      if (signal.aborted) return;
       setAIExplanation(null);
-      setAIError(error.message || "Could not generate AI summary.");
+      setAIError(error || new Error("Could not generate AI summary."));
     } finally {
-      setLoadingAI(false);
+      if (!signal.aborted) setLoadingAI(false);
     }
   }
 
@@ -159,7 +186,7 @@ export default function App() {
                       type="button"
                       className="details-toggle secondary"
                       onClick={handleGenerateAISummary}
-                      disabled={loadingAI || !result?.url}
+                      disabled={loadingAI || !result?.url || aiFallback.needsRescan}
                     >
                       {loadingAI
                         ? "Generating..."
@@ -188,10 +215,12 @@ export default function App() {
                       <div className="ai-fallback-message">
                         <p className="status-error">{aiFallback.title}</p>
                         <p className="status-muted">{aiFallback.detail}</p>
-                        <p className="status-muted">
-                          You can still rely on the deterministic verdict,
-                          explanation, and detailed reasons shown above.
-                        </p>
+                        {!aiFallback.needsRescan && (
+                          <p className="status-muted">
+                            You can still rely on the deterministic verdict,
+                            explanation, and detailed reasons shown above.
+                          </p>
+                        )}
                       </div>
                     ) : null}
 

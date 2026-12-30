@@ -11,6 +11,20 @@ describe("fetchAIExplanation", () => {
     vi.clearAllMocks();
   });
 
+  it("forwards scan evidence and preserves conflict errors", async () => {
+    const signal = new AbortController().signal;
+    const fingerprint = "a".repeat(64);
+    const conflict = { status: 409, errorType: "score_changed" };
+    apiRequest.mockRejectedValueOnce(conflict);
+    const url = "https://example.com";
+    await expect(fetchAIExplanation(url, { signal, fingerprint })).rejects.toBe(conflict);
+    expect(apiRequest).toHaveBeenCalledWith("/ai-explain-score", {
+      method: "POST",
+      signal,
+      body: JSON.stringify({ url, expected_fingerprint: fingerprint }),
+    });
+  });
+
   it("normalizes a successful AI explanation response", async () => {
     apiRequest.mockResolvedValue({
       deterministic_explanation: {

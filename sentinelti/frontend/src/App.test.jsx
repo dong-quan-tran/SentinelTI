@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import App from "./App";
 import { scoreUrl } from "./api/scanApi";
@@ -18,6 +18,7 @@ vi.mock("./hooks/useModelInfo", () => ({
 }));
 
 const mockScoreResponse = {
+  score_fingerprint: "a".repeat(64),
   schema_version: "1.2",
   url: "https://example.com",
   label: 0,
@@ -95,7 +96,7 @@ async function submitUrl(user, url = "https://example.com") {
 
 describe("App AI summary panel", () => {
   beforeEach(() => {
-    vi.clearAllMocks();
+    vi.resetAllMocks();
     setupSuccessfulModelInfo();
     scoreUrl.mockResolvedValue(mockScoreResponse);
   });
@@ -228,6 +229,82 @@ describe("App AI summary panel", () => {
         /The AI rewrite could not be generated for this scan, but the deterministic result is still complete/i
       )
     ).toBeInTheDocument();
+  });
+
+  it.each([
+    ["success", "https://second.example"],
+    ["failure", "https://second.example"],
+    ["success", mockScoreResponse.url],
+    ["failure", mockScoreResponse.url],
+  ])("ignores late AI %s after scanning %s", async (outcome, url) => {
+    const user = userEvent.setup();
+    const first = Promise.withResolvers();
+    fetchAIExplanation.mockReturnValueOnce(first.promise);
+    render(<App />);
+    await submitUrl(user);
+    await user.click(screen.getByRole("button", { name: /generate ai summary/i }));
+
+    scoreUrl.mockResolvedValueOnce({
+      ...mockScoreResponse, url, final_label: "malicious", risk: "high",
+    });
+    await submitUrl(user, url);
+    await user.click(screen.getByRole("button", { name: /show ai summary/i }));
+    await act(async () => {
+      if (outcome === "success") first.resolve({ ai: { summary: "Old advice" } });
+      else first.reject(new Error("Old failure"));
+    });
+    expect(screen.getByText("Potentially unsafe URL")).toBeInTheDocument();
+    expect(screen.queryByText("Old advice")).not.toBeInTheDocument();
+    expect(screen.queryByText("AI summary unavailable")).not.toBeInTheDocument();
+    expect(fetchAIExplanation.mock.calls[0][1].signal.aborted).toBe(true);
+  });
+
+  it("keeps the next summary usable while the old request settles", async () => {
+    const user = userEvent.setup();
+    const first = Promise.withResolvers();
+    const second = Promise.withResolvers();
+    fetchAIExplanation.mockReturnValueOnce(first.promise).mockReturnValueOnce(second.promise);
+    render(<App />);
+    const generate = () => screen.getByRole("button", { name: /generate ai summary/i });
+    await submitUrl(user);
+    await user.click(generate());
+    await submitUrl(user);
+    expect(generate()).toBeEnabled();
+    await user.click(generate());
+    await act(async () => first.reject(new Error("Late failure")));
+    expect(screen.getByRole("button", { name: /generating/i })).toBeDisabled();
+    await act(async () => second.resolve({ ai: { summary: "Current advice" } }));
+    expect(screen.getByText("Current advice")).toBeInTheDocument();
+    expect(screen.queryByText("AI summary unavailable")).not.toBeInTheDocument();
+  });
+
+  it("asks for a rescan if the server reports changed evidence", async () => {
+    const user = userEvent.setup();
+    fetchAIExplanation.mockRejectedValueOnce({ errorType: "score_changed" });
+    render(<App />);
+    await submitUrl(user);
+    const generate = screen.getByRole("button", { name: /generate ai summary/i });
+    await user.click(generate);
+    expect(fetchAIExplanation).toHaveBeenCalledWith(mockScoreResponse.url, {
+      signal: expect.any(AbortSignal),
+      fingerprint: mockScoreResponse.score_fingerprint,
+    });
+    expect(await screen.findByText("Scan results changed")).toBeInTheDocument();
+    expect(screen.queryByText(/you can still rely/i)).not.toBeInTheDocument();
+    expect(generate).toBeDisabled();
+    await submitUrl(user);
+    expect(screen.getByRole("button", { name: /generate ai summary/i })).toBeEnabled();
+  });
+
+  it("keeps the verdict but skips unbound summaries for older API responses", async () => {
+    const user = userEvent.setup();
+    scoreUrl.mockResolvedValueOnce({ ...mockScoreResponse, score_fingerprint: null });
+    render(<App />);
+    await submitUrl(user);
+    await user.click(screen.getByRole("button", { name: /generate ai summary/i }));
+    expect(await screen.findByText("AI summary unavailable")).toBeInTheDocument();
+    expect(screen.getByText("Looks relatively safe")).toBeInTheDocument();
+    expect(fetchAIExplanation).not.toHaveBeenCalled();
   });
 
   it("clears stale AI summary state when a new scan starts", async () => {

@@ -1,9 +1,10 @@
 import { apiRequest } from "./baseClient";
 import { normalizeScoreResponse } from "./normalizers";
 
-export async function scoreUrl(url) {
+export async function scoreUrl(url, { signal } = {}) {
   const response = await apiRequest("/score-url", {
     method: "POST",
+    signal,
     body: JSON.stringify({ url }),
   });
 

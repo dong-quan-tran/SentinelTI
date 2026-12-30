@@ -264,6 +264,7 @@ def test_score_url_response_contains_expected_top_level_keys(client, auth_header
     body = response.json()
 
     assert set(body.keys()) == {
+        "score_fingerprint",
         "schema_version",
         "url",
         "label",
