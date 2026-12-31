@@ -1,6 +1,6 @@
 # Improving SentinelTI’s accuracy and usability
 
-**Step 3 is in progress.** The [historical replay](model_metrics/HOLDOUT_REPLAY.md) is reproducible. The [external source audit](model_metrics/source_audit_v1/README.md) is complete. Both protected datasets were restored for the [HTTP trial](model_metrics/HTTP_COVERAGE_V1.md). The [first homepage review](model_metrics/homepage_review_v1/README.md#batch-001) approved 21 of 500 for experimental use. Next, expand apex and non-education coverage and prepare an independent reviewed dataset. Human usability checks remain open. The model stays unchanged while we build stronger evaluation evidence.
+**Step 3 is in progress.** The [historical replay](model_metrics/HOLDOUT_REPLAY.md) is reproducible. The [external source audit](model_metrics/source_audit_v1/README.md) is complete. Both protected datasets were restored for the [HTTP trial](model_metrics/HTTP_COVERAGE_V1.md). The [first two homepage reviews](model_metrics/homepage_review_v1/README.md#batch-002) approved 63 of 1,000 for experimental use. Next, expand apex and non-education coverage and prepare an independent reviewed dataset. Human usability checks remain open. The model stays unchanged while we build stronger evaluation evidence.
 
 [Session handoff](HANDOFF.md) · [Documentation](README.md) · [Model acceptance policy](model_metrics/model_acceptance.md) · [Deployment checklist](VERCEL_RENDER_DEPLOYMENT.md)
 

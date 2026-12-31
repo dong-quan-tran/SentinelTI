@@ -1,6 +1,6 @@
 # HTTP homepage review queue
 
-**Collection snapshot** — the original queues remain unlabeled. See the [first review](#batch-001) for subsequent decisions. The [previous candidate](../HTTP_COVERAGE_V1.md) included no plain HTTP homepages. This queue preserves original HTTP URLs from active Research Organization Registry records. Collection itself used offline records only.
+**Collection snapshot** — the original queues remain unlabeled. See [batch 001](#batch-001) and [batch 002](#batch-002) for subsequent decisions. The [previous candidate](../HTTP_COVERAGE_V1.md) included no plain HTTP homepages. This queue preserves original HTTP URLs from active Research Organization Registry records. Collection itself used offline records only.
 
 ## Coverage
 
@@ -30,9 +30,26 @@ The first 500 records in the hash-verified review queue matched active ROR entri
 
 Keep the private ledger, manifest and approved CSV together. Verify their hashes before reuse. Decision counts use the first applicable reason, so a held record may have multiple issues. Withholding does not imply maliciousness. Future batches should preserve the same standard while improving independent evidence for apex and non-education organizations.
 
+## Batch 002
+
+**42 approved for experimental use and 458 withheld.** [Decision counts and fingerprints](batch_002.json) cover positions 501–1,000 in the original queue. The AI review prioritized apex hosts and the three requested sectors within those positions. Of 292 distinct priority candidates, 27 passed. The rows below overlap because apex describes the host, while the remaining categories describe the organization.
+
+| Category | Reviewed | Approved |
+| --- | ---: | ---: |
+| Apex | 183 | 18 |
+| Business | 45 | 2 |
+| Healthcare | 65 | 3 |
+| Nonprofit | 76 | 12 |
+
+All 500 received a records check. Of these, 468 matched the same ID, country and HTTP host in the 2024 registry. No candidate had a Hipo or CISA match. Wikidata supplied 186 direct entity matches and 313 further matches using [ROR ID](https://www.wikidata.org/wiki/Property:P6782). One multi-ID record remained unresolved. Website statements citing only ROR were insufficient. The 23 such records can appear under earlier exclusion reasons. Some citations trace to GRID, which shares history with ROR. Directory agreement alone does not establish independence or present safety.
+
+The review attempted 360 public homepage checks and 91 repeat checks. It retained the batch 001 criteria for historical continuity, matching directory and homepage identities, permanent same-host HTTPS root upgrades and repeat checks. Approvals required cited website evidence and a full name match including documented local-language names. Held examples include unrelated content, temporary redirects, ambiguous organization names and records with insufficient evidence. They are not negative training labels.
+
+The reviewed supplement loader accepted 21 rows from batch 001, 42 from batch 002 and 63 unique domains combined. The two review batches are disjoint from each other and the reserved queue. No model was trained. New approvals span 34 country codes and include only five businesses or healthcare organizations combined. Keep expanding these categories before assessing their performance.
+
 ## Review process
 
-1. Start with the first 500 lines of the private review file. Each round takes one entry per country, sector, host type and evidence category before repeating a category. Sector uses the first non-funder type if present. Country is the registry location. The sample deliberately favors coverage over traffic representativeness.
+1. Use the next unreviewed 500 lines in the private review file. Each round takes one entry per country, sector, host type and evidence category before repeating a category. Sector uses the first non-funder type if present. Country is the registry location. The sample deliberately favors coverage over traffic representativeness.
 2. Check the ROR identifier and original address against independent dated evidence. Hipo matches require the same HTTP homepage host and country. CISA matches require a US record and a listed registrable domain. Neither verifies present safety, organizational identity or the redirect destination. Resolve stale ownership, redirects and conflicting evidence separately. Leave uncertain rows out.
 3. Record reviewer, evidence reference, date, label rationale and decision privately. Follow the [reviewed supplement contract](../REVIEWED_SUPPLEMENT_CONTRACT.md). Freeze independently reviewed evaluation domains before selecting training rows. Recheck exclusions and retain at most one approved URL per domain. Do not infer safety from a low model score.
 4. Keep raw records, review decisions and both queues outside Git. Only aggregate counts and fingerprints are published. Institutional coverage does not establish performance on ordinary consumer sites.

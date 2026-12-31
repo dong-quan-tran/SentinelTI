@@ -1,0 +1,88 @@
+{
+  "approved": {
+    "countries": 34,
+    "domains": 42,
+    "host_type": {
+      "apex": 18,
+      "subdomain": 24
+    },
+    "sector": {
+      "archive": 3,
+      "company": 2,
+      "education": 4,
+      "facility": 3,
+      "government": 7,
+      "healthcare": 3,
+      "nonprofit": 12,
+      "other": 8
+    }
+  },
+  "batch": "Positions 501 to 1000, one-based, original queue order",
+  "combined": {
+    "apex": 21,
+    "csv_sha256": "332318e4e968de0ea22d2fe6ac044cdb4693a8c86905ac5b6df8fc7abe61c2b1",
+    "manifest_sha256": "cdd5b3d30c67eeecee71f660aa6ba7739ad4b11fa11318410ae650ea0abdad88",
+    "unique_domains": 63
+  },
+  "coverage": {
+    "countries": 149,
+    "domains": 500,
+    "host_type": {
+      "apex": 183,
+      "subdomain": 317
+    },
+    "sector": {
+      "archive": 27,
+      "company": 45,
+      "education": 102,
+      "facility": 54,
+      "funder": 5,
+      "government": 72,
+      "healthcare": 65,
+      "nonprofit": 76,
+      "other": 54
+    }
+  },
+  "csv_sha256": "b94a2f0d10fedd7900d915ced7e2cdc2ad575f6ed9fd9507cbc51d9516209a95",
+  "current_safety_verified": false,
+  "decisions": {
+    "ambiguous_content": 12,
+    "ambiguous_directory_id": 1,
+    "approved_for_experiment": 42,
+    "circular_evidence": 7,
+    "directory_variation": 67,
+    "identity_unresolved": 27,
+    "indirect_or_temporary": 22,
+    "insufficient_directory_evidence": 49,
+    "no_confirmed_https_page": 105,
+    "no_directory_citation": 6,
+    "no_historical_match": 32,
+    "redirect_outside_policy": 91,
+    "second_check_inconclusive": 15,
+    "too_many_redirects": 1,
+    "unconfirmed": 23
+  },
+  "historical_matches": 468,
+  "history_sha256": "07a1c16c44a2d7ef60c1f21dc8fae9cf2820d289861f1c5a672b7e100518d973",
+  "ledger_sha256": "45fc560c7c93949ccf8c1a66a812159310e9579e3156da26fbe1b978b0a12828",
+  "manifest_sha256": "9bfd482f4bd837e880a876624b77d4be3204380d16b7f8eead24d314900a4fbd",
+  "policy": "Original ROR HTTP homepage listed in 2024 and 2026 for same organization, secondary directory, permanent same-host HTTPS root redirect on two reads, stable title, matching full identity in page text and no unresolved discrepancy. Experimental assumption only.",
+  "priority_sector_approvals": 17,
+  "priority_union": {
+    "approved": 27,
+    "reviewed": 292
+  },
+  "protected_and_reserved_overlap": 0,
+  "public_homepages_checked": 360,
+  "queue_sha256": "1a6faba394133bb0e92d4a0f946b58bf10827e1f824dff536f816e0c4208b803",
+  "repeat_checks": 91,
+  "reviewed_at": "2026-12-31T20:49:53.777697+00:00",
+  "reviewer": "OpenAI Codex (AI review, batch 002)",
+  "training_run": false,
+  "wikidata": {
+    "entities": 499,
+    "registry_only_references": 23,
+    "via_reverse_lookup": 313
+  },
+  "withheld": 458
+}
