@@ -1,0 +1,40 @@
+# SentinelTI session handoff
+
+**Resume on [research/dataset-coverage](https://github.com/dong-quan-tran/SentinelTI/tree/research/dataset-coverage).** Check the latest branch head and any open PRs first. If this branch has been merged, continue on updated main. The branch started at `bf41949`. [Snapshot ac30d67](https://github.com/dong-quan-tran/SentinelTI/commit/ac30d6782065d7af689b47d23263d7ce551a64be) contains the implementation and research. No production model was changed. The branch is for review, with no deployment requested.
+
+## What to read
+
+1. [Roadmap and remaining checks](ROADMAP.md). Step 1 protects scan identity. Step 2 presents the host, action, evidence gaps and retry. Suspicious infrastructure raises benign to suspicious, never lowering a stronger verdict. Keyboard and virtual reader checks passed at 320 and 1280 px. A real screen reader and first-time user sessions are outstanding.
+2. [Holdout replay](model_metrics/HOLDOUT_REPLAY.md). The classifier default and the deployed 0.75 cutoff explain the 68 extra misses. All 135,053 reconstructed scores matched. Historical warning detection was 99.18% overall and 86.88% for HTTPS. There were no benign HTTP controls and 92,791 rows shared a hostname with training.
+3. [External data, citations, model results and experiment order](model_metrics/source_audit_v1/README.md). The audit used PhiUSIIL, PhreshPhish training metadata and ROR. Three saved models warned on all 1,268 sampled source-labeled benign HTTP examples. On PhreshPhish HTTPS, XGBoost warning detection was 76.82% with 33.98% false alarms. LightGBM reached 81.28% with 35.58% false alarms. Logistic regression reached 62.22% with 25.08% false alarms. These are exploratory sample rates. The final PhiUSIIL HTTPS detection figures are 71.38%, 72.04% and 54.44% respectively after deterministic duplicate handling.
+4. [Acceptance policy](model_metrics/model_acceptance.md), [reviewed supplement contract](model_metrics/REVIEWED_SUPPLEMENT_CONTRACT.md) and [artifact policy](model_metrics/FORMAT_SHORTCUT_EXPERIMENTS.md#artifact-policy). Keep row-level evidence private. Reports alone do not recreate the source archives.
+
+## Pick up here
+
+**Step 3 remains open.** The exact local-only files below must be recovered from the original experiment backup before a reviewed training run. The manifest hashes are authoritative. Both paths are ignored by Git.
+
+- `docs/model_metrics/hannousse_external_eval_v1/urls.csv` — 7,461 rows. [Manifest](model_metrics/hannousse_external_eval_v1/manifest.json).
+- `docs/model_metrics/external_http_path_challenge_v1/urls.csv` — 1,350 rows. [Manifest](model_metrics/external_http_path_challenge_v1/manifest.json).
+
+Neither file was found in the available checkout, branch history for main or the two ML branches, Library or Drive. See the [backup note](model_metrics/FORMAT_SHORTCUT_EXPERIMENTS.md#artifact-policy). A downloaded upstream dataset is not the exact filtered export. Never replace the expected hashes with those of a new selection.
+
+After recovery, repeat exclusions in a new report directory. Freeze independently reviewed evaluation domains and labels before choosing training examples. Keep the inspected samples for diagnostics. The PhreshPhish test split was untouched. The registry yielded 43,716 potentially useful HTTP plain-root domains under the available exclusions. They remain unlabeled. Do not infer safety from registration or fabricate review attribution.
+
+For the first trial change training coverage alone. Compare a paired full-feature XGBoost control against a reviewed benign supplement on new domains, retaining weights, feature order, threshold and verdict rules. Later test HTTPS phishing coverage separately. See the source audit for the proposed model comparison, time holdout, calibration and final gates. Update this handoff and the roadmap when work lands.
+
+## Verification
+
+Use Python 3.12 and Node 24. From the repository root in a fresh virtual environment run the following commands.
+
+```sh
+python -m pip install -r requirements.txt
+python -m pytest -q
+python -m scripts.replay_holdout > replay-local.json
+cd sentinelti/frontend
+npm ci
+npm run lint
+npm test -- --run
+npm run build
+```
+
+At the research snapshot, 607 Python and 55 frontend tests passed, as did lint and build. Two holdout replays and two runs of each external audit produced byte-identical reports with their respective inputs. The full external audit requires separate source downloads. Do not commit those downloads or rely on a previous chat's temporary files.

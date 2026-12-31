@@ -2,7 +2,7 @@
 
 SentinelTI checks a URL for signs of phishing and other threats. It combines a machine learning score with URL rules and infrastructure checks, then explains the verdict and suggests what to do next.
 
-[Quick start](#quick-start) · [Frontend](#frontend) · [CLI](#cli-usage) · [API](#http-api) · [Documentation](docs/README.md) · [Improvement plan](docs/ROADMAP.md)
+[Quick start](#quick-start) · [Frontend](#frontend) · [CLI](#cli-usage) · [API](#http-api) · [Documentation](docs/README.md) · [Improvement plan](docs/ROADMAP.md) · [Session handoff](docs/HANDOFF.md)
 
 A **benign** verdict means the checks found little cause for concern. It cannot guarantee a page is safe. Optional AI summaries explain the result without changing it.
 
