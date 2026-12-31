@@ -60,6 +60,16 @@ Only explicit HTTP(S) records with a registrable domain, no credentials and defa
 
 All three saved artifacts have the same 55-feature order. The model comparison fixes the cutoff at 0.75 and replays the same application rules with DNS unavailable and reputation unknown. No new training, threshold optimization or live visits occurred. The reports provide model-only, warning and malicious-only counts and 2,000-replicate domain bootstrap intervals. Source labels refer to historical phishing, not all malicious content.
 
+## Registry overlap check
+
+[The preliminary screen](registry_pool.json) started with 43,716 distinct HTTP plain-root domains from active ROR records. Of these, 2,346 matched supported PhiUSIIL inputs and 1,366 matched supported PhreshPhish training URLs. Counting the 450 shared matches once removes 3,262 domains and leaves **40,454 before review**. This checks all parseable in-scope inputs from both sources, including domains outside the 5,000-domain scoring samples. The list is still missing the two protected exclusions. Unsupported URL forms, the untouched test set, other prior experiments and future independent evaluation sets require separate checks. No organization was labeled safe.
+
+```sh
+python -m scripts.registry_pool --ror /path/to/v2.16-2026-11-19-ror-data.zip --phiusiil /path/to/phiusiil.zip --phreshphish /path/to/st-train-*.csv
+```
+
+This reads the same pinned inputs as above. It requires the recorded input hashes, emits counts only and identifies missing protected files. After restoring them, save new results separately.
+
 ## Next experiment, in order
 
 1. **Recover exclusions.** Restore both [protected CSVs](../REVIEWED_SUPPLEMENT_CONTRACT.md) and verify manifest hashes. Exclude the sources and domains inspected here from any untouched final benchmark. Keep rejected and conflicting records separate. Use observed URLs only. For each label record a source ID, collection and review dates, reviewer and independent evidence. Do not infer a collection timestamp from a release date.

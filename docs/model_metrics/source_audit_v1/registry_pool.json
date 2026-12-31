@@ -1,0 +1,14 @@
+{
+  "distinct_overlapping_domains": 3262,
+  "http_root_domains_after_project_exclusions": 43716,
+  "missing_protected_inputs": [
+    "docs/model_metrics/hannousse_external_eval_v1/urls.csv",
+    "docs/model_metrics/external_http_path_challenge_v1/urls.csv"
+  ],
+  "overlap_by_source": {
+    "phiusiil": 2346,
+    "phreshphish": 1366
+  },
+  "purpose": "Preliminary coverage only. No labels or training approval.",
+  "remaining_domains_before_review": 40454
+}

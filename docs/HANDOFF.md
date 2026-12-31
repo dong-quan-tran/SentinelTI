@@ -18,7 +18,17 @@
 
 Neither file was found in the available checkout, branch history for main or the two ML branches, Library or Drive. See the [backup note](model_metrics/FORMAT_SHORTCUT_EXPERIMENTS.md#artifact-policy). A downloaded upstream dataset is not the exact filtered export. Never replace the expected hashes with those of a new selection.
 
-After recovery, repeat exclusions in a new report directory. Freeze independently reviewed evaluation domains and labels before choosing training examples. Keep the inspected samples for diagnostics. The PhreshPhish test split was untouched. The registry yielded 43,716 potentially useful HTTP plain-root domains under the available exclusions. They remain unlabeled. Do not infer safety from registration or fabricate review attribution.
+From the project root run `python -m scripts.restore_evaluations` to check the current files. If either is missing, ask for the original backup ZIP or the two original evaluation folders with their names preserved. Check a backup before applying it.
+
+```sh
+python -m scripts.restore_evaluations /path/to/backup.zip
+python -m scripts.restore_evaluations /path/to/backup.zip --apply
+python -m scripts.restore_evaluations
+```
+
+The same commands accept a folder. Only exact matches are restored. Wrong existing files are never replaced. The command does not upload files or approve a training run.
+
+After recovery, repeat exclusions in a new report directory. Freeze independently reviewed evaluation domains and labels before choosing training examples. Keep the inspected samples for diagnostics. The PhreshPhish test split was untouched. The registry yielded 43,716 potentially useful HTTP plain-root domains under the available exclusions. The [cross-source screen](model_metrics/source_audit_v1/README.md#registry-overlap-check) removed 3,262 overlapping domains, leaving a preliminary upper bound of 40,454. They remain unlabeled. Do not infer safety from registration or fabricate review attribution.
 
 For the first trial change training coverage alone. Compare a paired full-feature XGBoost control against a reviewed benign supplement on new domains, retaining weights, feature order, threshold and verdict rules. Later test HTTPS phishing coverage separately. See the source audit for the proposed model comparison, time holdout, calibration and final gates. Update this handoff and the roadmap when work lands.
 
@@ -37,4 +47,4 @@ npm test -- --run
 npm run build
 ```
 
-At the research snapshot, 607 Python and 55 frontend tests passed, as did lint and build. Two holdout replays and two runs of each external audit produced byte-identical reports with their respective inputs. The full external audit requires separate source downloads. Do not commit those downloads or rely on a previous chat's temporary files.
+After adding backup verification and the registry screen, 615 backend tests passed locally. The unchanged frontend passed 55 tests, lint and build. Two holdout replays and two runs of each external audit produced byte-identical reports with their respective inputs. The full external audit requires separate source downloads. Do not commit those downloads or rely on a previous chat's temporary files.
