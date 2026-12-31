@@ -1,6 +1,6 @@
 # HTTP homepage review queue
 
-**Collection snapshot** — the original queues remain unlabeled. See [batch 001](#batch-001) and [batch 002](#batch-002) for subsequent decisions. The [previous candidate](../HTTP_COVERAGE_V1.md) included no plain HTTP homepages. This queue preserves original HTTP URLs from active Research Organization Registry records. Collection itself used offline records only.
+**Collection snapshot** — the original queues remain unlabeled. See [batch 001](#batch-001), [batch 002](#batch-002) and [batch 003](#batch-003) for subsequent decisions. The [previous candidate](../HTTP_COVERAGE_V1.md) included no plain HTTP homepages. This queue preserves original HTTP URLs from active Research Organization Registry records. Collection itself used offline records only.
 
 ## Coverage
 
@@ -46,6 +46,14 @@ All 500 received a records check. Of these, 468 matched the same ID, country and
 The review attempted 360 public homepage checks and 91 repeat checks. It retained the batch 001 criteria for historical continuity, matching directory and homepage identities, permanent same-host HTTPS root upgrades and repeat checks. Approvals required cited website evidence and a full name match including documented local-language names. Held examples include unrelated content, temporary redirects, ambiguous organization names and records with insufficient evidence. They are not negative training labels.
 
 The reviewed supplement loader accepted 21 rows from batch 001, 42 from batch 002 and 63 unique domains combined. The two review batches are disjoint from each other and the reserved queue. No model was trained. New approvals span 34 country codes and include only five businesses or healthcare organizations combined. Keep expanding these categories before assessing their performance.
+
+## Batch 003
+
+**51 retained for experimental use, 449 withheld.** [Counts and fingerprints](batch_003.json) cover positions 1,001–1,500. The 51 span 41 country codes and include 27 apex hosts, four companies and five healthcare organizations. No training ran. The supplement loader accepted these records alone. The first two private archives remain unavailable.
+
+All 500 matched the original queue and cleared the protected and reserved domain checks. Of these, 477 matched the 2024 registry by organization ID, country and HTTP host. The review linked Wikidata through ROR IDs and checked non-deprecated website statements without end dates, host agreement and references. The registry-only evidence field describes the initial queue. Some subsequent citations trace to GRID or Wikipedia and may share upstream data.
+
+Codex attempted 330 public homepage checks and repeated 59. Retained records required a permanent same-host HTTPS root upgrade, an HTML response with a stable title and a matching organization name in both samples. One repeat was inconclusive and seven more were withheld for identity or content uncertainty. Network errors count as insufficient evidence. Reads through the workspace proxy did not independently authenticate TLS certificates and repeated responses may be cached. These experimental assumptions do not certify site safety. Held records receive no label.
 
 ## Resume a review
 

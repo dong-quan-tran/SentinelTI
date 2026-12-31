@@ -1,0 +1,75 @@
+{
+  "approved": {
+    "countries": 41,
+    "domains": 51,
+    "evidence": {
+      "registry_only": 51
+    },
+    "host_type": {
+      "apex": 27,
+      "subdomain": 24
+    },
+    "sector": {
+      "company": 4,
+      "education": 6,
+      "facility": 5,
+      "government": 5,
+      "healthcare": 5,
+      "nonprofit": 15,
+      "other": 11
+    }
+  },
+  "batch": "Positions 1001 to 1500",
+  "coverage": {
+    "countries": 181,
+    "domains": 500,
+    "evidence": {
+      "registry_only": 500
+    },
+    "host_type": {
+      "apex": 219,
+      "subdomain": 281
+    },
+    "sector": {
+      "archive": 36,
+      "company": 28,
+      "education": 90,
+      "facility": 75,
+      "funder": 4,
+      "government": 74,
+      "healthcare": 67,
+      "nonprofit": 70,
+      "other": 56
+    }
+  },
+  "csv_sha256": "96906c49c814bbfa082ac7975a19c587373b16172df06d431ce2409aeb92ef79",
+  "current_safety_verified": false,
+  "decisions": {
+    "approved_for_experiment": 51,
+    "circular": 3,
+    "directory_unresolved": 4,
+    "directory_variation": 82,
+    "identity_unresolved": 29,
+    "no_citation": 28,
+    "no_confirmed_https_title": 45,
+    "no_historical_match": 23,
+    "no_permanent_upgrade": 150,
+    "no_website": 30,
+    "redirect_outside_policy": 47,
+    "repeat_inconclusive": 1,
+    "withheld_after_review": 7
+  },
+  "historical_matches": 477,
+  "history_sha256": "07a1c16c44a2d7ef60c1f21dc8fae9cf2820d289861f1c5a672b7e100518d973",
+  "homepage_attempts": 330,
+  "ledger_sha256": "f568546f6907ed9324fc50cba8246ea51bbe2ae16717f7ce2a032ecc75639dec",
+  "manifest_sha256": "c2870dc9d83871059b9ec0082d93674435a85a7ed892096e5fdf3b8995e0d8be",
+  "policy": "Same ROR identity, country and HTTP host in 2024 and 2026. Cited Wikidata website, permanent same-host HTTPS root upgrade, stable title and matching organization name on two reads. Experimental assumption only. Proxy observations without independent TLS authentication.",
+  "protected_and_reserved_overlap": 0,
+  "queue_sha256": "1a6faba394133bb0e92d4a0f946b58bf10827e1f824dff536f816e0c4208b803",
+  "repeat_checks": 59,
+  "reviewed_at": "2026-12-31T22:18:38.191122+00:00",
+  "reviewer": "OpenAI Codex (AI review, batch 003)",
+  "training_run": false,
+  "withheld": 449
+}
