@@ -1,6 +1,6 @@
 # Improving SentinelTI’s accuracy and usability
 
-**Step 3 is in progress.** The [historical replay](model_metrics/HOLDOUT_REPLAY.md) is reproducible. The [external source audit](model_metrics/source_audit_v1/README.md) is complete. Next, restore the protected exclusions and prepare an independent reviewed dataset. Human usability checks remain open. The model stays unchanged while we build stronger evaluation evidence.
+**Step 3 is in progress.** The [historical replay](model_metrics/HOLDOUT_REPLAY.md) is reproducible. The [external source audit](model_metrics/source_audit_v1/README.md) is complete. Both protected datasets were restored for the [HTTP trial](model_metrics/HTTP_COVERAGE_V1.md). Next, prepare an independent reviewed dataset. Human usability checks remain open. The model stays unchanged while we build stronger evaluation evidence.
 
 [Session handoff](HANDOFF.md) · [Documentation](README.md) · [Model acceptance policy](model_metrics/model_acceptance.md) · [Deployment checklist](VERCEL_RENDER_DEPLOYMENT.md)
 
@@ -59,7 +59,7 @@ Run `python -m scripts.replay_holdout` from the project root. Two full offline r
 - [x] [Compare saved models on unseen domains](model_metrics/UNSEEN_DOMAINS.md) with paired uncertainty intervals. All three missed the HTTPS detection target. HTTP lacks benign controls.
 - [x] [Trace HTTPS misses and false alarms](model_metrics/HTTPS_DIAGNOSTICS.md). Assess calibration and precision at high recall without tuning on the holdout.
 - [x] Add a [verified backup restore command](HANDOFF.md#pick-up-here) and a preliminary [registry overlap check](model_metrics/source_audit_v1/README.md#registry-overlap-check). Of 43,716 potential HTTP plain-root domains, 40,454 remain before the missing exclusions and label review.
-- [ ] Restore and verify the two local-only evaluation CSVs in the [reviewed data contract](model_metrics/REVIEWED_SUPPLEMENT_CONTRACT.md). Keep independent evaluation domains out of the training queue.
+- [x] Restore and verify the two local-only evaluation CSVs in the [reviewed data contract](model_metrics/REVIEWED_SUPPLEMENT_CONTRACT.md). Keep independent evaluation domains out of the training queue.
 - [ ] Freeze a separate reviewed dataset. Track label provenance, reject conflicting duplicates and keep registrable domains separate across training, validation and final test. Reserve later observations for a time-based check when dates permit.
 - [ ] Include observed HTTP and HTTPS URLs, bare domains, deep paths, legitimate sign-ins and redirects. Keep synthetic variants and previously inspected examples in regression tests only.
 - [ ] Report model-only and final-verdict confusion matrices, counts, distinct domains, uncertainty intervals and errors by group. Use fixed DNS and reputation fixtures for comparisons. Report live enrichment separately.

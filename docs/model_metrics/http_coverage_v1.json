@@ -1,0 +1,4534 @@
+{
+  "baseline": "9783b5dcbb6ac748ebcebf4a176058012acaf4052318181d857d6abe95320379",
+  "candidate": "9d551257b3abb1e5ba1befac14b30773909423a20141a652122e902a4255b4cf",
+  "commit": "2599633c7e065624508b04239e292612bec23d17",
+  "threshold": 0.75,
+  "feature_names": [
+    "url_len",
+    "domain_len",
+    "host_len",
+    "path_len",
+    "query_len",
+    "fragment_len",
+    "digits_count",
+    "alpha_count",
+    "special_count",
+    "slash_count",
+    "dot_count_full",
+    "dot_count_host",
+    "hyphen_count_host",
+    "underscore_count",
+    "percent_count",
+    "equals_count",
+    "amp_count",
+    "question_count",
+    "at_count",
+    "digit_ratio",
+    "alpha_ratio",
+    "special_ratio",
+    "has_ip",
+    "is_http",
+    "is_https",
+    "has_port",
+    "port_value",
+    "uncommon_port",
+    "subdomain_depth",
+    "max_host_label_len",
+    "avg_host_label_len",
+    "num_path_segments",
+    "max_path_segment_len",
+    "num_query_params",
+    "keyword_hits",
+    "keyword_density",
+    "has_punycode",
+    "has_fragment",
+    "has_nested_url_in_query",
+    "has_nested_url_in_fragment",
+    "redirect_param_count",
+    "login_in_host",
+    "login_in_path",
+    "brand_in_host",
+    "brand_in_path",
+    "suspicious_extension",
+    "repeated_char_ratio",
+    "url_entropy",
+    "is_internal_host",
+    "https_token_in_host",
+    "double_slash_in_path",
+    "tilde_count",
+    "plus_count",
+    "semicolon_count",
+    "tld"
+  ],
+  "versions": {
+    "xgboost": "3.2.0",
+    "numpy": "2.6.0",
+    "scikit-learn": "1.8.0",
+    "tldextract": "5.3.1"
+  },
+  "supplement_sha256": "944e874d87e6cb1311f386f8632db6ae57556f7c1a4d79d90b151151af3057f2",
+  "source_sha256": "07cd35b469ad2c1cbe8c4a56c59e76560b6253978e8e625e90286ff0f6bc18b2",
+  "base_rows": 315122,
+  "added_rows": 726,
+  "added_domains": 50,
+  "method": "Historical labels. Same XGBoost parameters including class weight. Fixed DNS unavailable, reputation unknown. Warning = suspicious or malicious. 2000 domain bootstrap resamples. Shared source with benign-only HTTP challenge. No promotion.",
+  "hannousse_external_eval_v1": {
+    "sha256": "c749f6cadbeb89b20cdbff4abb6c915496f9efe410a5c441ff53d3aba693c611",
+    "all": {
+      "xgb": {
+        "rows": 7461,
+        "distinct_domains_by_label": {
+          "benign": 3396,
+          "malicious": 2338
+        },
+        "coverage": "historical only",
+        "model": {
+          "tn": 1435,
+          "fp": 2202,
+          "fn": 443,
+          "tp": 3381,
+          "recall": 0.884152719665272,
+          "false_positive_rate": 0.605444047291724,
+          "recall_95": [
+            0.8600583838706245,
+            0.9074822753481449
+          ],
+          "false_positive_rate_95": [
+            0.5874234863882614,
+            0.6222800220597144
+          ],
+          "accuracy": 0.6454898807130411
+        },
+        "final_warning": {
+          "tn": 1390,
+          "fp": 2247,
+          "fn": 270,
+          "tp": 3554,
+          "recall": 0.9293933054393305,
+          "false_positive_rate": 0.617816882045642,
+          "recall_95": [
+            0.9131521057138003,
+            0.9445690474457145
+          ],
+          "false_positive_rate_95": [
+            0.6004990673031096,
+            0.6347911713006122
+          ],
+          "accuracy": 0.6626457579412948
+        },
+        "final_malicious": {
+          "tn": 3631,
+          "fp": 6,
+          "fn": 2992,
+          "tp": 832,
+          "recall": 0.2175732217573222,
+          "false_positive_rate": 0.0016497113005224085,
+          "recall_95": [
+            0.12299825491899125,
+            0.3506132928124637
+          ],
+          "false_positive_rate_95": [
+            0.0005461496450027307,
+            0.0030404168645018336
+          ],
+          "accuracy": 0.598177188044498
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          },
+          "malicious": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          }
+        },
+        "screen": {
+          "status": "below targets",
+          "criteria": {
+            "benign_warning_at_most_5pct": false,
+            "benign_malicious_at_most_1pct": true,
+            "detection_at_least_95pct": false,
+            "detection_drop_at_most_2pp": true
+          }
+        }
+      },
+      "control": {
+        "rows": 7461,
+        "distinct_domains_by_label": {
+          "benign": 3396,
+          "malicious": 2338
+        },
+        "coverage": "historical only",
+        "model": {
+          "tn": 1437,
+          "fp": 2200,
+          "fn": 434,
+          "tp": 3390,
+          "recall": 0.8865062761506276,
+          "false_positive_rate": 0.6048941435248831,
+          "recall_95": [
+            0.8629153277188392,
+            0.9104164071516713
+          ],
+          "false_positive_rate_95": [
+            0.5868849294259131,
+            0.6220796153212839
+          ],
+          "accuracy": 0.6469642139123442
+        },
+        "final_warning": {
+          "tn": 1398,
+          "fp": 2239,
+          "fn": 266,
+          "tp": 3558,
+          "recall": 0.930439330543933,
+          "false_positive_rate": 0.6156172669782788,
+          "recall_95": [
+            0.9147171214106405,
+            0.9459876238152994
+          ],
+          "false_positive_rate_95": [
+            0.5973965913974023,
+            0.6329088467315265
+          ],
+          "accuracy": 0.6642541214314435
+        },
+        "final_malicious": {
+          "tn": 3631,
+          "fp": 6,
+          "fn": 2986,
+          "tp": 838,
+          "recall": 0.21914225941422594,
+          "false_positive_rate": 0.0016497113005224085,
+          "recall_95": [
+            0.12392432231863672,
+            0.3527485494746746
+          ],
+          "false_positive_rate_95": [
+            0.0005461496450027307,
+            0.0030404168645018336
+          ],
+          "accuracy": 0.5989813697895724
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 4,
+            "removed_warnings": 12,
+            "row_rate_change": -0.0021996150673632116,
+            "row_rate_change_95": [
+              -0.004424901263242485,
+              0.0
+            ],
+            "domain_macro_change": -0.0021594032194738907
+          },
+          "malicious": {
+            "added_warnings": 20,
+            "removed_warnings": 16,
+            "row_rate_change": 0.0010460251046025104,
+            "row_rate_change_95": [
+              -0.0021313456889605156,
+              0.004407634967737177
+            ],
+            "domain_macro_change": 0.0002584340806392944
+          }
+        },
+        "screen": {
+          "status": "below targets",
+          "criteria": {
+            "benign_warning_at_most_5pct": false,
+            "benign_malicious_at_most_1pct": true,
+            "detection_at_least_95pct": false,
+            "detection_drop_at_most_2pp": true
+          }
+        }
+      },
+      "candidate": {
+        "rows": 7461,
+        "distinct_domains_by_label": {
+          "benign": 3396,
+          "malicious": 2338
+        },
+        "coverage": "historical only",
+        "model": {
+          "tn": 1450,
+          "fp": 2187,
+          "fn": 442,
+          "tp": 3382,
+          "recall": 0.8844142259414226,
+          "false_positive_rate": 0.601319769040418,
+          "recall_95": [
+            0.8609999507691134,
+            0.9076790362325408
+          ],
+          "false_positive_rate_95": [
+            0.5829880961317593,
+            0.6182712036959246
+          ],
+          "accuracy": 0.6476343653665728
+        },
+        "final_warning": {
+          "tn": 1403,
+          "fp": 2234,
+          "fn": 277,
+          "tp": 3547,
+          "recall": 0.9275627615062761,
+          "false_positive_rate": 0.6142425075611768,
+          "recall_95": [
+            0.9113321124658097,
+            0.943711070849415
+          ],
+          "false_positive_rate_95": [
+            0.5965430745348228,
+            0.6315547921281648
+          ],
+          "accuracy": 0.6634499396863691
+        },
+        "final_malicious": {
+          "tn": 3631,
+          "fp": 6,
+          "fn": 2992,
+          "tp": 832,
+          "recall": 0.2175732217573222,
+          "false_positive_rate": 0.0016497113005224085,
+          "recall_95": [
+            0.12386748759621415,
+            0.3588011980834719
+          ],
+          "false_positive_rate_95": [
+            0.0005461496450027307,
+            0.0030404168645018336
+          ],
+          "accuracy": 0.598177188044498
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 7,
+            "removed_warnings": 20,
+            "row_rate_change": -0.0035743744844652188,
+            "row_rate_change_95": [
+              -0.006512978513254083,
+              -0.000819655348343873
+            ],
+            "domain_macro_change": -0.0034844915586965054
+          },
+          "malicious": {
+            "added_warnings": 20,
+            "removed_warnings": 27,
+            "row_rate_change": -0.0018305439330543933,
+            "row_rate_change_95": [
+              -0.005674276864401869,
+              0.0021221994805099434
+            ],
+            "domain_macro_change": -0.0011347784202450806
+          }
+        },
+        "screen": {
+          "status": "below targets",
+          "criteria": {
+            "benign_warning_at_most_5pct": false,
+            "benign_malicious_at_most_1pct": true,
+            "detection_at_least_95pct": false,
+            "detection_drop_at_most_2pp": true
+          }
+        }
+      }
+    },
+    "http": {
+      "xgb": {
+        "rows": 4571,
+        "distinct_domains_by_label": {
+          "benign": 1892,
+          "malicious": 1591
+        },
+        "coverage": "historical only",
+        "model": {
+          "tn": 0,
+          "fp": 2064,
+          "fn": 0,
+          "tp": 2507,
+          "recall": 1.0,
+          "false_positive_rate": 1.0,
+          "recall_95": [
+            1.0,
+            1.0
+          ],
+          "false_positive_rate_95": [
+            1.0,
+            1.0
+          ],
+          "accuracy": 0.5484576679063662
+        },
+        "final_warning": {
+          "tn": 0,
+          "fp": 2064,
+          "fn": 0,
+          "tp": 2507,
+          "recall": 1.0,
+          "false_positive_rate": 1.0,
+          "recall_95": [
+            1.0,
+            1.0
+          ],
+          "false_positive_rate_95": [
+            1.0,
+            1.0
+          ],
+          "accuracy": 0.5484576679063662
+        },
+        "final_malicious": {
+          "tn": 2058,
+          "fp": 6,
+          "fn": 1956,
+          "tp": 551,
+          "recall": 0.2197846031112884,
+          "false_positive_rate": 0.0029069767441860465,
+          "recall_95": [
+            0.14572146060114102,
+            0.33446233119836477
+          ],
+          "false_positive_rate_95": [
+            0.0009527780746580392,
+            0.005424331103678928
+          ],
+          "accuracy": 0.5707722598993655
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          },
+          "malicious": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          }
+        },
+        "screen": {
+          "status": "below targets",
+          "criteria": {
+            "benign_warning_at_most_5pct": false,
+            "benign_malicious_at_most_1pct": true,
+            "detection_at_least_95pct": true,
+            "detection_drop_at_most_2pp": true
+          }
+        }
+      },
+      "control": {
+        "rows": 4571,
+        "distinct_domains_by_label": {
+          "benign": 1892,
+          "malicious": 1591
+        },
+        "coverage": "historical only",
+        "model": {
+          "tn": 0,
+          "fp": 2064,
+          "fn": 0,
+          "tp": 2507,
+          "recall": 1.0,
+          "false_positive_rate": 1.0,
+          "recall_95": [
+            1.0,
+            1.0
+          ],
+          "false_positive_rate_95": [
+            1.0,
+            1.0
+          ],
+          "accuracy": 0.5484576679063662
+        },
+        "final_warning": {
+          "tn": 0,
+          "fp": 2064,
+          "fn": 0,
+          "tp": 2507,
+          "recall": 1.0,
+          "false_positive_rate": 1.0,
+          "recall_95": [
+            1.0,
+            1.0
+          ],
+          "false_positive_rate_95": [
+            1.0,
+            1.0
+          ],
+          "accuracy": 0.5484576679063662
+        },
+        "final_malicious": {
+          "tn": 2058,
+          "fp": 6,
+          "fn": 1956,
+          "tp": 551,
+          "recall": 0.2197846031112884,
+          "false_positive_rate": 0.0029069767441860465,
+          "recall_95": [
+            0.14572146060114102,
+            0.33446233119836477
+          ],
+          "false_positive_rate_95": [
+            0.0009527780746580392,
+            0.005424331103678928
+          ],
+          "accuracy": 0.5707722598993655
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          },
+          "malicious": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          }
+        },
+        "screen": {
+          "status": "below targets",
+          "criteria": {
+            "benign_warning_at_most_5pct": false,
+            "benign_malicious_at_most_1pct": true,
+            "detection_at_least_95pct": true,
+            "detection_drop_at_most_2pp": true
+          }
+        }
+      },
+      "candidate": {
+        "rows": 4571,
+        "distinct_domains_by_label": {
+          "benign": 1892,
+          "malicious": 1591
+        },
+        "coverage": "historical only",
+        "model": {
+          "tn": 14,
+          "fp": 2050,
+          "fn": 0,
+          "tp": 2507,
+          "recall": 1.0,
+          "false_positive_rate": 0.9932170542635659,
+          "recall_95": [
+            1.0,
+            1.0
+          ],
+          "false_positive_rate_95": [
+            0.9894888422905664,
+            0.9962144926426427
+          ],
+          "accuracy": 0.5515204550426602
+        },
+        "final_warning": {
+          "tn": 11,
+          "fp": 2053,
+          "fn": 0,
+          "tp": 2507,
+          "recall": 1.0,
+          "false_positive_rate": 0.9946705426356589,
+          "recall_95": [
+            1.0,
+            1.0
+          ],
+          "false_positive_rate_95": [
+            0.9911459805918874,
+            0.997566969117381
+          ],
+          "accuracy": 0.5508641435134544
+        },
+        "final_malicious": {
+          "tn": 2058,
+          "fp": 6,
+          "fn": 1956,
+          "tp": 551,
+          "recall": 0.2197846031112884,
+          "false_positive_rate": 0.0029069767441860465,
+          "recall_95": [
+            0.14572146060114102,
+            0.33446233119836477
+          ],
+          "false_positive_rate_95": [
+            0.0009527780746580392,
+            0.005424331103678928
+          ],
+          "accuracy": 0.5707722598993655
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 0,
+            "removed_warnings": 11,
+            "row_rate_change": -0.005329457364341085,
+            "row_rate_change_95": [
+              -0.008854019408112599,
+              -0.0024330308826190795
+            ],
+            "domain_macro_change": -0.005549682875264271
+          },
+          "malicious": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          }
+        },
+        "screen": {
+          "status": "below targets",
+          "criteria": {
+            "benign_warning_at_most_5pct": false,
+            "benign_malicious_at_most_1pct": true,
+            "detection_at_least_95pct": true,
+            "detection_drop_at_most_2pp": true
+          }
+        }
+      }
+    },
+    "https": {
+      "xgb": {
+        "rows": 2890,
+        "distinct_domains_by_label": {
+          "benign": 1507,
+          "malicious": 870
+        },
+        "coverage": "historical only",
+        "model": {
+          "tn": 1435,
+          "fp": 138,
+          "fn": 443,
+          "tp": 874,
+          "recall": 0.6636294608959757,
+          "false_positive_rate": 0.08773045136681501,
+          "recall_95": [
+            0.5815705128205129,
+            0.7489300743889479
+          ],
+          "false_positive_rate_95": [
+            0.0734169944988812,
+            0.10391356789490236
+          ],
+          "accuracy": 0.798961937716263
+        },
+        "final_warning": {
+          "tn": 1390,
+          "fp": 183,
+          "fn": 270,
+          "tp": 1047,
+          "recall": 0.7949886104783599,
+          "false_positive_rate": 0.11633820724729815,
+          "recall_95": [
+            0.7390907437867896,
+            0.8497636813765687
+          ],
+          "false_positive_rate_95": [
+            0.09987277353689568,
+            0.13333333333333333
+          ],
+          "accuracy": 0.8432525951557094
+        },
+        "final_malicious": {
+          "tn": 1573,
+          "fp": 0,
+          "fn": 1036,
+          "tp": 281,
+          "recall": 0.21336370539104024,
+          "false_positive_rate": 0.0,
+          "recall_95": [
+            0.06727123695976155,
+            0.3963537285624005
+          ],
+          "false_positive_rate_95": [
+            0.0,
+            0.0
+          ],
+          "accuracy": 0.6415224913494809
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          },
+          "malicious": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          }
+        },
+        "screen": {
+          "status": "below targets",
+          "criteria": {
+            "benign_warning_at_most_5pct": false,
+            "benign_malicious_at_most_1pct": true,
+            "detection_at_least_95pct": false,
+            "detection_drop_at_most_2pp": true
+          }
+        }
+      },
+      "control": {
+        "rows": 2890,
+        "distinct_domains_by_label": {
+          "benign": 1507,
+          "malicious": 870
+        },
+        "coverage": "historical only",
+        "model": {
+          "tn": 1437,
+          "fp": 136,
+          "fn": 434,
+          "tp": 883,
+          "recall": 0.6704631738800304,
+          "false_positive_rate": 0.08645899554990465,
+          "recall_95": [
+            0.5847670783605566,
+            0.7567581732676073
+          ],
+          "false_positive_rate_95": [
+            0.07216478387381338,
+            0.10191213902211751
+          ],
+          "accuracy": 0.8027681660899654
+        },
+        "final_warning": {
+          "tn": 1398,
+          "fp": 175,
+          "fn": 266,
+          "tp": 1051,
+          "recall": 0.7980258162490509,
+          "false_positive_rate": 0.11125238397965671,
+          "recall_95": [
+            0.7408450059330342,
+            0.8525480976239871
+          ],
+          "false_positive_rate_95": [
+            0.09560229445506692,
+            0.12827136337912848
+          ],
+          "accuracy": 0.8474048442906574
+        },
+        "final_malicious": {
+          "tn": 1573,
+          "fp": 0,
+          "fn": 1030,
+          "tp": 287,
+          "recall": 0.21791951404707668,
+          "false_positive_rate": 0.0,
+          "recall_95": [
+            0.07148855666297527,
+            0.40459178765518433
+          ],
+          "false_positive_rate_95": [
+            0.0,
+            0.0
+          ],
+          "accuracy": 0.643598615916955
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 4,
+            "removed_warnings": 12,
+            "row_rate_change": -0.0050858232676414495,
+            "row_rate_change_95": [
+              -0.010289720342123844,
+              0.0
+            ],
+            "domain_macro_change": -0.004866180048661801
+          },
+          "malicious": {
+            "added_warnings": 20,
+            "removed_warnings": 16,
+            "row_rate_change": 0.0030372057706909645,
+            "row_rate_change_95": [
+              -0.00664802171689976,
+              0.013618768541943459
+            ],
+            "domain_macro_change": 3.831417624521059e-05
+          }
+        },
+        "screen": {
+          "status": "below targets",
+          "criteria": {
+            "benign_warning_at_most_5pct": false,
+            "benign_malicious_at_most_1pct": true,
+            "detection_at_least_95pct": false,
+            "detection_drop_at_most_2pp": true
+          }
+        }
+      },
+      "candidate": {
+        "rows": 2890,
+        "distinct_domains_by_label": {
+          "benign": 1507,
+          "malicious": 870
+        },
+        "coverage": "historical only",
+        "model": {
+          "tn": 1436,
+          "fp": 137,
+          "fn": 442,
+          "tp": 875,
+          "recall": 0.6643887623386484,
+          "false_positive_rate": 0.08709472345835982,
+          "recall_95": [
+            0.5823645237484341,
+            0.7535484072304774
+          ],
+          "false_positive_rate_95": [
+            0.07228915662650602,
+            0.10230467809427121
+          ],
+          "accuracy": 0.7996539792387544
+        },
+        "final_warning": {
+          "tn": 1392,
+          "fp": 181,
+          "fn": 277,
+          "tp": 1040,
+          "recall": 0.7896735003796507,
+          "false_positive_rate": 0.11506675143038779,
+          "recall_95": [
+            0.7313385389130641,
+            0.8430211237378472
+          ],
+          "false_positive_rate_95": [
+            0.09941985446520256,
+            0.13239974538510502
+          ],
+          "accuracy": 0.841522491349481
+        },
+        "final_malicious": {
+          "tn": 1573,
+          "fp": 0,
+          "fn": 1036,
+          "tp": 281,
+          "recall": 0.21336370539104024,
+          "false_positive_rate": 0.0,
+          "recall_95": [
+            0.06770101825842696,
+            0.4032905050281653
+          ],
+          "false_positive_rate_95": [
+            0.0,
+            0.0
+          ],
+          "accuracy": 0.6415224913494809
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 7,
+            "removed_warnings": 9,
+            "row_rate_change": -0.0012714558169103624,
+            "row_rate_change_95": [
+              -0.006361424385692975,
+              0.003819284240229964
+            ],
+            "domain_macro_change": -0.0008847600088475999
+          },
+          "malicious": {
+            "added_warnings": 20,
+            "removed_warnings": 27,
+            "row_rate_change": -0.005315110098709187,
+            "row_rate_change_95": [
+              -0.017675009368110083,
+              0.00622782729681489
+            ],
+            "domain_macro_change": -0.003192848020434227
+          }
+        },
+        "screen": {
+          "status": "below targets",
+          "criteria": {
+            "benign_warning_at_most_5pct": false,
+            "benign_malicious_at_most_1pct": true,
+            "detection_at_least_95pct": false,
+            "detection_drop_at_most_2pp": true
+          }
+        }
+      }
+    },
+    "apex": {
+      "xgb": {
+        "rows": 2732,
+        "distinct_domains_by_label": {
+          "benign": 715,
+          "malicious": 1433
+        },
+        "coverage": "historical only",
+        "model": {
+          "tn": 100,
+          "fp": 644,
+          "fn": 192,
+          "tp": 1796,
+          "recall": 0.903420523138833,
+          "false_positive_rate": 0.8655913978494624,
+          "recall_95": [
+            0.8871257186684703,
+            0.9192752830296069
+          ],
+          "false_positive_rate_95": [
+            0.8411805931447129,
+            0.8888926024955436
+          ],
+          "accuracy": 0.6939970717423133
+        },
+        "final_warning": {
+          "tn": 71,
+          "fp": 673,
+          "fn": 110,
+          "tp": 1878,
+          "recall": 0.9446680080482898,
+          "false_positive_rate": 0.9045698924731183,
+          "recall_95": [
+            0.9319189319960164,
+            0.9563520310334764
+          ],
+          "false_positive_rate_95": [
+            0.8819538670284939,
+            0.9242041240764401
+          ],
+          "accuracy": 0.7133967789165446
+        },
+        "final_malicious": {
+          "tn": 742,
+          "fp": 2,
+          "fn": 1709,
+          "tp": 279,
+          "recall": 0.1403420523138833,
+          "false_positive_rate": 0.002688172043010753,
+          "recall_95": [
+            0.11697356023221872,
+            0.16361838853188335
+          ],
+          "false_positive_rate_95": [
+            0.0,
+            0.006738544474393531
+          ],
+          "accuracy": 0.3737188872620791
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          },
+          "malicious": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          }
+        },
+        "screen": {
+          "status": "below targets",
+          "criteria": {
+            "benign_warning_at_most_5pct": false,
+            "benign_malicious_at_most_1pct": true,
+            "detection_at_least_95pct": false,
+            "detection_drop_at_most_2pp": true
+          }
+        }
+      },
+      "control": {
+        "rows": 2732,
+        "distinct_domains_by_label": {
+          "benign": 715,
+          "malicious": 1433
+        },
+        "coverage": "historical only",
+        "model": {
+          "tn": 103,
+          "fp": 641,
+          "fn": 196,
+          "tp": 1792,
+          "recall": 0.9014084507042254,
+          "false_positive_rate": 0.8615591397849462,
+          "recall_95": [
+            0.8842202254310272,
+            0.916882189618666
+          ],
+          "false_positive_rate_95": [
+            0.8362129161118509,
+            0.885641157629833
+          ],
+          "accuracy": 0.6936310395314788
+        },
+        "final_warning": {
+          "tn": 78,
+          "fp": 666,
+          "fn": 107,
+          "tp": 1881,
+          "recall": 0.9461770623742455,
+          "false_positive_rate": 0.8951612903225806,
+          "recall_95": [
+            0.9332328933470886,
+            0.9579964825759391
+          ],
+          "false_positive_rate_95": [
+            0.8724825384972635,
+            0.916340157539425
+          ],
+          "accuracy": 0.7170571010248902
+        },
+        "final_malicious": {
+          "tn": 742,
+          "fp": 2,
+          "fn": 1707,
+          "tp": 281,
+          "recall": 0.14134808853118713,
+          "false_positive_rate": 0.002688172043010753,
+          "recall_95": [
+            0.11817073201159721,
+            0.1649259626856594
+          ],
+          "false_positive_rate_95": [
+            0.0,
+            0.006738544474393531
+          ],
+          "accuracy": 0.37445095168374815
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 3,
+            "removed_warnings": 10,
+            "row_rate_change": -0.009408602150537635,
+            "row_rate_change_95": [
+              -0.01968568605336948,
+              0.0
+            ],
+            "domain_macro_change": -0.009790209790209791
+          },
+          "malicious": {
+            "added_warnings": 11,
+            "removed_warnings": 8,
+            "row_rate_change": 0.0015090543259557343,
+            "row_rate_change_95": [
+              -0.002640584301302358,
+              0.005735290436062268
+            ],
+            "domain_macro_change": 0.0021295096312542233
+          }
+        },
+        "screen": {
+          "status": "below targets",
+          "criteria": {
+            "benign_warning_at_most_5pct": false,
+            "benign_malicious_at_most_1pct": true,
+            "detection_at_least_95pct": false,
+            "detection_drop_at_most_2pp": true
+          }
+        }
+      },
+      "candidate": {
+        "rows": 2732,
+        "distinct_domains_by_label": {
+          "benign": 715,
+          "malicious": 1433
+        },
+        "coverage": "historical only",
+        "model": {
+          "tn": 110,
+          "fp": 634,
+          "fn": 189,
+          "tp": 1799,
+          "recall": 0.9049295774647887,
+          "false_positive_rate": 0.8521505376344086,
+          "recall_95": [
+            0.8883356649111257,
+            0.9203250589017125
+          ],
+          "false_positive_rate_95": [
+            0.8266070692050537,
+            0.8756619177725735
+          ],
+          "accuracy": 0.6987554904831625
+        },
+        "final_warning": {
+          "tn": 82,
+          "fp": 662,
+          "fn": 112,
+          "tp": 1876,
+          "recall": 0.9436619718309859,
+          "false_positive_rate": 0.8897849462365591,
+          "recall_95": [
+            0.9303233656043688,
+            0.9559447490766539
+          ],
+          "false_positive_rate_95": [
+            0.8665723179501729,
+            0.9114102646160599
+          ],
+          "accuracy": 0.7166910688140556
+        },
+        "final_malicious": {
+          "tn": 742,
+          "fp": 2,
+          "fn": 1709,
+          "tp": 279,
+          "recall": 0.1403420523138833,
+          "false_positive_rate": 0.002688172043010753,
+          "recall_95": [
+            0.11708459203532111,
+            0.16407204861111105
+          ],
+          "false_positive_rate_95": [
+            0.0,
+            0.006738544474393531
+          ],
+          "accuracy": 0.3737188872620791
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 4,
+            "removed_warnings": 15,
+            "row_rate_change": -0.01478494623655914,
+            "row_rate_change_95": [
+              -0.025677415220098147,
+              -0.003973509933774834
+            ],
+            "domain_macro_change": -0.014685314685314685
+          },
+          "malicious": {
+            "added_warnings": 11,
+            "removed_warnings": 13,
+            "row_rate_change": -0.001006036217303823,
+            "row_rate_change_95": [
+              -0.00629304064557027,
+              0.0038247358745079527
+            ],
+            "domain_macro_change": -0.0007033750927679746
+          }
+        },
+        "screen": {
+          "status": "below targets",
+          "criteria": {
+            "benign_warning_at_most_5pct": false,
+            "benign_malicious_at_most_1pct": true,
+            "detection_at_least_95pct": false,
+            "detection_drop_at_most_2pp": true
+          }
+        }
+      }
+    },
+    "subdomain": {
+      "xgb": {
+        "rows": 4729,
+        "distinct_domains_by_label": {
+          "benign": 2681,
+          "malicious": 970
+        },
+        "coverage": "historical only",
+        "model": {
+          "tn": 1335,
+          "fp": 1558,
+          "fn": 251,
+          "tp": 1585,
+          "recall": 0.8632897603485838,
+          "false_positive_rate": 0.538541306602143,
+          "recall_95": [
+            0.810398366795954,
+            0.9076756647341445
+          ],
+          "false_positive_rate_95": [
+            0.5178316899150232,
+            0.5601517047979715
+          ],
+          "accuracy": 0.617466694861493
+        },
+        "final_warning": {
+          "tn": 1319,
+          "fp": 1574,
+          "fn": 160,
+          "tp": 1676,
+          "recall": 0.9128540305010894,
+          "false_positive_rate": 0.5440718976840649,
+          "recall_95": [
+            0.877760215085532,
+            0.9409450194511849
+          ],
+          "false_positive_rate_95": [
+            0.5226945281272259,
+            0.5642181363524791
+          ],
+          "accuracy": 0.633326284626771
+        },
+        "final_malicious": {
+          "tn": 2889,
+          "fp": 4,
+          "fn": 1283,
+          "tp": 553,
+          "recall": 0.30119825708061004,
+          "false_positive_rate": 0.00138264777048047,
+          "recall_95": [
+            0.1133272173838819,
+            0.5116033327531048
+          ],
+          "false_positive_rate_95": [
+            0.00034024600169443305,
+            0.0028410933320029896
+          ],
+          "accuracy": 0.7278494396278283
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          },
+          "malicious": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          }
+        },
+        "screen": {
+          "status": "below targets",
+          "criteria": {
+            "benign_warning_at_most_5pct": false,
+            "benign_malicious_at_most_1pct": true,
+            "detection_at_least_95pct": false,
+            "detection_drop_at_most_2pp": true
+          }
+        }
+      },
+      "control": {
+        "rows": 4729,
+        "distinct_domains_by_label": {
+          "benign": 2681,
+          "malicious": 970
+        },
+        "coverage": "historical only",
+        "model": {
+          "tn": 1334,
+          "fp": 1559,
+          "fn": 238,
+          "tp": 1598,
+          "recall": 0.8703703703703703,
+          "false_positive_rate": 0.5388869685447633,
+          "recall_95": [
+            0.817156187314104,
+            0.9127698303447493
+          ],
+          "false_positive_rate_95": [
+            0.5182324996486317,
+            0.5597016812706352
+          ],
+          "accuracy": 0.6200042292239374
+        },
+        "final_warning": {
+          "tn": 1320,
+          "fp": 1573,
+          "fn": 159,
+          "tp": 1677,
+          "recall": 0.9133986928104575,
+          "false_positive_rate": 0.5437262357414449,
+          "recall_95": [
+            0.8760359910004988,
+            0.9424243684767811
+          ],
+          "false_positive_rate_95": [
+            0.5235833771945954,
+            0.5649989539939879
+          ],
+          "accuracy": 0.6337492070205117
+        },
+        "final_malicious": {
+          "tn": 2889,
+          "fp": 4,
+          "fn": 1279,
+          "tp": 557,
+          "recall": 0.3033769063180828,
+          "false_positive_rate": 0.00138264777048047,
+          "recall_95": [
+            0.11586813018805141,
+            0.5087801456457922
+          ],
+          "false_positive_rate_95": [
+            0.00034024600169443305,
+            0.0028410933320029896
+          ],
+          "accuracy": 0.7286952844153098
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 1,
+            "removed_warnings": 2,
+            "row_rate_change": -0.0003456619426201175,
+            "row_rate_change_95": [
+              -0.0017012734079447519,
+              0.0006983240223463687
+            ],
+            "domain_macro_change": -0.00012433171702101205
+          },
+          "malicious": {
+            "added_warnings": 9,
+            "removed_warnings": 8,
+            "row_rate_change": 0.0005446623093681918,
+            "row_rate_change_95": [
+              -0.004982740595086983,
+              0.006230561951318001
+            ],
+            "domain_macro_change": -0.0038632664134563214
+          }
+        },
+        "screen": {
+          "status": "below targets",
+          "criteria": {
+            "benign_warning_at_most_5pct": false,
+            "benign_malicious_at_most_1pct": true,
+            "detection_at_least_95pct": false,
+            "detection_drop_at_most_2pp": true
+          }
+        }
+      },
+      "candidate": {
+        "rows": 4729,
+        "distinct_domains_by_label": {
+          "benign": 2681,
+          "malicious": 970
+        },
+        "coverage": "historical only",
+        "model": {
+          "tn": 1340,
+          "fp": 1553,
+          "fn": 253,
+          "tp": 1583,
+          "recall": 0.8622004357298475,
+          "false_positive_rate": 0.5368129968890425,
+          "recall_95": [
+            0.8080527709342169,
+            0.9090611214450645
+          ],
+          "false_positive_rate_95": [
+            0.5160830527497194,
+            0.5583971273355357
+          ],
+          "accuracy": 0.618101078452104
+        },
+        "final_warning": {
+          "tn": 1321,
+          "fp": 1572,
+          "fn": 165,
+          "tp": 1671,
+          "recall": 0.9101307189542484,
+          "false_positive_rate": 0.5433805737988248,
+          "recall_95": [
+            0.8738111415367646,
+            0.9416088350495925
+          ],
+          "false_positive_rate_95": [
+            0.522853056805838,
+            0.5646666331032769
+          ],
+          "accuracy": 0.6326919010361599
+        },
+        "final_malicious": {
+          "tn": 2889,
+          "fp": 4,
+          "fn": 1283,
+          "tp": 553,
+          "recall": 0.30119825708061004,
+          "false_positive_rate": 0.00138264777048047,
+          "recall_95": [
+            0.11279982710102335,
+            0.5116033327531048
+          ],
+          "false_positive_rate_95": [
+            0.00034024600169443305,
+            0.0028410933320029896
+          ],
+          "accuracy": 0.7278494396278283
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 3,
+            "removed_warnings": 5,
+            "row_rate_change": -0.000691323885240235,
+            "row_rate_change_95": [
+              -0.0027605721606442243,
+              0.0010463899546564353
+            ],
+            "domain_macro_change": -0.0004973268680840482
+          },
+          "malicious": {
+            "added_warnings": 9,
+            "removed_warnings": 14,
+            "row_rate_change": -0.0027233115468409588,
+            "row_rate_change_95": [
+              -0.009762298454010847,
+              0.0032576332713107046
+            ],
+            "domain_macro_change": -0.0022115210707180323
+          }
+        },
+        "screen": {
+          "status": "below targets",
+          "criteria": {
+            "benign_warning_at_most_5pct": false,
+            "benign_malicious_at_most_1pct": true,
+            "detection_at_least_95pct": false,
+            "detection_drop_at_most_2pp": true
+          }
+        }
+      }
+    },
+    "path_bearing": {
+      "xgb": {
+        "rows": 4637,
+        "distinct_domains_by_label": {
+          "benign": 1420,
+          "malicious": 1660
+        },
+        "coverage": "historical only",
+        "model": {
+          "tn": 418,
+          "fp": 1223,
+          "fn": 302,
+          "tp": 2694,
+          "recall": 0.8991989319092123,
+          "false_positive_rate": 0.7452772699573431,
+          "recall_95": [
+            0.8705241341404766,
+            0.924714392009202
+          ],
+          "false_positive_rate_95": [
+            0.7187481174698795,
+            0.7707839912197907
+          ],
+          "accuracy": 0.6711235712745309
+        },
+        "final_warning": {
+          "tn": 405,
+          "fp": 1236,
+          "fn": 183,
+          "tp": 2813,
+          "recall": 0.9389185580774366,
+          "false_positive_rate": 0.753199268738574,
+          "recall_95": [
+            0.9209478069505624,
+            0.9545338435885863
+          ],
+          "false_positive_rate_95": [
+            0.7279309479315526,
+            0.7780531124060066
+          ],
+          "accuracy": 0.6939831787793832
+        },
+        "final_malicious": {
+          "tn": 1635,
+          "fp": 6,
+          "fn": 2204,
+          "tp": 792,
+          "recall": 0.2643524699599466,
+          "false_positive_rate": 0.003656307129798903,
+          "recall_95": [
+            0.146546030535737,
+            0.427044026455241
+          ],
+          "false_positive_rate_95": [
+            0.001204057716862709,
+            0.006836544437538844
+          ],
+          "accuracy": 0.5233987491912875
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          },
+          "malicious": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          }
+        },
+        "screen": {
+          "status": "below targets",
+          "criteria": {
+            "benign_warning_at_most_5pct": false,
+            "benign_malicious_at_most_1pct": true,
+            "detection_at_least_95pct": false,
+            "detection_drop_at_most_2pp": true
+          }
+        }
+      },
+      "control": {
+        "rows": 4637,
+        "distinct_domains_by_label": {
+          "benign": 1420,
+          "malicious": 1660
+        },
+        "coverage": "historical only",
+        "model": {
+          "tn": 416,
+          "fp": 1225,
+          "fn": 297,
+          "tp": 2699,
+          "recall": 0.9008678237650201,
+          "false_positive_rate": 0.7464960390006093,
+          "recall_95": [
+            0.8747996193203647,
+            0.9254143495748072
+          ],
+          "false_positive_rate_95": [
+            0.7203828227051419,
+            0.771448654620076
+          ],
+          "accuracy": 0.6717705412982532
+        },
+        "final_warning": {
+          "tn": 405,
+          "fp": 1236,
+          "fn": 187,
+          "tp": 2809,
+          "recall": 0.9375834445927904,
+          "false_positive_rate": 0.753199268738574,
+          "recall_95": [
+            0.9198285854341022,
+            0.9534636181735522
+          ],
+          "false_positive_rate_95": [
+            0.7272685366262502,
+            0.7783760378827193
+          ],
+          "accuracy": 0.6931205520810869
+        },
+        "final_malicious": {
+          "tn": 1635,
+          "fp": 6,
+          "fn": 2198,
+          "tp": 798,
+          "recall": 0.26635514018691586,
+          "false_positive_rate": 0.003656307129798903,
+          "recall_95": [
+            0.14838395022006,
+            0.4205478958973798
+          ],
+          "false_positive_rate_95": [
+            0.001204057716862709,
+            0.006836544437538844
+          ],
+          "accuracy": 0.5246926892387319
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 1,
+            "removed_warnings": 1,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              -0.00182370820668693,
+              0.0018184032775993787
+            ],
+            "domain_macro_change": 0.0004694835680751174
+          },
+          "malicious": {
+            "added_warnings": 11,
+            "removed_warnings": 15,
+            "row_rate_change": -0.0013351134846461949,
+            "row_rate_change_95": [
+              -0.00471228062634658,
+              0.001912340163189694
+            ],
+            "domain_macro_change": -0.001466580608146873
+          }
+        },
+        "screen": {
+          "status": "below targets",
+          "criteria": {
+            "benign_warning_at_most_5pct": false,
+            "benign_malicious_at_most_1pct": true,
+            "detection_at_least_95pct": false,
+            "detection_drop_at_most_2pp": true
+          }
+        }
+      },
+      "candidate": {
+        "rows": 4637,
+        "distinct_domains_by_label": {
+          "benign": 1420,
+          "malicious": 1660
+        },
+        "coverage": "historical only",
+        "model": {
+          "tn": 438,
+          "fp": 1203,
+          "fn": 298,
+          "tp": 2698,
+          "recall": 0.9005340453938585,
+          "false_positive_rate": 0.7330895795246801,
+          "recall_95": [
+            0.8738770477618828,
+            0.9258180335039663
+          ],
+          "false_positive_rate_95": [
+            0.7062800184729063,
+            0.7581362083299157
+          ],
+          "accuracy": 0.6762993314643089
+        },
+        "final_warning": {
+          "tn": 416,
+          "fp": 1225,
+          "fn": 190,
+          "tp": 2806,
+          "recall": 0.9365821094793058,
+          "false_positive_rate": 0.7464960390006093,
+          "recall_95": [
+            0.9174044739679176,
+            0.9522698726032587
+          ],
+          "false_positive_rate_95": [
+            0.7208471913226514,
+            0.7711237661768937
+          ],
+          "accuracy": 0.6948458054776795
+        },
+        "final_malicious": {
+          "tn": 1635,
+          "fp": 6,
+          "fn": 2202,
+          "tp": 794,
+          "recall": 0.2650200267022697,
+          "false_positive_rate": 0.003656307129798903,
+          "recall_95": [
+            0.14828439298659488,
+            0.42565009828699796
+          ],
+          "false_positive_rate_95": [
+            0.001204057716862709,
+            0.006836544437538844
+          ],
+          "accuracy": 0.5238300625404356
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 2,
+            "removed_warnings": 13,
+            "row_rate_change": -0.006703229737964655,
+            "row_rate_change_95": [
+              -0.011229620187858665,
+              -0.0023894862604540022
+            ],
+            "domain_macro_change": -0.006924882629107981
+          },
+          "malicious": {
+            "added_warnings": 13,
+            "removed_warnings": 20,
+            "row_rate_change": -0.002336448598130841,
+            "row_rate_change_95": [
+              -0.006384894380602012,
+              0.001379292409196099
+            ],
+            "domain_macro_change": -0.002375932300631096
+          }
+        },
+        "screen": {
+          "status": "below targets",
+          "criteria": {
+            "benign_warning_at_most_5pct": false,
+            "benign_malicious_at_most_1pct": true,
+            "detection_at_least_95pct": false,
+            "detection_drop_at_most_2pp": true
+          }
+        }
+      }
+    },
+    "root_only": {
+      "xgb": {
+        "rows": 2760,
+        "distinct_domains_by_label": {
+          "benign": 1974,
+          "malicious": 693
+        },
+        "coverage": "historical only",
+        "model": {
+          "tn": 1008,
+          "fp": 975,
+          "fn": 131,
+          "tp": 646,
+          "recall": 0.8314028314028314,
+          "false_positive_rate": 0.491679273827534,
+          "recall_95": [
+            0.7981854908515186,
+            0.8605337764514378
+          ],
+          "false_positive_rate_95": [
+            0.46841679405913994,
+            0.51352978684642
+          ],
+          "accuracy": 0.5992753623188406
+        },
+        "final_warning": {
+          "tn": 976,
+          "fp": 1007,
+          "fn": 80,
+          "tp": 697,
+          "recall": 0.8970398970398971,
+          "false_positive_rate": 0.507816439737771,
+          "recall_95": [
+            0.8714964069807232,
+            0.9200013106159896
+          ],
+          "false_positive_rate_95": [
+            0.48614609571788414,
+            0.530920060331825
+          ],
+          "accuracy": 0.606159420289855
+        },
+        "final_malicious": {
+          "tn": 1983,
+          "fp": 0,
+          "fn": 742,
+          "tp": 35,
+          "recall": 0.04504504504504504,
+          "false_positive_rate": 0.0,
+          "recall_95": [
+            0.031088082901554404,
+            0.060484932088285225
+          ],
+          "false_positive_rate_95": [
+            0.0,
+            0.0
+          ],
+          "accuracy": 0.731159420289855
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          },
+          "malicious": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          }
+        },
+        "screen": {
+          "status": "below targets",
+          "criteria": {
+            "benign_warning_at_most_5pct": false,
+            "benign_malicious_at_most_1pct": true,
+            "detection_at_least_95pct": false,
+            "detection_drop_at_most_2pp": true
+          }
+        }
+      },
+      "control": {
+        "rows": 2760,
+        "distinct_domains_by_label": {
+          "benign": 1974,
+          "malicious": 693
+        },
+        "coverage": "historical only",
+        "model": {
+          "tn": 1011,
+          "fp": 972,
+          "fn": 127,
+          "tp": 650,
+          "recall": 0.8365508365508365,
+          "false_positive_rate": 0.49016641452344933,
+          "recall_95": [
+            0.8068028770765272,
+            0.8635778635778636
+          ],
+          "false_positive_rate_95": [
+            0.4669684048384005,
+            0.5113411639664046
+          ],
+          "accuracy": 0.6018115942028985
+        },
+        "final_warning": {
+          "tn": 983,
+          "fp": 1000,
+          "fn": 72,
+          "tp": 705,
+          "recall": 0.9073359073359073,
+          "false_positive_rate": 0.5042864346949067,
+          "recall_95": [
+            0.8833113231036621,
+            0.9302631578947368
+          ],
+          "false_positive_rate_95": [
+            0.4827891753944054,
+            0.5273738674209912
+          ],
+          "accuracy": 0.6115942028985507
+        },
+        "final_malicious": {
+          "tn": 1983,
+          "fp": 0,
+          "fn": 742,
+          "tp": 35,
+          "recall": 0.04504504504504504,
+          "false_positive_rate": 0.0,
+          "recall_95": [
+            0.031088082901554404,
+            0.060484932088285225
+          ],
+          "false_positive_rate_95": [
+            0.0,
+            0.0
+          ],
+          "accuracy": 0.731159420289855
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 3,
+            "removed_warnings": 10,
+            "row_rate_change": -0.0035300050428643467,
+            "row_rate_change_95": [
+              -0.0075491639767248445,
+              0.0
+            ],
+            "domain_macro_change": -0.0035460992907801418
+          },
+          "malicious": {
+            "added_warnings": 9,
+            "removed_warnings": 1,
+            "row_rate_change": 0.010296010296010296,
+            "row_rate_change_95": [
+              0.001320916940352929,
+              0.020682526259569158
+            ],
+            "domain_macro_change": 0.005359719645433932
+          }
+        },
+        "screen": {
+          "status": "below targets",
+          "criteria": {
+            "benign_warning_at_most_5pct": false,
+            "benign_malicious_at_most_1pct": true,
+            "detection_at_least_95pct": false,
+            "detection_drop_at_most_2pp": true
+          }
+        }
+      },
+      "candidate": {
+        "rows": 2760,
+        "distinct_domains_by_label": {
+          "benign": 1974,
+          "malicious": 693
+        },
+        "coverage": "historical only",
+        "model": {
+          "tn": 1002,
+          "fp": 981,
+          "fn": 133,
+          "tp": 644,
+          "recall": 0.8288288288288288,
+          "false_positive_rate": 0.4947049924357035,
+          "recall_95": [
+            0.7943424696613223,
+            0.8575277784537936
+          ],
+          "false_positive_rate_95": [
+            0.47138934896896695,
+            0.5166012743125419
+          ],
+          "accuracy": 0.5963768115942029
+        },
+        "final_warning": {
+          "tn": 978,
+          "fp": 1005,
+          "fn": 80,
+          "tp": 697,
+          "recall": 0.8970398970398971,
+          "false_positive_rate": 0.5068078668683812,
+          "recall_95": [
+            0.8676640141340034,
+            0.9230769230769231
+          ],
+          "false_positive_rate_95": [
+            0.48531925294975475,
+            0.529918308910224
+          ],
+          "accuracy": 0.6068840579710145
+        },
+        "final_malicious": {
+          "tn": 1983,
+          "fp": 0,
+          "fn": 742,
+          "tp": 35,
+          "recall": 0.04504504504504504,
+          "false_positive_rate": 0.0,
+          "recall_95": [
+            0.031088082901554404,
+            0.060484932088285225
+          ],
+          "false_positive_rate_95": [
+            0.0,
+            0.0
+          ],
+          "accuracy": 0.731159420289855
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 5,
+            "removed_warnings": 7,
+            "row_rate_change": -0.0010085728693898135,
+            "row_rate_change_95": [
+              -0.004540867810292634,
+              0.0025063915439024476
+            ],
+            "domain_macro_change": -0.0010131712259371835
+          },
+          "malicious": {
+            "added_warnings": 7,
+            "removed_warnings": 7,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              -0.013497762584987813,
+              0.011703511053315995
+            ],
+            "domain_macro_change": 0.0029547172404315258
+          }
+        },
+        "screen": {
+          "status": "below targets",
+          "criteria": {
+            "benign_warning_at_most_5pct": false,
+            "benign_malicious_at_most_1pct": true,
+            "detection_at_least_95pct": false,
+            "detection_drop_at_most_2pp": true
+          }
+        }
+      }
+    },
+    "root_with_query_or_fragment": {
+      "xgb": {
+        "rows": 64,
+        "distinct_domains_by_label": {
+          "benign": 13,
+          "malicious": 45
+        },
+        "coverage": "insufficient evidence",
+        "model": {
+          "tn": 9,
+          "fp": 4,
+          "fn": 10,
+          "tp": 41,
+          "recall": 0.803921568627451,
+          "false_positive_rate": 0.3076923076923077,
+          "recall_95": null,
+          "false_positive_rate_95": null,
+          "accuracy": 0.78125
+        },
+        "final_warning": {
+          "tn": 9,
+          "fp": 4,
+          "fn": 7,
+          "tp": 44,
+          "recall": 0.8627450980392157,
+          "false_positive_rate": 0.3076923076923077,
+          "recall_95": null,
+          "false_positive_rate_95": null,
+          "accuracy": 0.828125
+        },
+        "final_malicious": {
+          "tn": 13,
+          "fp": 0,
+          "fn": 46,
+          "tp": 5,
+          "recall": 0.09803921568627451,
+          "false_positive_rate": 0.0,
+          "recall_95": null,
+          "false_positive_rate_95": null,
+          "accuracy": 0.28125
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": null,
+            "domain_macro_change": 0.0
+          },
+          "malicious": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": null,
+            "domain_macro_change": 0.0
+          }
+        },
+        "screen": {
+          "status": "insufficient evidence"
+        }
+      },
+      "control": {
+        "rows": 64,
+        "distinct_domains_by_label": {
+          "benign": 13,
+          "malicious": 45
+        },
+        "coverage": "insufficient evidence",
+        "model": {
+          "tn": 10,
+          "fp": 3,
+          "fn": 10,
+          "tp": 41,
+          "recall": 0.803921568627451,
+          "false_positive_rate": 0.23076923076923078,
+          "recall_95": null,
+          "false_positive_rate_95": null,
+          "accuracy": 0.796875
+        },
+        "final_warning": {
+          "tn": 10,
+          "fp": 3,
+          "fn": 7,
+          "tp": 44,
+          "recall": 0.8627450980392157,
+          "false_positive_rate": 0.23076923076923078,
+          "recall_95": null,
+          "false_positive_rate_95": null,
+          "accuracy": 0.84375
+        },
+        "final_malicious": {
+          "tn": 13,
+          "fp": 0,
+          "fn": 46,
+          "tp": 5,
+          "recall": 0.09803921568627451,
+          "false_positive_rate": 0.0,
+          "recall_95": null,
+          "false_positive_rate_95": null,
+          "accuracy": 0.28125
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 0,
+            "removed_warnings": 1,
+            "row_rate_change": -0.07692307692307693,
+            "row_rate_change_95": null,
+            "domain_macro_change": -0.07692307692307693
+          },
+          "malicious": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": null,
+            "domain_macro_change": 0.0
+          }
+        },
+        "screen": {
+          "status": "insufficient evidence"
+        }
+      },
+      "candidate": {
+        "rows": 64,
+        "distinct_domains_by_label": {
+          "benign": 13,
+          "malicious": 45
+        },
+        "coverage": "insufficient evidence",
+        "model": {
+          "tn": 10,
+          "fp": 3,
+          "fn": 11,
+          "tp": 40,
+          "recall": 0.7843137254901961,
+          "false_positive_rate": 0.23076923076923078,
+          "recall_95": null,
+          "false_positive_rate_95": null,
+          "accuracy": 0.78125
+        },
+        "final_warning": {
+          "tn": 9,
+          "fp": 4,
+          "fn": 7,
+          "tp": 44,
+          "recall": 0.8627450980392157,
+          "false_positive_rate": 0.3076923076923077,
+          "recall_95": null,
+          "false_positive_rate_95": null,
+          "accuracy": 0.828125
+        },
+        "final_malicious": {
+          "tn": 13,
+          "fp": 0,
+          "fn": 48,
+          "tp": 3,
+          "recall": 0.058823529411764705,
+          "false_positive_rate": 0.0,
+          "recall_95": null,
+          "false_positive_rate_95": null,
+          "accuracy": 0.25
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": null,
+            "domain_macro_change": 0.0
+          },
+          "malicious": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": null,
+            "domain_macro_change": 0.0
+          }
+        },
+        "screen": {
+          "status": "insufficient evidence"
+        }
+      }
+    },
+    "http apex": {
+      "xgb": {
+        "rows": 1819,
+        "distinct_domains_by_label": {
+          "benign": 495,
+          "malicious": 936
+        },
+        "coverage": "historical only",
+        "model": {
+          "tn": 0,
+          "fp": 515,
+          "fn": 0,
+          "tp": 1304,
+          "recall": 1.0,
+          "false_positive_rate": 1.0,
+          "recall_95": [
+            1.0,
+            1.0
+          ],
+          "false_positive_rate_95": [
+            1.0,
+            1.0
+          ],
+          "accuracy": 0.7168774051676745
+        },
+        "final_warning": {
+          "tn": 0,
+          "fp": 515,
+          "fn": 0,
+          "tp": 1304,
+          "recall": 1.0,
+          "false_positive_rate": 1.0,
+          "recall_95": [
+            1.0,
+            1.0
+          ],
+          "false_positive_rate_95": [
+            1.0,
+            1.0
+          ],
+          "accuracy": 0.7168774051676745
+        },
+        "final_malicious": {
+          "tn": 513,
+          "fp": 2,
+          "fn": 1079,
+          "tp": 225,
+          "recall": 0.17254601226993865,
+          "false_positive_rate": 0.003883495145631068,
+          "recall_95": [
+            0.14241039966484165,
+            0.2039068738482801
+          ],
+          "false_positive_rate_95": [
+            0.0,
+            0.00980392156862745
+          ],
+          "accuracy": 0.405717427157779
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          },
+          "malicious": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          }
+        },
+        "screen": {
+          "status": "below targets",
+          "criteria": {
+            "benign_warning_at_most_5pct": false,
+            "benign_malicious_at_most_1pct": true,
+            "detection_at_least_95pct": true,
+            "detection_drop_at_most_2pp": true
+          }
+        }
+      },
+      "control": {
+        "rows": 1819,
+        "distinct_domains_by_label": {
+          "benign": 495,
+          "malicious": 936
+        },
+        "coverage": "historical only",
+        "model": {
+          "tn": 0,
+          "fp": 515,
+          "fn": 0,
+          "tp": 1304,
+          "recall": 1.0,
+          "false_positive_rate": 1.0,
+          "recall_95": [
+            1.0,
+            1.0
+          ],
+          "false_positive_rate_95": [
+            1.0,
+            1.0
+          ],
+          "accuracy": 0.7168774051676745
+        },
+        "final_warning": {
+          "tn": 0,
+          "fp": 515,
+          "fn": 0,
+          "tp": 1304,
+          "recall": 1.0,
+          "false_positive_rate": 1.0,
+          "recall_95": [
+            1.0,
+            1.0
+          ],
+          "false_positive_rate_95": [
+            1.0,
+            1.0
+          ],
+          "accuracy": 0.7168774051676745
+        },
+        "final_malicious": {
+          "tn": 513,
+          "fp": 2,
+          "fn": 1079,
+          "tp": 225,
+          "recall": 0.17254601226993865,
+          "false_positive_rate": 0.003883495145631068,
+          "recall_95": [
+            0.14241039966484165,
+            0.2039068738482801
+          ],
+          "false_positive_rate_95": [
+            0.0,
+            0.00980392156862745
+          ],
+          "accuracy": 0.405717427157779
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          },
+          "malicious": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          }
+        },
+        "screen": {
+          "status": "below targets",
+          "criteria": {
+            "benign_warning_at_most_5pct": false,
+            "benign_malicious_at_most_1pct": true,
+            "detection_at_least_95pct": true,
+            "detection_drop_at_most_2pp": true
+          }
+        }
+      },
+      "candidate": {
+        "rows": 1819,
+        "distinct_domains_by_label": {
+          "benign": 495,
+          "malicious": 936
+        },
+        "coverage": "historical only",
+        "model": {
+          "tn": 9,
+          "fp": 506,
+          "fn": 0,
+          "tp": 1304,
+          "recall": 1.0,
+          "false_positive_rate": 0.9825242718446602,
+          "recall_95": [
+            1.0,
+            1.0
+          ],
+          "false_positive_rate_95": [
+            0.9706457925636007,
+            0.9922932414406404
+          ],
+          "accuracy": 0.7218251786695987
+        },
+        "final_warning": {
+          "tn": 8,
+          "fp": 507,
+          "fn": 0,
+          "tp": 1304,
+          "recall": 1.0,
+          "false_positive_rate": 0.9844660194174757,
+          "recall_95": [
+            1.0,
+            1.0
+          ],
+          "false_positive_rate_95": [
+            0.9727626459143969,
+            0.994140625
+          ],
+          "accuracy": 0.7212754260582738
+        },
+        "final_malicious": {
+          "tn": 513,
+          "fp": 2,
+          "fn": 1079,
+          "tp": 225,
+          "recall": 0.17254601226993865,
+          "false_positive_rate": 0.003883495145631068,
+          "recall_95": [
+            0.14241039966484165,
+            0.2039068738482801
+          ],
+          "false_positive_rate_95": [
+            0.0,
+            0.00980392156862745
+          ],
+          "accuracy": 0.405717427157779
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 0,
+            "removed_warnings": 8,
+            "row_rate_change": -0.015533980582524271,
+            "row_rate_change_95": [
+              -0.027237354085603113,
+              -0.005859375
+            ],
+            "domain_macro_change": -0.015151515151515152
+          },
+          "malicious": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          }
+        },
+        "screen": {
+          "status": "below targets",
+          "criteria": {
+            "benign_warning_at_most_5pct": false,
+            "benign_malicious_at_most_1pct": true,
+            "detection_at_least_95pct": true,
+            "detection_drop_at_most_2pp": true
+          }
+        }
+      }
+    },
+    "http subdomain": {
+      "xgb": {
+        "rows": 2752,
+        "distinct_domains_by_label": {
+          "benign": 1397,
+          "malicious": 704
+        },
+        "coverage": "historical only",
+        "model": {
+          "tn": 0,
+          "fp": 1549,
+          "fn": 0,
+          "tp": 1203,
+          "recall": 1.0,
+          "false_positive_rate": 1.0,
+          "recall_95": [
+            1.0,
+            1.0
+          ],
+          "false_positive_rate_95": [
+            1.0,
+            1.0
+          ],
+          "accuracy": 0.43713662790697677
+        },
+        "final_warning": {
+          "tn": 0,
+          "fp": 1549,
+          "fn": 0,
+          "tp": 1203,
+          "recall": 1.0,
+          "false_positive_rate": 1.0,
+          "recall_95": [
+            1.0,
+            1.0
+          ],
+          "false_positive_rate_95": [
+            1.0,
+            1.0
+          ],
+          "accuracy": 0.43713662790697677
+        },
+        "final_malicious": {
+          "tn": 1545,
+          "fp": 4,
+          "fn": 877,
+          "tp": 326,
+          "recall": 0.2709891936824605,
+          "false_positive_rate": 0.0025823111684958036,
+          "recall_95": [
+            0.12438773418623515,
+            0.45460518010164913
+          ],
+          "false_positive_rate_95": [
+            0.0,
+            0.005330853977357377
+          ],
+          "accuracy": 0.6798691860465116
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          },
+          "malicious": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          }
+        },
+        "screen": {
+          "status": "below targets",
+          "criteria": {
+            "benign_warning_at_most_5pct": false,
+            "benign_malicious_at_most_1pct": true,
+            "detection_at_least_95pct": true,
+            "detection_drop_at_most_2pp": true
+          }
+        }
+      },
+      "control": {
+        "rows": 2752,
+        "distinct_domains_by_label": {
+          "benign": 1397,
+          "malicious": 704
+        },
+        "coverage": "historical only",
+        "model": {
+          "tn": 0,
+          "fp": 1549,
+          "fn": 0,
+          "tp": 1203,
+          "recall": 1.0,
+          "false_positive_rate": 1.0,
+          "recall_95": [
+            1.0,
+            1.0
+          ],
+          "false_positive_rate_95": [
+            1.0,
+            1.0
+          ],
+          "accuracy": 0.43713662790697677
+        },
+        "final_warning": {
+          "tn": 0,
+          "fp": 1549,
+          "fn": 0,
+          "tp": 1203,
+          "recall": 1.0,
+          "false_positive_rate": 1.0,
+          "recall_95": [
+            1.0,
+            1.0
+          ],
+          "false_positive_rate_95": [
+            1.0,
+            1.0
+          ],
+          "accuracy": 0.43713662790697677
+        },
+        "final_malicious": {
+          "tn": 1545,
+          "fp": 4,
+          "fn": 877,
+          "tp": 326,
+          "recall": 0.2709891936824605,
+          "false_positive_rate": 0.0025823111684958036,
+          "recall_95": [
+            0.12438773418623515,
+            0.45460518010164913
+          ],
+          "false_positive_rate_95": [
+            0.0,
+            0.005330853977357377
+          ],
+          "accuracy": 0.6798691860465116
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          },
+          "malicious": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          }
+        },
+        "screen": {
+          "status": "below targets",
+          "criteria": {
+            "benign_warning_at_most_5pct": false,
+            "benign_malicious_at_most_1pct": true,
+            "detection_at_least_95pct": true,
+            "detection_drop_at_most_2pp": true
+          }
+        }
+      },
+      "candidate": {
+        "rows": 2752,
+        "distinct_domains_by_label": {
+          "benign": 1397,
+          "malicious": 704
+        },
+        "coverage": "historical only",
+        "model": {
+          "tn": 5,
+          "fp": 1544,
+          "fn": 0,
+          "tp": 1203,
+          "recall": 1.0,
+          "false_positive_rate": 0.9967721110393802,
+          "recall_95": [
+            1.0,
+            1.0
+          ],
+          "false_positive_rate_95": [
+            0.9934848097762449,
+            0.9993464159014357
+          ],
+          "accuracy": 0.438953488372093
+        },
+        "final_warning": {
+          "tn": 3,
+          "fp": 1546,
+          "fn": 0,
+          "tp": 1203,
+          "recall": 1.0,
+          "false_positive_rate": 0.9980632666236281,
+          "recall_95": [
+            1.0,
+            1.0
+          ],
+          "false_positive_rate_95": [
+            0.9954663212435233,
+            1.0
+          ],
+          "accuracy": 0.4382267441860465
+        },
+        "final_malicious": {
+          "tn": 1545,
+          "fp": 4,
+          "fn": 877,
+          "tp": 326,
+          "recall": 0.2709891936824605,
+          "false_positive_rate": 0.0025823111684958036,
+          "recall_95": [
+            0.12438773418623515,
+            0.45460518010164913
+          ],
+          "false_positive_rate_95": [
+            0.0,
+            0.005330853977357377
+          ],
+          "accuracy": 0.6798691860465116
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 0,
+            "removed_warnings": 3,
+            "row_rate_change": -0.001936733376371853,
+            "row_rate_change_95": [
+              -0.0045336787564766836,
+              0.0
+            ],
+            "domain_macro_change": -0.0021474588403722263
+          },
+          "malicious": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          }
+        },
+        "screen": {
+          "status": "below targets",
+          "criteria": {
+            "benign_warning_at_most_5pct": false,
+            "benign_malicious_at_most_1pct": true,
+            "detection_at_least_95pct": true,
+            "detection_drop_at_most_2pp": true
+          }
+        }
+      }
+    },
+    "http root_only": {
+      "xgb": {
+        "rows": 1409,
+        "distinct_domains_by_label": {
+          "benign": 921,
+          "malicious": 452
+        },
+        "coverage": "historical only",
+        "model": {
+          "tn": 0,
+          "fp": 927,
+          "fn": 0,
+          "tp": 482,
+          "recall": 1.0,
+          "false_positive_rate": 1.0,
+          "recall_95": [
+            1.0,
+            1.0
+          ],
+          "false_positive_rate_95": [
+            1.0,
+            1.0
+          ],
+          "accuracy": 0.3420865862313698
+        },
+        "final_warning": {
+          "tn": 0,
+          "fp": 927,
+          "fn": 0,
+          "tp": 482,
+          "recall": 1.0,
+          "false_positive_rate": 1.0,
+          "recall_95": [
+            1.0,
+            1.0
+          ],
+          "false_positive_rate_95": [
+            1.0,
+            1.0
+          ],
+          "accuracy": 0.3420865862313698
+        },
+        "final_malicious": {
+          "tn": 927,
+          "fp": 0,
+          "fn": 452,
+          "tp": 30,
+          "recall": 0.06224066390041494,
+          "false_positive_rate": 0.0,
+          "recall_95": [
+            0.04149377593360996,
+            0.0845701998846819
+          ],
+          "false_positive_rate_95": [
+            0.0,
+            0.0
+          ],
+          "accuracy": 0.6792051100070973
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          },
+          "malicious": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          }
+        },
+        "screen": {
+          "status": "below targets",
+          "criteria": {
+            "benign_warning_at_most_5pct": false,
+            "benign_malicious_at_most_1pct": true,
+            "detection_at_least_95pct": true,
+            "detection_drop_at_most_2pp": true
+          }
+        }
+      },
+      "control": {
+        "rows": 1409,
+        "distinct_domains_by_label": {
+          "benign": 921,
+          "malicious": 452
+        },
+        "coverage": "historical only",
+        "model": {
+          "tn": 0,
+          "fp": 927,
+          "fn": 0,
+          "tp": 482,
+          "recall": 1.0,
+          "false_positive_rate": 1.0,
+          "recall_95": [
+            1.0,
+            1.0
+          ],
+          "false_positive_rate_95": [
+            1.0,
+            1.0
+          ],
+          "accuracy": 0.3420865862313698
+        },
+        "final_warning": {
+          "tn": 0,
+          "fp": 927,
+          "fn": 0,
+          "tp": 482,
+          "recall": 1.0,
+          "false_positive_rate": 1.0,
+          "recall_95": [
+            1.0,
+            1.0
+          ],
+          "false_positive_rate_95": [
+            1.0,
+            1.0
+          ],
+          "accuracy": 0.3420865862313698
+        },
+        "final_malicious": {
+          "tn": 927,
+          "fp": 0,
+          "fn": 452,
+          "tp": 30,
+          "recall": 0.06224066390041494,
+          "false_positive_rate": 0.0,
+          "recall_95": [
+            0.04149377593360996,
+            0.0845701998846819
+          ],
+          "false_positive_rate_95": [
+            0.0,
+            0.0
+          ],
+          "accuracy": 0.6792051100070973
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          },
+          "malicious": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          }
+        },
+        "screen": {
+          "status": "below targets",
+          "criteria": {
+            "benign_warning_at_most_5pct": false,
+            "benign_malicious_at_most_1pct": true,
+            "detection_at_least_95pct": true,
+            "detection_drop_at_most_2pp": true
+          }
+        }
+      },
+      "candidate": {
+        "rows": 1409,
+        "distinct_domains_by_label": {
+          "benign": 921,
+          "malicious": 452
+        },
+        "coverage": "historical only",
+        "model": {
+          "tn": 0,
+          "fp": 927,
+          "fn": 0,
+          "tp": 482,
+          "recall": 1.0,
+          "false_positive_rate": 1.0,
+          "recall_95": [
+            1.0,
+            1.0
+          ],
+          "false_positive_rate_95": [
+            1.0,
+            1.0
+          ],
+          "accuracy": 0.3420865862313698
+        },
+        "final_warning": {
+          "tn": 0,
+          "fp": 927,
+          "fn": 0,
+          "tp": 482,
+          "recall": 1.0,
+          "false_positive_rate": 1.0,
+          "recall_95": [
+            1.0,
+            1.0
+          ],
+          "false_positive_rate_95": [
+            1.0,
+            1.0
+          ],
+          "accuracy": 0.3420865862313698
+        },
+        "final_malicious": {
+          "tn": 927,
+          "fp": 0,
+          "fn": 452,
+          "tp": 30,
+          "recall": 0.06224066390041494,
+          "false_positive_rate": 0.0,
+          "recall_95": [
+            0.04149377593360996,
+            0.0845701998846819
+          ],
+          "false_positive_rate_95": [
+            0.0,
+            0.0
+          ],
+          "accuracy": 0.6792051100070973
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          },
+          "malicious": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          }
+        },
+        "screen": {
+          "status": "below targets",
+          "criteria": {
+            "benign_warning_at_most_5pct": false,
+            "benign_malicious_at_most_1pct": true,
+            "detection_at_least_95pct": true,
+            "detection_drop_at_most_2pp": true
+          }
+        }
+      }
+    },
+    "http path_bearing": {
+      "xgb": {
+        "rows": 3142,
+        "distinct_domains_by_label": {
+          "benign": 975,
+          "malicious": 1154
+        },
+        "coverage": "historical only",
+        "model": {
+          "tn": 0,
+          "fp": 1136,
+          "fn": 0,
+          "tp": 2006,
+          "recall": 1.0,
+          "false_positive_rate": 1.0,
+          "recall_95": [
+            1.0,
+            1.0
+          ],
+          "false_positive_rate_95": [
+            1.0,
+            1.0
+          ],
+          "accuracy": 0.6384468491406747
+        },
+        "final_warning": {
+          "tn": 0,
+          "fp": 1136,
+          "fn": 0,
+          "tp": 2006,
+          "recall": 1.0,
+          "false_positive_rate": 1.0,
+          "recall_95": [
+            1.0,
+            1.0
+          ],
+          "false_positive_rate_95": [
+            1.0,
+            1.0
+          ],
+          "accuracy": 0.6384468491406747
+        },
+        "final_malicious": {
+          "tn": 1130,
+          "fp": 6,
+          "fn": 1488,
+          "tp": 518,
+          "recall": 0.25822532402791626,
+          "false_positive_rate": 0.00528169014084507,
+          "recall_95": [
+            0.16701284799053306,
+            0.373305790960452
+          ],
+          "false_positive_rate_95": [
+            0.0017406440382941688,
+            0.009856851825063887
+          ],
+          "accuracy": 0.524506683640993
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          },
+          "malicious": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          }
+        },
+        "screen": {
+          "status": "below targets",
+          "criteria": {
+            "benign_warning_at_most_5pct": false,
+            "benign_malicious_at_most_1pct": true,
+            "detection_at_least_95pct": true,
+            "detection_drop_at_most_2pp": true
+          }
+        }
+      },
+      "control": {
+        "rows": 3142,
+        "distinct_domains_by_label": {
+          "benign": 975,
+          "malicious": 1154
+        },
+        "coverage": "historical only",
+        "model": {
+          "tn": 0,
+          "fp": 1136,
+          "fn": 0,
+          "tp": 2006,
+          "recall": 1.0,
+          "false_positive_rate": 1.0,
+          "recall_95": [
+            1.0,
+            1.0
+          ],
+          "false_positive_rate_95": [
+            1.0,
+            1.0
+          ],
+          "accuracy": 0.6384468491406747
+        },
+        "final_warning": {
+          "tn": 0,
+          "fp": 1136,
+          "fn": 0,
+          "tp": 2006,
+          "recall": 1.0,
+          "false_positive_rate": 1.0,
+          "recall_95": [
+            1.0,
+            1.0
+          ],
+          "false_positive_rate_95": [
+            1.0,
+            1.0
+          ],
+          "accuracy": 0.6384468491406747
+        },
+        "final_malicious": {
+          "tn": 1130,
+          "fp": 6,
+          "fn": 1488,
+          "tp": 518,
+          "recall": 0.25822532402791626,
+          "false_positive_rate": 0.00528169014084507,
+          "recall_95": [
+            0.16701284799053306,
+            0.373305790960452
+          ],
+          "false_positive_rate_95": [
+            0.0017406440382941688,
+            0.009856851825063887
+          ],
+          "accuracy": 0.524506683640993
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          },
+          "malicious": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          }
+        },
+        "screen": {
+          "status": "below targets",
+          "criteria": {
+            "benign_warning_at_most_5pct": false,
+            "benign_malicious_at_most_1pct": true,
+            "detection_at_least_95pct": true,
+            "detection_drop_at_most_2pp": true
+          }
+        }
+      },
+      "candidate": {
+        "rows": 3142,
+        "distinct_domains_by_label": {
+          "benign": 975,
+          "malicious": 1154
+        },
+        "coverage": "historical only",
+        "model": {
+          "tn": 14,
+          "fp": 1122,
+          "fn": 0,
+          "tp": 2006,
+          "recall": 1.0,
+          "false_positive_rate": 0.9876760563380281,
+          "recall_95": [
+            1.0,
+            1.0
+          ],
+          "false_positive_rate_95": [
+            0.9806497417095668,
+            0.9932902628821155
+          ],
+          "accuracy": 0.6429026098026734
+        },
+        "final_warning": {
+          "tn": 11,
+          "fp": 1125,
+          "fn": 0,
+          "tp": 2006,
+          "recall": 1.0,
+          "false_positive_rate": 0.9903169014084507,
+          "recall_95": [
+            1.0,
+            1.0
+          ],
+          "false_positive_rate_95": [
+            0.984431520314548,
+            0.9954511293350687
+          ],
+          "accuracy": 0.6419478039465308
+        },
+        "final_malicious": {
+          "tn": 1130,
+          "fp": 6,
+          "fn": 1488,
+          "tp": 518,
+          "recall": 0.25822532402791626,
+          "false_positive_rate": 0.00528169014084507,
+          "recall_95": [
+            0.16701284799053306,
+            0.373305790960452
+          ],
+          "false_positive_rate_95": [
+            0.0017406440382941688,
+            0.009856851825063887
+          ],
+          "accuracy": 0.524506683640993
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 0,
+            "removed_warnings": 11,
+            "row_rate_change": -0.009683098591549295,
+            "row_rate_change_95": [
+              -0.015568479685452163,
+              -0.004548870664931299
+            ],
+            "domain_macro_change": -0.010769230769230769
+          },
+          "malicious": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          }
+        },
+        "screen": {
+          "status": "below targets",
+          "criteria": {
+            "benign_warning_at_most_5pct": false,
+            "benign_malicious_at_most_1pct": true,
+            "detection_at_least_95pct": true,
+            "detection_drop_at_most_2pp": true
+          }
+        }
+      }
+    },
+    "https apex": {
+      "xgb": {
+        "rows": 913,
+        "distinct_domains_by_label": {
+          "benign": 220,
+          "malicious": 567
+        },
+        "coverage": "historical only",
+        "model": {
+          "tn": 100,
+          "fp": 129,
+          "fn": 192,
+          "tp": 492,
+          "recall": 0.7192982456140351,
+          "false_positive_rate": 0.5633187772925764,
+          "recall_95": [
+            0.6787263324000814,
+            0.7583709488705748
+          ],
+          "false_positive_rate_95": [
+            0.4955357142857143,
+            0.6302683305081688
+          ],
+          "accuracy": 0.6484118291347207
+        },
+        "final_warning": {
+          "tn": 71,
+          "fp": 158,
+          "fn": 110,
+          "tp": 574,
+          "recall": 0.8391812865497076,
+          "false_positive_rate": 0.6899563318777293,
+          "recall_95": [
+            0.8052689623699872,
+            0.8712011577424024
+          ],
+          "false_positive_rate_95": [
+            0.6238808757614067,
+            0.7488991551766883
+          ],
+          "accuracy": 0.7064622124863089
+        },
+        "final_malicious": {
+          "tn": 229,
+          "fp": 0,
+          "fn": 630,
+          "tp": 54,
+          "recall": 0.07894736842105263,
+          "false_positive_rate": 0.0,
+          "recall_95": [
+            0.05465150087437817,
+            0.10349854227405247
+          ],
+          "false_positive_rate_95": [
+            0.0,
+            0.0
+          ],
+          "accuracy": 0.3099671412924425
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          },
+          "malicious": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          }
+        },
+        "screen": {
+          "status": "below targets",
+          "criteria": {
+            "benign_warning_at_most_5pct": false,
+            "benign_malicious_at_most_1pct": true,
+            "detection_at_least_95pct": false,
+            "detection_drop_at_most_2pp": true
+          }
+        }
+      },
+      "control": {
+        "rows": 913,
+        "distinct_domains_by_label": {
+          "benign": 220,
+          "malicious": 567
+        },
+        "coverage": "historical only",
+        "model": {
+          "tn": 103,
+          "fp": 126,
+          "fn": 196,
+          "tp": 488,
+          "recall": 0.7134502923976608,
+          "false_positive_rate": 0.5502183406113537,
+          "recall_95": [
+            0.6706222726479315,
+            0.7529497638471446
+          ],
+          "false_positive_rate_95": [
+            0.4803406113537118,
+            0.6176470588235294
+          ],
+          "accuracy": 0.6473165388828039
+        },
+        "final_warning": {
+          "tn": 78,
+          "fp": 151,
+          "fn": 107,
+          "tp": 577,
+          "recall": 0.8435672514619883,
+          "false_positive_rate": 0.6593886462882096,
+          "recall_95": [
+            0.8105719028075856,
+            0.875
+          ],
+          "false_positive_rate_95": [
+            0.5919078226208272,
+            0.7236842105263158
+          ],
+          "accuracy": 0.7174151150054765
+        },
+        "final_malicious": {
+          "tn": 229,
+          "fp": 0,
+          "fn": 628,
+          "tp": 56,
+          "recall": 0.08187134502923976,
+          "false_positive_rate": 0.0,
+          "recall_95": [
+            0.057387912482066,
+            0.1104567678186115
+          ],
+          "false_positive_rate_95": [
+            0.0,
+            0.0
+          ],
+          "accuracy": 0.312157721796276
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 3,
+            "removed_warnings": 10,
+            "row_rate_change": -0.03056768558951965,
+            "row_rate_change_95": [
+              -0.06195378564405113,
+              -0.00418366457461646
+            ],
+            "domain_macro_change": -0.031818181818181815
+          },
+          "malicious": {
+            "added_warnings": 11,
+            "removed_warnings": 8,
+            "row_rate_change": 0.0043859649122807015,
+            "row_rate_change_95": [
+              -0.008476083130409625,
+              0.017070918805283244
+            ],
+            "domain_macro_change": 0.0048500881834215165
+          }
+        },
+        "screen": {
+          "status": "below targets",
+          "criteria": {
+            "benign_warning_at_most_5pct": false,
+            "benign_malicious_at_most_1pct": true,
+            "detection_at_least_95pct": false,
+            "detection_drop_at_most_2pp": true
+          }
+        }
+      },
+      "candidate": {
+        "rows": 913,
+        "distinct_domains_by_label": {
+          "benign": 220,
+          "malicious": 567
+        },
+        "coverage": "historical only",
+        "model": {
+          "tn": 101,
+          "fp": 128,
+          "fn": 189,
+          "tp": 495,
+          "recall": 0.7236842105263158,
+          "false_positive_rate": 0.5589519650655022,
+          "recall_95": [
+            0.6844264958653657,
+            0.7621228404383981
+          ],
+          "false_positive_rate_95": [
+            0.48695075028857254,
+            0.6266108726752504
+          ],
+          "accuracy": 0.6527929901423878
+        },
+        "final_warning": {
+          "tn": 74,
+          "fp": 155,
+          "fn": 112,
+          "tp": 572,
+          "recall": 0.8362573099415205,
+          "false_positive_rate": 0.6768558951965066,
+          "recall_95": [
+            0.8025334568832617,
+            0.8681858526089294
+          ],
+          "false_positive_rate_95": [
+            0.6116071428571429,
+            0.7380149360435908
+          ],
+          "accuracy": 0.7075575027382256
+        },
+        "final_malicious": {
+          "tn": 229,
+          "fp": 0,
+          "fn": 630,
+          "tp": 54,
+          "recall": 0.07894736842105263,
+          "false_positive_rate": 0.0,
+          "recall_95": [
+            0.054518682001339636,
+            0.10676729703045491
+          ],
+          "false_positive_rate_95": [
+            0.0,
+            0.0
+          ],
+          "accuracy": 0.3099671412924425
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 4,
+            "removed_warnings": 7,
+            "row_rate_change": -0.013100436681222707,
+            "row_rate_change_95": [
+              -0.043668122270742356,
+              0.013452914798206279
+            ],
+            "domain_macro_change": -0.013636363636363636
+          },
+          "malicious": {
+            "added_warnings": 11,
+            "removed_warnings": 13,
+            "row_rate_change": -0.0029239766081871343,
+            "row_rate_change_95": [
+              -0.017520174668750135,
+              0.011835638358669555
+            ],
+            "domain_macro_change": -0.0020576131687242796
+          }
+        },
+        "screen": {
+          "status": "below targets",
+          "criteria": {
+            "benign_warning_at_most_5pct": false,
+            "benign_malicious_at_most_1pct": true,
+            "detection_at_least_95pct": false,
+            "detection_drop_at_most_2pp": true
+          }
+        }
+      }
+    },
+    "https subdomain": {
+      "xgb": {
+        "rows": 1977,
+        "distinct_domains_by_label": {
+          "benign": 1287,
+          "malicious": 310
+        },
+        "coverage": "historical only",
+        "model": {
+          "tn": 1335,
+          "fp": 9,
+          "fn": 251,
+          "tp": 382,
+          "recall": 0.6034755134281201,
+          "false_positive_rate": 0.006696428571428571,
+          "recall_95": [
+            0.3811737578526556,
+            0.7643390915524674
+          ],
+          "false_positive_rate_95": [
+            0.0029542097488921715,
+            0.011252813203300824
+          ],
+          "accuracy": 0.86848760748609
+        },
+        "final_warning": {
+          "tn": 1319,
+          "fp": 25,
+          "fn": 160,
+          "tp": 473,
+          "recall": 0.7472353870458136,
+          "false_positive_rate": 0.018601190476190476,
+          "recall_95": [
+            0.5851818442153494,
+            0.8559325776701374
+          ],
+          "false_positive_rate_95": [
+            0.011878247958426132,
+            0.02658837901659532
+          ],
+          "accuracy": 0.9064238745574102
+        },
+        "final_malicious": {
+          "tn": 1344,
+          "fp": 0,
+          "fn": 406,
+          "tp": 227,
+          "recall": 0.358609794628752,
+          "false_positive_rate": 0.0,
+          "recall_95": [
+            0.06361513458928965,
+            0.6273110261367583
+          ],
+          "false_positive_rate_95": [
+            0.0,
+            0.0
+          ],
+          "accuracy": 0.7946383409205867
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          },
+          "malicious": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          }
+        },
+        "screen": {
+          "status": "below targets",
+          "criteria": {
+            "benign_warning_at_most_5pct": true,
+            "benign_malicious_at_most_1pct": true,
+            "detection_at_least_95pct": false,
+            "detection_drop_at_most_2pp": true
+          }
+        }
+      },
+      "control": {
+        "rows": 1977,
+        "distinct_domains_by_label": {
+          "benign": 1287,
+          "malicious": 310
+        },
+        "coverage": "historical only",
+        "model": {
+          "tn": 1334,
+          "fp": 10,
+          "fn": 238,
+          "tp": 395,
+          "recall": 0.6240126382306477,
+          "false_positive_rate": 0.00744047619047619,
+          "recall_95": [
+            0.39663146820448875,
+            0.7814211743424666
+          ],
+          "false_positive_rate_95": [
+            0.002978351150586817,
+            0.012705768218117664
+          ],
+          "accuracy": 0.8745574102175012
+        },
+        "final_warning": {
+          "tn": 1320,
+          "fp": 24,
+          "fn": 159,
+          "tp": 474,
+          "recall": 0.7488151658767772,
+          "false_positive_rate": 0.017857142857142856,
+          "recall_95": [
+            0.5890669879963706,
+            0.8561364333631697
+          ],
+          "false_positive_rate_95": [
+            0.010526315789473684,
+            0.02568114670339434
+          ],
+          "accuracy": 0.9074355083459787
+        },
+        "final_malicious": {
+          "tn": 1344,
+          "fp": 0,
+          "fn": 402,
+          "tp": 231,
+          "recall": 0.36492890995260663,
+          "false_positive_rate": 0.0,
+          "recall_95": [
+            0.07264705882352941,
+            0.6370455854708628
+          ],
+          "false_positive_rate_95": [
+            0.0,
+            0.0
+          ],
+          "accuracy": 0.7966616084977238
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 1,
+            "removed_warnings": 2,
+            "row_rate_change": -0.000744047619047619,
+            "row_rate_change_95": [
+              -0.003655238719967073,
+              0.0014992503748125937
+            ],
+            "domain_macro_change": -0.00025900025900025896
+          },
+          "malicious": {
+            "added_warnings": 9,
+            "removed_warnings": 8,
+            "row_rate_change": 0.001579778830963665,
+            "row_rate_change_95": [
+              -0.015767549223431574,
+              0.01865729726213267
+            ],
+            "domain_macro_change": -0.010376344086021505
+          }
+        },
+        "screen": {
+          "status": "below targets",
+          "criteria": {
+            "benign_warning_at_most_5pct": true,
+            "benign_malicious_at_most_1pct": true,
+            "detection_at_least_95pct": false,
+            "detection_drop_at_most_2pp": true
+          }
+        }
+      },
+      "candidate": {
+        "rows": 1977,
+        "distinct_domains_by_label": {
+          "benign": 1287,
+          "malicious": 310
+        },
+        "coverage": "historical only",
+        "model": {
+          "tn": 1335,
+          "fp": 9,
+          "fn": 253,
+          "tp": 380,
+          "recall": 0.6003159557661928,
+          "false_positive_rate": 0.006696428571428571,
+          "recall_95": [
+            0.3778206269979995,
+            0.7657847102648612
+          ],
+          "false_positive_rate_95": [
+            0.0022522522522522522,
+            0.011904761904761904
+          ],
+          "accuracy": 0.8674759736975215
+        },
+        "final_warning": {
+          "tn": 1318,
+          "fp": 26,
+          "fn": 165,
+          "tp": 468,
+          "recall": 0.7393364928909952,
+          "false_positive_rate": 0.019345238095238096,
+          "recall_95": [
+            0.5788285514578618,
+            0.84916229973683
+          ],
+          "false_positive_rate_95": [
+            0.011869436201780416,
+            0.027228106670418407
+          ],
+          "accuracy": 0.9033889731917046
+        },
+        "final_malicious": {
+          "tn": 1344,
+          "fp": 0,
+          "fn": 406,
+          "tp": 227,
+          "recall": 0.358609794628752,
+          "false_positive_rate": 0.0,
+          "recall_95": [
+            0.06374337555438622,
+            0.6311526826373569
+          ],
+          "false_positive_rate_95": [
+            0.0,
+            0.0
+          ],
+          "accuracy": 0.7946383409205867
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 3,
+            "removed_warnings": 2,
+            "row_rate_change": 0.000744047619047619,
+            "row_rate_change_95": [
+              -0.0022522945560135644,
+              0.0037679685519793676
+            ],
+            "domain_macro_change": 0.0012950012950012951
+          },
+          "malicious": {
+            "added_warnings": 9,
+            "removed_warnings": 14,
+            "row_rate_change": -0.007898894154818325,
+            "row_rate_change_95": [
+              -0.03023768985577928,
+              0.010204516218753255
+            ],
+            "domain_macro_change": -0.005197132616487455
+          }
+        },
+        "screen": {
+          "status": "below targets",
+          "criteria": {
+            "benign_warning_at_most_5pct": true,
+            "benign_malicious_at_most_1pct": true,
+            "detection_at_least_95pct": false,
+            "detection_drop_at_most_2pp": true
+          }
+        }
+      }
+    },
+    "https root_only": {
+      "xgb": {
+        "rows": 1351,
+        "distinct_domains_by_label": {
+          "benign": 1054,
+          "malicious": 273
+        },
+        "coverage": "historical only",
+        "model": {
+          "tn": 1008,
+          "fp": 48,
+          "fn": 131,
+          "tp": 164,
+          "recall": 0.5559322033898305,
+          "false_positive_rate": 0.045454545454545456,
+          "recall_95": [
+            0.49843201381809943,
+            0.6214310515873016
+          ],
+          "false_positive_rate_95": [
+            0.03408929798934525,
+            0.05860390889041643
+          ],
+          "accuracy": 0.8675055514433753
+        },
+        "final_warning": {
+          "tn": 976,
+          "fp": 80,
+          "fn": 80,
+          "tp": 215,
+          "recall": 0.7288135593220338,
+          "false_positive_rate": 0.07575757575757576,
+          "recall_95": [
+            0.6701022161441896,
+            0.7852355911786507
+          ],
+          "false_positive_rate_95": [
+            0.06049149338374291,
+            0.09168676068339346
+          ],
+          "accuracy": 0.8815692079940785
+        },
+        "final_malicious": {
+          "tn": 1056,
+          "fp": 0,
+          "fn": 290,
+          "tp": 5,
+          "recall": 0.01694915254237288,
+          "false_positive_rate": 0.0,
+          "recall_95": [
+            0.0034129692832764505,
+            0.03389830508474576
+          ],
+          "false_positive_rate_95": [
+            0.0,
+            0.0
+          ],
+          "accuracy": 0.7853441894892672
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          },
+          "malicious": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          }
+        },
+        "screen": {
+          "status": "below targets",
+          "criteria": {
+            "benign_warning_at_most_5pct": false,
+            "benign_malicious_at_most_1pct": true,
+            "detection_at_least_95pct": false,
+            "detection_drop_at_most_2pp": true
+          }
+        }
+      },
+      "control": {
+        "rows": 1351,
+        "distinct_domains_by_label": {
+          "benign": 1054,
+          "malicious": 273
+        },
+        "coverage": "historical only",
+        "model": {
+          "tn": 1011,
+          "fp": 45,
+          "fn": 127,
+          "tp": 168,
+          "recall": 0.5694915254237288,
+          "false_positive_rate": 0.04261363636363636,
+          "recall_95": [
+            0.5051894196125994,
+            0.635417537625418
+          ],
+          "false_positive_rate_95": [
+            0.03125,
+            0.054924242424242424
+          ],
+          "accuracy": 0.8726868985936344
+        },
+        "final_warning": {
+          "tn": 983,
+          "fp": 73,
+          "fn": 72,
+          "tp": 223,
+          "recall": 0.7559322033898305,
+          "false_positive_rate": 0.06912878787878787,
+          "recall_95": [
+            0.6963623568239177,
+            0.8134640936412527
+          ],
+          "false_positive_rate_95": [
+            0.054801897891908764,
+            0.08428030303030302
+          ],
+          "accuracy": 0.8926720947446336
+        },
+        "final_malicious": {
+          "tn": 1056,
+          "fp": 0,
+          "fn": 290,
+          "tp": 5,
+          "recall": 0.01694915254237288,
+          "false_positive_rate": 0.0,
+          "recall_95": [
+            0.0034129692832764505,
+            0.03389830508474576
+          ],
+          "false_positive_rate_95": [
+            0.0,
+            0.0
+          ],
+          "accuracy": 0.7853441894892672
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 3,
+            "removed_warnings": 10,
+            "row_rate_change": -0.006628787878787879,
+            "row_rate_change_95": [
+              -0.013282732447817837,
+              0.0
+            ],
+            "domain_macro_change": -0.006641366223908918
+          },
+          "malicious": {
+            "added_warnings": 9,
+            "removed_warnings": 1,
+            "row_rate_change": 0.02711864406779661,
+            "row_rate_change_95": [
+              0.006920415224913495,
+              0.05084872627626103
+            ],
+            "domain_macro_change": 0.015497323189630883
+          }
+        },
+        "screen": {
+          "status": "below targets",
+          "criteria": {
+            "benign_warning_at_most_5pct": false,
+            "benign_malicious_at_most_1pct": true,
+            "detection_at_least_95pct": false,
+            "detection_drop_at_most_2pp": true
+          }
+        }
+      },
+      "candidate": {
+        "rows": 1351,
+        "distinct_domains_by_label": {
+          "benign": 1054,
+          "malicious": 273
+        },
+        "coverage": "historical only",
+        "model": {
+          "tn": 1002,
+          "fp": 54,
+          "fn": 133,
+          "tp": 162,
+          "recall": 0.5491525423728814,
+          "false_positive_rate": 0.05113636363636364,
+          "recall_95": [
+            0.49205698672911785,
+            0.6134260273814603
+          ],
+          "false_positive_rate_95": [
+            0.038825757575757576,
+            0.06439393939393939
+          ],
+          "accuracy": 0.8615840118430792
+        },
+        "final_warning": {
+          "tn": 978,
+          "fp": 78,
+          "fn": 80,
+          "tp": 215,
+          "recall": 0.7288135593220338,
+          "false_positive_rate": 0.07386363636363637,
+          "recall_95": [
+            0.6688291396103896,
+            0.7890957792207791
+          ],
+          "false_positive_rate_95": [
+            0.05860113421550094,
+            0.08918406072106262
+          ],
+          "accuracy": 0.8830495928941525
+        },
+        "final_malicious": {
+          "tn": 1056,
+          "fp": 0,
+          "fn": 290,
+          "tp": 5,
+          "recall": 0.01694915254237288,
+          "false_positive_rate": 0.0,
+          "recall_95": [
+            0.0034129692832764505,
+            0.03389830508474576
+          ],
+          "false_positive_rate_95": [
+            0.0,
+            0.0
+          ],
+          "accuracy": 0.7853441894892672
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 5,
+            "removed_warnings": 7,
+            "row_rate_change": -0.001893939393939394,
+            "row_rate_change_95": [
+              -0.008522727272727272,
+              0.004734848484848485
+            ],
+            "domain_macro_change": -0.0018975332068311196
+          },
+          "malicious": {
+            "added_warnings": 7,
+            "removed_warnings": 7,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              -0.035037461211824265,
+              0.0313588850174216
+            ],
+            "domain_macro_change": 0.009861932938856016
+          }
+        },
+        "screen": {
+          "status": "below targets",
+          "criteria": {
+            "benign_warning_at_most_5pct": false,
+            "benign_malicious_at_most_1pct": true,
+            "detection_at_least_95pct": false,
+            "detection_drop_at_most_2pp": true
+          }
+        }
+      }
+    },
+    "https path_bearing": {
+      "xgb": {
+        "rows": 1495,
+        "distinct_domains_by_label": {
+          "benign": 446,
+          "malicious": 589
+        },
+        "coverage": "historical only",
+        "model": {
+          "tn": 418,
+          "fp": 87,
+          "fn": 302,
+          "tp": 688,
+          "recall": 0.694949494949495,
+          "false_positive_rate": 0.17227722772277226,
+          "recall_95": [
+            0.5887685186083906,
+            0.7888827095910467
+          ],
+          "false_positive_rate_95": [
+            0.13601494252873564,
+            0.21218999308002506
+          ],
+          "accuracy": 0.7397993311036789
+        },
+        "final_warning": {
+          "tn": 405,
+          "fp": 100,
+          "fn": 183,
+          "tp": 807,
+          "recall": 0.8151515151515152,
+          "false_positive_rate": 0.19801980198019803,
+          "recall_95": [
+            0.7463391768292683,
+            0.877694052516243
+          ],
+          "false_positive_rate_95": [
+            0.16096125774253364,
+            0.23668639053254437
+          ],
+          "accuracy": 0.8107023411371237
+        },
+        "final_malicious": {
+          "tn": 505,
+          "fp": 0,
+          "fn": 716,
+          "tp": 274,
+          "recall": 0.2767676767676768,
+          "false_positive_rate": 0.0,
+          "recall_95": [
+            0.0867900843164705,
+            0.48874290340636495
+          ],
+          "false_positive_rate_95": [
+            0.0,
+            0.0
+          ],
+          "accuracy": 0.5210702341137123
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          },
+          "malicious": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          }
+        },
+        "screen": {
+          "status": "below targets",
+          "criteria": {
+            "benign_warning_at_most_5pct": false,
+            "benign_malicious_at_most_1pct": true,
+            "detection_at_least_95pct": false,
+            "detection_drop_at_most_2pp": true
+          }
+        }
+      },
+      "control": {
+        "rows": 1495,
+        "distinct_domains_by_label": {
+          "benign": 446,
+          "malicious": 589
+        },
+        "coverage": "historical only",
+        "model": {
+          "tn": 416,
+          "fp": 89,
+          "fn": 297,
+          "tp": 693,
+          "recall": 0.7,
+          "false_positive_rate": 0.17623762376237623,
+          "recall_95": [
+            0.5951462480142042,
+            0.7941297486736629
+          ],
+          "false_positive_rate_95": [
+            0.13717693836978131,
+            0.21756487025948104
+          ],
+          "accuracy": 0.7418060200668897
+        },
+        "final_warning": {
+          "tn": 405,
+          "fp": 100,
+          "fn": 187,
+          "tp": 803,
+          "recall": 0.8111111111111111,
+          "false_positive_rate": 0.19801980198019803,
+          "recall_95": [
+            0.7409679331457728,
+            0.8737458446902038
+          ],
+          "false_positive_rate_95": [
+            0.16147706731211128,
+            0.23883495145631067
+          ],
+          "accuracy": 0.8080267558528428
+        },
+        "final_malicious": {
+          "tn": 505,
+          "fp": 0,
+          "fn": 710,
+          "tp": 280,
+          "recall": 0.2828282828282828,
+          "false_positive_rate": 0.0,
+          "recall_95": [
+            0.09223192198202454,
+            0.4910835559429743
+          ],
+          "false_positive_rate_95": [
+            0.0,
+            0.0
+          ],
+          "accuracy": 0.5250836120401338
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 1,
+            "removed_warnings": 1,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              -0.005848238760964912,
+              0.005940888731730314
+            ],
+            "domain_macro_change": 0.001494768310911809
+          },
+          "malicious": {
+            "added_warnings": 11,
+            "removed_warnings": 15,
+            "row_rate_change": -0.00404040404040404,
+            "row_rate_change_95": [
+              -0.015385109114249038,
+              0.00589771837908705
+            ],
+            "domain_macro_change": -0.00574419920769666
+          }
+        },
+        "screen": {
+          "status": "below targets",
+          "criteria": {
+            "benign_warning_at_most_5pct": false,
+            "benign_malicious_at_most_1pct": true,
+            "detection_at_least_95pct": false,
+            "detection_drop_at_most_2pp": true
+          }
+        }
+      },
+      "candidate": {
+        "rows": 1495,
+        "distinct_domains_by_label": {
+          "benign": 446,
+          "malicious": 589
+        },
+        "coverage": "historical only",
+        "model": {
+          "tn": 424,
+          "fp": 81,
+          "fn": 298,
+          "tp": 692,
+          "recall": 0.6989898989898989,
+          "false_positive_rate": 0.1603960396039604,
+          "recall_95": [
+            0.5935327395846999,
+            0.7990137751465518
+          ],
+          "false_positive_rate_95": [
+            0.12355856136632799,
+            0.20041404186141024
+          ],
+          "accuracy": 0.7464882943143812
+        },
+        "final_warning": {
+          "tn": 405,
+          "fp": 100,
+          "fn": 190,
+          "tp": 800,
+          "recall": 0.8080808080808081,
+          "false_positive_rate": 0.19801980198019803,
+          "recall_95": [
+            0.7371683435252615,
+            0.8732031605935866
+          ],
+          "false_positive_rate_95": [
+            0.16147706731211128,
+            0.23883495145631067
+          ],
+          "accuracy": 0.8060200668896321
+        },
+        "final_malicious": {
+          "tn": 505,
+          "fp": 0,
+          "fn": 714,
+          "tp": 276,
+          "recall": 0.2787878787878788,
+          "false_positive_rate": 0.0,
+          "recall_95": [
+            0.08819781904657602,
+            0.4865087234291966
+          ],
+          "false_positive_rate_95": [
+            0.0,
+            0.0
+          ],
+          "accuracy": 0.5224080267558529
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 2,
+            "removed_warnings": 2,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              -0.007936507936507936,
+              0.008032128514056224
+            ],
+            "domain_macro_change": 0.001494768310911809
+          },
+          "malicious": {
+            "added_warnings": 13,
+            "removed_warnings": 20,
+            "row_rate_change": -0.007070707070707071,
+            "row_rate_change_95": [
+              -0.02002818384441509,
+              0.0036901505098794825
+            ],
+            "domain_macro_change": -0.006847764572722128
+          }
+        },
+        "screen": {
+          "status": "below targets",
+          "criteria": {
+            "benign_warning_at_most_5pct": false,
+            "benign_malicious_at_most_1pct": true,
+            "detection_at_least_95pct": false,
+            "detection_drop_at_most_2pp": true
+          }
+        }
+      }
+    }
+  },
+  "external_http_path_challenge_v1": {
+    "sha256": "7f5e28c9f46a170ab6467a0d04a30f57bf57d6ab1d2549502b1bb65a60c2de89",
+    "all": {
+      "xgb": {
+        "rows": 1350,
+        "distinct_domains_by_label": {
+          "benign": 101,
+          "malicious": 0
+        },
+        "coverage": "insufficient evidence",
+        "model": {
+          "tn": 0,
+          "fp": 1350,
+          "fn": 0,
+          "tp": 0,
+          "recall": null,
+          "false_positive_rate": 1.0,
+          "recall_95": null,
+          "false_positive_rate_95": [
+            1.0,
+            1.0
+          ]
+        },
+        "final_warning": {
+          "tn": 0,
+          "fp": 1350,
+          "fn": 0,
+          "tp": 0,
+          "recall": null,
+          "false_positive_rate": 1.0,
+          "recall_95": null,
+          "false_positive_rate_95": [
+            1.0,
+            1.0
+          ]
+        },
+        "final_malicious": {
+          "tn": 1314,
+          "fp": 36,
+          "fn": 0,
+          "tp": 0,
+          "recall": null,
+          "false_positive_rate": 0.02666666666666667,
+          "recall_95": null,
+          "false_positive_rate_95": [
+            0.005568005291908501,
+            0.059679948815617175
+          ]
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          },
+          "malicious": null
+        },
+        "screen": {
+          "status": "insufficient evidence"
+        }
+      },
+      "control": {
+        "rows": 1350,
+        "distinct_domains_by_label": {
+          "benign": 101,
+          "malicious": 0
+        },
+        "coverage": "insufficient evidence",
+        "model": {
+          "tn": 0,
+          "fp": 1350,
+          "fn": 0,
+          "tp": 0,
+          "recall": null,
+          "false_positive_rate": 1.0,
+          "recall_95": null,
+          "false_positive_rate_95": [
+            1.0,
+            1.0
+          ]
+        },
+        "final_warning": {
+          "tn": 0,
+          "fp": 1350,
+          "fn": 0,
+          "tp": 0,
+          "recall": null,
+          "false_positive_rate": 1.0,
+          "recall_95": null,
+          "false_positive_rate_95": [
+            1.0,
+            1.0
+          ]
+        },
+        "final_malicious": {
+          "tn": 1314,
+          "fp": 36,
+          "fn": 0,
+          "tp": 0,
+          "recall": null,
+          "false_positive_rate": 0.02666666666666667,
+          "recall_95": null,
+          "false_positive_rate_95": [
+            0.005568005291908501,
+            0.059679948815617175
+          ]
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 0,
+            "removed_warnings": 0,
+            "row_rate_change": 0.0,
+            "row_rate_change_95": [
+              0.0,
+              0.0
+            ],
+            "domain_macro_change": 0.0
+          },
+          "malicious": null
+        },
+        "screen": {
+          "status": "insufficient evidence"
+        }
+      },
+      "candidate": {
+        "rows": 1350,
+        "distinct_domains_by_label": {
+          "benign": 101,
+          "malicious": 0
+        },
+        "coverage": "insufficient evidence",
+        "model": {
+          "tn": 933,
+          "fp": 417,
+          "fn": 0,
+          "tp": 0,
+          "recall": null,
+          "false_positive_rate": 0.3088888888888889,
+          "recall_95": null,
+          "false_positive_rate_95": [
+            0.2174213265180441,
+            0.4097910599996336
+          ]
+        },
+        "final_warning": {
+          "tn": 831,
+          "fp": 519,
+          "fn": 0,
+          "tp": 0,
+          "recall": null,
+          "false_positive_rate": 0.3844444444444444,
+          "recall_95": null,
+          "false_positive_rate_95": [
+            0.29115456390780514,
+            0.4852754290957605
+          ]
+        },
+        "final_malicious": {
+          "tn": 1342,
+          "fp": 8,
+          "fn": 0,
+          "tp": 0,
+          "recall": null,
+          "false_positive_rate": 0.005925925925925926,
+          "recall_95": null,
+          "false_positive_rate_95": [
+            0.0014846710924350352,
+            0.0120635638870933
+          ]
+        },
+        "warning_change_vs_xgb": {
+          "benign": {
+            "added_warnings": 0,
+            "removed_warnings": 831,
+            "row_rate_change": -0.6155555555555555,
+            "row_rate_change_95": [
+              -0.7088454360921949,
+              -0.5147245709042395
+            ],
+            "domain_macro_change": -0.5500455960269588
+          },
+          "malicious": null
+        },
+        "screen": {
+          "status": "insufficient evidence"
+        }
+      }
+    }
+  }
+}

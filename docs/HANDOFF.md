@@ -16,12 +16,12 @@
 
 Bare domains now use HTTPS for scoring, DNS and heuristics. Explicit HTTP links retain HTTP. Keep the submitted address for scan fingerprints and AI follow-ups. Local verification passed 662 backend tests, 62 frontend tests, lint, the production build and the local gateway flow with DNS disabled and AI stubbed.
 
-**Step 3 remains open.** The exact local-only files below must be recovered from the original experiment backup before a reviewed training run. The manifest hashes are authoritative. Both paths are ignored by Git.
+**Step 3 remains open.** Both local-only files were restored from the original ZIP and verified in the research workspace. Check them again in a fresh checkout. The manifest hashes are authoritative. Both paths are ignored by Git.
 
 - `docs/model_metrics/hannousse_external_eval_v1/urls.csv` — 7,461 rows. [Manifest](model_metrics/hannousse_external_eval_v1/manifest.json).
 - `docs/model_metrics/external_http_path_challenge_v1/urls.csv` — 1,350 rows. [Manifest](model_metrics/external_http_path_challenge_v1/manifest.json).
 
-Neither file was found in the available checkout, branch history for main or the two ML branches, Library or Drive. See the [backup note](model_metrics/FORMAT_SHORTCUT_EXPERIMENTS.md#artifact-policy). A downloaded upstream dataset is not the exact filtered export. Never replace the expected hashes with those of a new selection.
+The [existing-domain HTTP trial](model_metrics/HTTP_COVERAGE_V1.md) did not justify promotion. Keep the production model unchanged. See the [backup note](model_metrics/FORMAT_SHORTCUT_EXPERIMENTS.md#artifact-policy). A downloaded upstream dataset is not the exact filtered export. Never replace the expected hashes with those of a new selection.
 
 From the project root run `python -m scripts.restore_evaluations` to check the current files. If either is missing, ask for the original backup ZIP or the two original evaluation folders with their names preserved. Check a backup before applying it.
 
