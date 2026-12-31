@@ -1,0 +1,11 @@
+{
+  "distinct_overlapping_domains": 3242,
+  "http_root_domains_after_project_exclusions": 43681,
+  "missing_protected_inputs": [],
+  "overlap_by_source": {
+    "phiusiil": 2332,
+    "phreshphish": 1352
+  },
+  "purpose": "Preliminary coverage only. No labels or training approval.",
+  "remaining_domains_before_review": 40439
+}

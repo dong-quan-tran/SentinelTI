@@ -1,0 +1,107 @@
+{
+  "all_candidates": {
+    "countries": 209,
+    "domains": 39809,
+    "evidence": {
+      "cisa_domain": 14,
+      "hipo_http_host": 958,
+      "registry_only": 38837
+    },
+    "host_type": {
+      "apex": 7943,
+      "subdomain": 31866
+    },
+    "sector": {
+      "archive": 826,
+      "company": 13088,
+      "education": 6632,
+      "facility": 2876,
+      "funder": 20,
+      "government": 1405,
+      "healthcare": 4305,
+      "nonprofit": 6761,
+      "other": 3896
+    }
+  },
+  "approved": 0,
+  "first_500": {
+    "countries": 149,
+    "domains": 500,
+    "evidence": {
+      "cisa_domain": 4,
+      "hipo_http_host": 125,
+      "registry_only": 371
+    },
+    "host_type": {
+      "apex": 126,
+      "subdomain": 374
+    },
+    "sector": {
+      "archive": 16,
+      "company": 60,
+      "education": 188,
+      "facility": 46,
+      "funder": 1,
+      "government": 30,
+      "healthcare": 45,
+      "nonprofit": 57,
+      "other": 57
+    }
+  },
+  "reserved": {
+    "countries": 166,
+    "domains": 7937,
+    "evidence": {
+      "cisa_domain": 3,
+      "hipo_http_host": 191,
+      "registry_only": 7743
+    },
+    "host_type": {
+      "apex": 1540,
+      "subdomain": 6397
+    },
+    "sector": {
+      "archive": 173,
+      "company": 2598,
+      "education": 1313,
+      "facility": 566,
+      "funder": 4,
+      "government": 284,
+      "healthcare": 886,
+      "nonprofit": 1378,
+      "other": 735
+    },
+    "sha256": "3583c1ed1f92c363485f0207c7e37eb3587c0822e87719f91cd5fa4393d84546"
+  },
+  "review": {
+    "countries": 206,
+    "domains": 31872,
+    "evidence": {
+      "cisa_domain": 11,
+      "hipo_http_host": 767,
+      "registry_only": 31094
+    },
+    "host_type": {
+      "apex": 6403,
+      "subdomain": 25469
+    },
+    "sector": {
+      "archive": 653,
+      "company": 10490,
+      "education": 5319,
+      "facility": 2310,
+      "funder": 16,
+      "government": 1121,
+      "healthcare": 3419,
+      "nonprofit": 5383,
+      "other": 3161
+    },
+    "sha256": "1a6faba394133bb0e92d4a0f946b58bf10827e1f824dff536f816e0c4208b803"
+  },
+  "shared_domains_removed": 520,
+  "sources": {
+    "current-full.csv": "5c83f37ec3ee2696b2f0cbda0c561a24e801eff1de04f494c438bcd84f72beea",
+    "ror.zip": "40bdfe53bcf8c5216ce9f1af35ab07b4851aa6083738654ac6c570834f98136b",
+    "world_universities_and_domains.json": "23f8b3a2763d2108628c83c60bf22fbf6fd35bb4f9f6c88558709fbba425b526"
+  }
+}

@@ -6,7 +6,7 @@
 
 **Keep the shipped XGBoost model.** [Trial 3d7788d](https://github.com/dong-quan-tran/SentinelTI/commit/3d7788d739f257ca4d0f8a87210cdb0d6db873e2) added 726 historical HTTP examples from 50 existing training domains. It included no plain homepages. All 927 benign HTTP homepages in Hannousse still triggered warnings. The same-source challenge improved from 1,350 to 519 false alarms, but the candidate missed 11 more phishing URLs than the retrained control on Hannousse. See the [trial design](model_metrics/HTTP_COVERAGE_V1.md) and [aggregate metrics](model_metrics/http_coverage_v1.json). These results are diagnostic. The private experimental model and run scripts are not required to start the next experiment.
 
-**Next, prepare a reviewed HTTP homepage dataset.** Verify the two protected CSVs below, then repeat the [registry overlap check](model_metrics/source_audit_v1/README.md#registry-overlap-check) with both exclusions. Confirm the resulting domain sets are disjoint and save new aggregate counts separately. Reserve independent evaluation domains before selecting training rows. Document label evidence and review status using the [supplement contract](model_metrics/REVIEWED_SUPPLEMENT_CONTRACT.md). Registry membership alone cannot establish safety.
+**Next, review the first 500 HTTP homepage candidates.** The [collection report](model_metrics/homepage_review_v1/README.md) documents the pinned inputs and rebuild commands. Use the private review file whose hash matches the report (in the original workspace, `../homepage-data/final-a/review.jsonl`). The first 500 span 149 country codes, with 129 secondary directory matches. Keep the 7,937 reserved domains out of training and separate from review. All rows remain unlabeled. Collect dated evidence, resolve conflicts, document independent review under the [supplement contract](model_metrics/REVIEWED_SUPPLEMENT_CONTRACT.md), and freeze independent evaluation domains before selecting training rows.
 
 For the next paired trial, change only training coverage. Keep all 55 features, 400 trees, depth 6, original class weight, 0.75 cutoff and scanner rules fixed. Compare with both a retrained control and the shipped model. Report HTTP homepages, HTTP paths and HTTPS detection separately. Test additional HTTPS phishing coverage in a later trial. See the [acceptance policy](model_metrics/model_acceptance.md) before any promotion.
 
@@ -41,7 +41,7 @@ python -m scripts.restore_evaluations
 
 The same commands accept a folder. Only exact matches are restored. Wrong existing files are never replaced. The command does not upload files or approve a training run.
 
-The preliminary registry screen left 40,454 potential domains before the restored exclusions and review. This is an upper bound. The PhreshPhish test split remains untouched.
+With both exclusions restored, the registry screen left 40,439 domains. Stricter checks reduced this to 39,809 distinct candidates, including 31,872 for review. The PhreshPhish test split remains untouched.
 
 ## Verification
 
@@ -59,6 +59,8 @@ npm run lint
 npm test -- --run
 npm run build
 ```
+
+The homepage collection checkpoint passed 696 backend tests, 62 frontend tests, frontend lint and build, and Ruff checks on the new scripts and tests. Two builds reproduced both private files byte for byte.
 
 At the HTTP trial checkpoint, 678 backend and 62 frontend tests passed locally, along with lint and the production build. [GitHub Actions passed](https://github.com/dong-quan-tran/SentinelTI/actions/runs/53022097476). Direct offline scoring confirmed the batch results for all 8,811 external examples. The earlier local gateway check used FastAPI with DNS disabled and stub AI.
 
