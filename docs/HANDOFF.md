@@ -10,6 +10,8 @@
 4. [Acceptance policy](model_metrics/model_acceptance.md), [reviewed supplement contract](model_metrics/REVIEWED_SUPPLEMENT_CONTRACT.md) and [artifact policy](model_metrics/FORMAT_SHORTCUT_EXPERIMENTS.md#artifact-policy). Keep row-level evidence private. Reports alone do not recreate the source archives.
 5. [Paired historical comparison](model_metrics/UNSEEN_DOMAINS.md). XGBoost warned on 382 of 515 malicious HTTPS rows on unseen domains. LightGBM gained three detections at the cost of 29 extra false alarms. Keep the baseline.
 
+6. [HTTPS diagnostics](model_metrics/HTTPS_DIAGNOSTICS.md). All 133 unseen-domain misses were negative at both stages. Combined rules added 47 detections and 127 false alarms. Leave the model and cutoff unchanged.
+
 ## Pick up here
 
 **Step 3 remains open.** The exact local-only files below must be recovered from the original experiment backup before a reviewed training run. The manifest hashes are authoritative. Both paths are ignored by Git.
@@ -42,6 +44,7 @@ python -m pip install -r requirements.txt
 python -m pytest -q
 python -m scripts.replay_holdout > replay-local.json
 python -m scripts.compare_unseen > unseen-local.json
+python -m scripts.https_diagnostics > https-local.json
 cd sentinelti/frontend
 npm ci
 npm run lint
