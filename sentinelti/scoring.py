@@ -12,6 +12,7 @@ from dataclasses import asdict
 from typing import Any, Dict
 
 import ipaddress
+import re
 from urllib.parse import urlparse
 
 from .heuristics import analyze_url
@@ -129,6 +130,38 @@ def build_explanation(result: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
+def normalize_scan_url(address: str) -> str:
+    """Use HTTPS for a bare web host without rewriting the path or query."""
+    address = address.strip()
+    bare = address.removeprefix("//")
+
+    # Inspect only the authority. A path or query can itself contain a URL.
+    authority = re.split(r"[/#?]", bare, maxsplit=1)[0]
+    if not authority or authority.endswith(":") or "@" in authority or "\\" in authority:
+        return address
+    try:
+        parsed = urlparse("//" + authority)
+        host = parsed.hostname
+        _ = parsed.port  # Raises ValueError for invalid or out-of-range ports.
+        if not host or any(c.isspace() for c in authority):
+            return address
+        if ":" in host:
+            if not re.fullmatch(r"\[[^\]]+\](?::[0-9]+)?", authority):
+                return address
+            ipaddress.IPv6Address(host)
+        elif host != "localhost":
+            labels = host.removesuffix(".").encode("idna").decode("ascii").split(".")
+            if len(labels) < 2 or not all(
+                re.fullmatch(r"[a-z0-9](?:[a-z0-9-]*[a-z0-9])?", label)
+                for label in labels
+            ):
+                return address
+    except ValueError:
+        # Do not turn malformed host or port text into a new DNS request.
+        return address
+    return "https://" + bare
+
+
 def enrich_score(url: str) -> Dict[str, Any]:
     """
     Run the ML model and heuristics on a URL and return an enriched result.
@@ -142,6 +175,8 @@ def enrich_score(url: str) -> Dict[str, Any]:
       - risk: 'low' | 'medium' | 'high'
       - reasons: list[str]
     """
+    submitted = url.strip()
+    url = normalize_scan_url(submitted)
     ml_result = ml_score_url(url)
     heur = analyze_url(url)
 
@@ -282,6 +317,7 @@ def enrich_score(url: str) -> Dict[str, Any]:
 
     enriched = {
         **ml_result,
+        "url": submitted,
         "heuristic": heuristic_dict,
         "final_label": final_label,
         "risk": risk,

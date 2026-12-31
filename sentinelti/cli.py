@@ -8,7 +8,7 @@ from typing import List, Optional
 import sys
 from urllib.parse import urlparse
 
-from sentinelti.scoring import enrich_score
+from sentinelti.scoring import enrich_score, normalize_scan_url
 from .db import init_db
 from .feeds.urlhaus import upsert_indicators_from_urlhaus
 from sentinelti.ml.service import score_url, score_urls
@@ -16,8 +16,7 @@ from sentinelti.ml.service import score_url, score_urls
 
 def _print_verdict(result: dict) -> None:
     url = result["url"]
-    parsed = urlparse(url)
-    host = parsed.hostname or urlparse("//" + url).hostname
+    host = urlparse(normalize_scan_url(url)).hostname
     print(f"{host or 'Unknown host'} — {result['final_label']} ({result['risk']} risk)")
     explanation = result.get("explanation", {})
     for key in ("user_action", "why_flagged"):

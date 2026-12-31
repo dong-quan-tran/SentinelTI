@@ -14,6 +14,8 @@
 
 ## Pick up here
 
+Bare domains now use HTTPS for scoring, DNS and heuristics. Explicit HTTP links retain HTTP. Keep the submitted address for scan fingerprints and AI follow-ups. Local verification passed 662 backend tests, 62 frontend tests, lint, the production build and the local gateway flow with DNS disabled and AI stubbed.
+
 **Step 3 remains open.** The exact local-only files below must be recovered from the original experiment backup before a reviewed training run. The manifest hashes are authoritative. Both paths are ignored by Git.
 
 - `docs/model_metrics/hannousse_external_eval_v1/urls.csv` — 7,461 rows. [Manifest](model_metrics/hannousse_external_eval_v1/manifest.json).

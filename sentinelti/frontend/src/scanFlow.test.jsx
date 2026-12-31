@@ -116,3 +116,20 @@ it.each([
   expect(alert).not.toHaveTextContent("Internal detail");
   expect(screen.queryByText("Scanned host")).not.toBeInTheDocument();
 });
+
+it("shows the host and keeps the bare address for scoring and summary requests", async () => {
+  const address = "example.com:8443/path?ref=sample";
+  const upstream = vi.fn()
+    .mockResolvedValueOnce(score(address))
+    .mockResolvedValueOnce(Response.json({ ai: { summary: "Test summary", guidance: "Verify." } }));
+  const user = mount(upstream);
+  expect(screen.getByText(/assume HTTPS/i)).toBeInTheDocument();
+  await scan(user, address);
+  expect(await screen.findByText("example.com")).toBeInTheDocument();
+  await user.click(screen.getByRole("button", { name: "Generate AI summary" }));
+  expect(await screen.findByText("Test summary")).toBeInTheDocument();
+  expect(upstream.mock.calls).toEqual([
+    ["/score-url", { url: address }],
+    ["/ai-explain-score", { url: address, expected_fingerprint: "b".repeat(64) }],
+  ]);
+});

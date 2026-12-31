@@ -172,6 +172,8 @@ This downloads recent URLhaus records and upserts malicious URL indicators into 
 
 ### Score one URL
 
+The web app, API and CLI score `example.com/path` and `//example.com/path` as `https://example.com/path`. Include `http://` to check an HTTP link. The result keeps your original input for follow-up requests.
+
 Human-readable output:
 
 ```bash
@@ -246,6 +248,8 @@ The API has no default key: set `SENTINELTI_API_KEY` before starting it. The qui
 | `GET` | `/ai-models` | Yes | List configured/available AI models |
 
 ### Score one URL
+
+The web app, API and CLI score `example.com/path` and `//example.com/path` as `https://example.com/path`. Include `http://` to check an HTTP link. The result keeps your original input for follow-up requests.
 
 ```bash
 curl -X POST "http://localhost:8000/score-url" \

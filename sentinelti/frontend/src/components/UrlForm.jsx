@@ -38,6 +38,7 @@ export default function UrlForm({ url, onChange, onSubmit, loading, retry }) {
       </div>
 
       <p className="helper-text">
+        We assume HTTPS for bare domains. Include http:// for an HTTP link.
         Leave out passwords, access tokens, and private links. A low-risk result
         does not guarantee a link is safe.
       </p>
