@@ -47,6 +47,21 @@ The review attempted 360 public homepage checks and 91 repeat checks. It retaine
 
 The reviewed supplement loader accepted 21 rows from batch 001, 42 from batch 002 and 63 unique domains combined. The two review batches are disjoint from each other and the reserved queue. No model was trained. New approvals span 34 country codes and include only five businesses or healthcare organizations combined. Keep expanding these categories before assessing their performance.
 
+## Resume a review
+
+For batch 003, run this from the project root with the original private inputs. Use a fresh output directory outside the checkout.
+
+```sh
+python -m scripts.resume_homepage_review \
+  ../homepage-data/final-a/review.jsonl ../homepage-data/batch-003 \
+  --batch 3 --archives ../homepage-data/review500/batch-001-private.zip \
+  ../homepage-data/review1000/batch-002-private.zip
+```
+
+The command verifies the review queue against the published SHA-256 before slicing positions 1,001–1,500. It checks the two ledgers, the individual CSVs and manifests, and the combined CSV and manifest by content inside the archives. It does not check unrelated ZIP members. Omit `--archives` to prepare new reviews without reusing previous approvals. Recover and verify both archives before reusing those approvals.
+
+The private `candidates.jsonl` keeps the original one-based position. Companies and healthcare organizations come first, with apex hosts first within each priority group. Only aggregate counts and a fingerprint go to stdout. The command never visits sites or labels records. Follow the review process below and record decisions against the original positions. Increment the batch number only after completing the current batch.
+
 ## Review process
 
 1. Use the next unreviewed 500 lines in the private review file. Each round takes one entry per country, sector, host type and evidence category before repeating a category. Sector uses the first non-funder type if present. Country is the registry location. The sample deliberately favors coverage over traffic representativeness.
