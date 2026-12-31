@@ -8,6 +8,7 @@
 2. [Holdout replay](model_metrics/HOLDOUT_REPLAY.md). The classifier default and the deployed 0.75 cutoff explain the 68 extra misses. All 135,053 reconstructed scores matched. Historical warning detection was 99.18% overall and 86.88% for HTTPS. There were no benign HTTP controls and 92,791 rows shared a hostname with training.
 3. [External data, citations, model results and experiment order](model_metrics/source_audit_v1/README.md). The audit used PhiUSIIL, PhreshPhish training metadata and ROR. Three saved models warned on all 1,268 sampled source-labeled benign HTTP examples. On PhreshPhish HTTPS, XGBoost warning detection was 76.82% with 33.98% false alarms. LightGBM reached 81.28% with 35.58% false alarms. Logistic regression reached 62.22% with 25.08% false alarms. These are exploratory sample rates. The final PhiUSIIL HTTPS detection figures are 71.38%, 72.04% and 54.44% respectively after deterministic duplicate handling.
 4. [Acceptance policy](model_metrics/model_acceptance.md), [reviewed supplement contract](model_metrics/REVIEWED_SUPPLEMENT_CONTRACT.md) and [artifact policy](model_metrics/FORMAT_SHORTCUT_EXPERIMENTS.md#artifact-policy). Keep row-level evidence private. Reports alone do not recreate the source archives.
+5. [Paired historical comparison](model_metrics/UNSEEN_DOMAINS.md). XGBoost warned on 382 of 515 malicious HTTPS rows on unseen domains. LightGBM gained three detections at the cost of 29 extra false alarms. Keep the baseline.
 
 ## Pick up here
 
@@ -40,6 +41,7 @@ Use Python 3.12 and Node 24. From the repository root in a fresh virtual environ
 python -m pip install -r requirements.txt
 python -m pytest -q
 python -m scripts.replay_holdout > replay-local.json
+python -m scripts.compare_unseen > unseen-local.json
 cd sentinelti/frontend
 npm ci
 npm run lint
@@ -47,4 +49,4 @@ npm test -- --run
 npm run build
 ```
 
-After adding backup verification and the registry screen, 615 backend tests passed locally. The unchanged frontend passed 55 tests, lint and build. Two holdout replays and two runs of each external audit produced byte-identical reports with their respective inputs. The full external audit requires separate source downloads. Do not commit those downloads or rely on a previous chat's temporary files.
+After adding the paired comparison, 623 backend tests passed locally and two runs produced byte-identical aggregate reports. The unchanged frontend passed 55 tests, lint and build. Two holdout replays and two runs of each external audit produced byte-identical reports with their respective inputs. The full external audit requires separate source downloads. Do not commit those downloads or rely on a previous chat's temporary files.
