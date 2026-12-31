@@ -85,7 +85,8 @@ Require at least 100 distinct domains per class per group. Mark smaller samples 
 
 ## 5. Verify and release
 
-- [ ] Run the [backend and frontend checks](../README.md#testing) on every change. Add offline regression checks to CI. Keep large evaluation runs separate and attach a versioned report to model changes.
+- [x] Run the [backend and frontend checks](../README.md#testing) on pushes and pull requests. The backend suite includes [offline scoring regressions](../tests/test_offline_regression.py) for the shipped model and final verdicts.
+- [ ] Keep large evaluation runs separate and attach a versioned report to model changes.
 - [x] Exercise the [React scan flow through the gateway](../sentinelti/frontend/src/scanFlow.test.jsx) with a simulated upstream. Cover success, timeout, retry, unavailable AI and a delayed response across two scans. Compare [CLI and API verdicts](../tests/test_scan_parity.py) for identical offline inputs, including all three verdicts and an infrastructure warning.
 - [ ] Before changing models, verify artifact compatibility and restore the previous model in staging. Record the prior hash, deployment steps and rollback procedure.
 - [ ] Before anonymous public access, complete the [deployment checks](VERCEL_RENDER_DEPLOYMENT.md#pre-launch-verification). Monitor failures, latency and verdict distributions without recording private URL contents. Review labeled feedback before attributing a change to model accuracy.

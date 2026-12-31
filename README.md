@@ -636,6 +636,12 @@ Run the backend suite from the repository root.
 python -m pytest
 ```
 
+GitHub Actions runs the [offline scoring checks](tests/test_offline_regression.py) as part of pytest on every push and pull request. To run just those checks, use `python -m pytest -q tests/test_offline_regression.py`.
+
+These tests use the shipped model, a bundled suffix list and fixed DNS and reputation responses. On the manual sample, the model and final verdict must each warn on all 60 malicious examples and at most 36 of 47 benign examples. At least 58 malicious examples must receive a high-risk verdict, with at most six high-risk false alarms. Seven ambiguous examples are excluded. Separate checks cover sign-ins, bare hosts, redirects and changes in infrastructure evidence.
+
+These limits track regressions on known examples. They do not measure accuracy on new traffic. Review changed predictions before updating a limit.
+
 Run frontend checks in a separate shell from the repository root.
 
 ```bash
