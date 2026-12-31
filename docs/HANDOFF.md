@@ -50,3 +50,10 @@ npm run build
 ```
 
 After adding the paired comparison, 623 backend tests passed locally and two runs produced byte-identical aggregate reports. The unchanged frontend passed 55 tests, lint and build. Two holdout replays and two runs of each external audit produced byte-identical reports with their respective inputs. The full external audit requires separate source downloads. Do not commit those downloads or rely on a previous chat's temporary files.
+
+The subsequent [gateway and CLI checks](ROADMAP.md#5-verify-and-release) bring
+the local totals to 627 backend tests and 61 frontend tests. The gateway suite
+uses simulated upstream responses. A separate local run connected the gateway
+to FastAPI with DNS disabled and stub AI, verified a changed-evidence conflict
+and recovered on a new scan. The original evaluation backups are still needed
+for the reviewed training experiment.

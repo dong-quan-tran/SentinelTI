@@ -7,6 +7,21 @@ import ModelInsightPanel from "./components/ModelInsightPanel";
 import ErrorBoundary from "./components/ErrorBoundary";
 import useModelInfo from "./hooks/useModelInfo";
 
+function scanFailureMessage(status) {
+  switch (status) {
+    case 504:
+      return "The scan timed out. Retry the scan in a moment.";
+    case 429:
+      return "Too many scans. Wait a moment before trying again.";
+    case 413:
+      return "This address is too long to scan.";
+    case 422:
+      return "Scan failed. Check the address and try again.";
+    default:
+      return "Scan failed. The service may be unavailable. Try again shortly.";
+  }
+}
+
 function getAIFallbackTone(error) {
   const normalized = String(error?.message || "").toLowerCase();
 
@@ -89,9 +104,9 @@ export default function App() {
       setResult(data);
       setStatus("Scan complete.");
       setStatusKind("success");
-    } catch {
+    } catch (error) {
       if (signal.aborted) return;
-      setStatus("Scan failed. Check the address and try again.");
+      setStatus(scanFailureMessage(error?.status));
       setStatusKind("error");
     } finally {
       if (!signal.aborted) setLoadingScan(false);
