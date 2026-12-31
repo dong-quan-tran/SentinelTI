@@ -1,6 +1,14 @@
 # SentinelTI session handoff
 
-**Resume on [research/dataset-coverage](https://github.com/dong-quan-tran/SentinelTI/tree/research/dataset-coverage).** Check the latest branch head and any open PRs first. If this branch has been merged, continue on updated main. The branch started at `bf41949`. [Snapshot ac30d67](https://github.com/dong-quan-tran/SentinelTI/commit/ac30d6782065d7af689b47d23263d7ce551a64be) contains the implementation and research. No production model was changed. The branch is for review, with no deployment requested.
+**Resume on [research/dataset-coverage](https://github.com/dong-quan-tran/SentinelTI/tree/research/dataset-coverage).** Check the latest branch head and any open PRs first. If this branch has been merged, continue on updated main.
+
+## Current decision and next step
+
+**Keep the shipped XGBoost model.** [Trial 3d7788d](https://github.com/dong-quan-tran/SentinelTI/commit/3d7788d739f257ca4d0f8a87210cdb0d6db873e2) added 726 historical HTTP examples from 50 existing training domains. It included no plain homepages. All 927 benign HTTP homepages in Hannousse still triggered warnings. The same-source challenge improved from 1,350 to 519 false alarms, but the candidate missed 11 more phishing URLs than the retrained control on Hannousse. See the [trial design](model_metrics/HTTP_COVERAGE_V1.md) and [aggregate metrics](model_metrics/http_coverage_v1.json). These results are diagnostic. The private experimental model and run scripts are not required to start the next experiment.
+
+**Next, prepare a reviewed HTTP homepage dataset.** Verify the two protected CSVs below, then repeat the [registry overlap check](model_metrics/source_audit_v1/README.md#registry-overlap-check) with both exclusions. Confirm the resulting domain sets are disjoint and save new aggregate counts separately. Reserve independent evaluation domains before selecting training rows. Document label evidence and review status using the [supplement contract](model_metrics/REVIEWED_SUPPLEMENT_CONTRACT.md). Registry membership alone cannot establish safety.
+
+For the next paired trial, change only training coverage. Keep all 55 features, 400 trees, depth 6, original class weight, 0.75 cutoff and scanner rules fixed. Compare with both a retrained control and the shipped model. Report HTTP homepages, HTTP paths and HTTPS detection separately. Test additional HTTPS phishing coverage in a later trial. See the [acceptance policy](model_metrics/model_acceptance.md) before any promotion.
 
 ## What to read
 
@@ -14,7 +22,7 @@
 
 ## Pick up here
 
-Bare domains now use HTTPS for scoring, DNS and heuristics. Explicit HTTP links retain HTTP. Keep the submitted address for scan fingerprints and AI follow-ups. Local verification passed 662 backend tests, 62 frontend tests, lint, the production build and the local gateway flow with DNS disabled and AI stubbed.
+Bare domains now use HTTPS for scoring, DNS and heuristics. Explicit HTTP links retain HTTP. Keep the submitted address for scan fingerprints and AI follow-ups. The [offline regression tests](../tests/test_offline_regression.py) run through pytest in CI.
 
 **Step 3 remains open.** Both local-only files were restored from the original ZIP and verified in the research workspace. Check them again in a fresh checkout. The manifest hashes are authoritative. Both paths are ignored by Git.
 
@@ -23,19 +31,17 @@ Bare domains now use HTTPS for scoring, DNS and heuristics. Explicit HTTP links 
 
 The [existing-domain HTTP trial](model_metrics/HTTP_COVERAGE_V1.md) did not justify promotion. Keep the production model unchanged. See the [backup note](model_metrics/FORMAT_SHORTCUT_EXPERIMENTS.md#artifact-policy). A downloaded upstream dataset is not the exact filtered export. Never replace the expected hashes with those of a new selection.
 
-From the project root run `python -m scripts.restore_evaluations` to check the current files. If either is missing, ask for the original backup ZIP or the two original evaluation folders with their names preserved. Check a backup before applying it.
+From the project root run `python -m scripts.restore_evaluations` to check the current files. If either is missing, ask for the original `sentinelti-evaluations.zip` backup or the two original evaluation folders with their names preserved. Check a backup before applying it.
 
 ```sh
-python -m scripts.restore_evaluations /path/to/backup.zip
-python -m scripts.restore_evaluations /path/to/backup.zip --apply
+python -m scripts.restore_evaluations /path/to/sentinelti-evaluations.zip
+python -m scripts.restore_evaluations /path/to/sentinelti-evaluations.zip --apply
 python -m scripts.restore_evaluations
 ```
 
 The same commands accept a folder. Only exact matches are restored. Wrong existing files are never replaced. The command does not upload files or approve a training run.
 
-After recovery, repeat exclusions in a new report directory. Freeze independently reviewed evaluation domains and labels before choosing training examples. Keep the inspected samples for diagnostics. The PhreshPhish test split was untouched. The registry yielded 43,716 potentially useful HTTP plain-root domains under the available exclusions. The [cross-source screen](model_metrics/source_audit_v1/README.md#registry-overlap-check) removed 3,262 overlapping domains, leaving a preliminary upper bound of 40,454. They remain unlabeled. Do not infer safety from registration or fabricate review attribution.
-
-For the first trial change training coverage alone. Compare a paired full-feature XGBoost control against a reviewed benign supplement on new domains, retaining weights, feature order, threshold and verdict rules. Later test HTTPS phishing coverage separately. See the source audit for the proposed model comparison, time holdout, calibration and final gates. Update this handoff and the roadmap when work lands.
+The preliminary registry screen left 40,454 potential domains before the restored exclusions and review. This is an upper bound. The PhreshPhish test split remains untouched.
 
 ## Verification
 
@@ -54,11 +60,6 @@ npm test -- --run
 npm run build
 ```
 
-After adding the paired comparison, 623 backend tests passed locally and two runs produced byte-identical aggregate reports. The unchanged frontend passed 55 tests, lint and build. Two holdout replays and two runs of each external audit produced byte-identical reports with their respective inputs. The full external audit requires separate source downloads. Do not commit those downloads or rely on a previous chat's temporary files.
+At the HTTP trial checkpoint, 678 backend and 62 frontend tests passed locally, along with lint and the production build. [GitHub Actions passed](https://github.com/dong-quan-tran/SentinelTI/actions/runs/53022097476). Direct offline scoring confirmed the batch results for all 8,811 external examples. The earlier local gateway check used FastAPI with DNS disabled and stub AI.
 
-The subsequent [gateway and CLI checks](ROADMAP.md#5-verify-and-release) bring
-the local totals to 627 backend tests and 61 frontend tests. The gateway suite
-uses simulated upstream responses. A separate local run connected the gateway
-to FastAPI with DNS disabled and stub AI, verified a changed-evidence conflict
-and recovered on a new scan. The original evaluation backups are still needed
-for the reviewed training experiment.
+The replay commands above cover historical data. They do not recreate the private trial. The [source audit](model_metrics/source_audit_v1/README.md) lists separate downloads and commands for the registry screen. Store generated reports outside tracked paths until checked for private data.
