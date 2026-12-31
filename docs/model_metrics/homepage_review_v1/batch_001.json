@@ -1,0 +1,50 @@
+{
+  "approved": {
+    "countries": 20,
+    "domains": 21,
+    "host_type": {
+      "apex": 3,
+      "subdomain": 18
+    },
+    "secondary_evidence": {
+      "hipo_and_wikidata": 11,
+      "hipo_only": 1,
+      "wikidata_only": 9
+    },
+    "sector": {
+      "archive": 1,
+      "education": 15,
+      "nonprofit": 3,
+      "other": 2
+    }
+  },
+  "batch": "First 500, one-based, original queue order",
+  "csv_sha256": "2230284394aa5526190a5791383634e525ac880297b3731d78707fc20d344760",
+  "current_safety_verified": false,
+  "decisions": {
+    "ambiguous_content": 9,
+    "approved_for_experiment": 21,
+    "directory_variation": 45,
+    "identity_unresolved": 13,
+    "indirect_or_temporary": 9,
+    "insufficient_directory_evidence": 262,
+    "no_confirmed_https_page": 56,
+    "no_historical_match": 22,
+    "redirect_outside_policy": 40,
+    "second_check_inconclusive": 9,
+    "unconfirmed": 14
+  },
+  "historical_matches": 478,
+  "history_sha256": "07a1c16c44a2d7ef60c1f21dc8fae9cf2820d289861f1c5a672b7e100518d973",
+  "ledger_sha256": "cf87268c3ed80dfa11abf6021b6bcef07076b86968305631bbbcd08affa6d272",
+  "manifest_sha256": "1a8175a8ba8860b11d5e6b685499a54fa16c5e9efcaed54d9a816bfb3fc5794e",
+  "policy": "Original ROR HTTP homepage listed in 2024 and 2026 for same organization, secondary directory, permanent same-host HTTPS root redirect on two reads, stable title, matching full identity in page text and no unresolved discrepancy. Experimental assumption only.",
+  "protected_and_reserved_overlap": 0,
+  "public_homepages_checked": 199,
+  "queue_sha256": "1a6faba394133bb0e92d4a0f946b58bf10827e1f824dff536f816e0c4208b803",
+  "repeat_checks": 43,
+  "reviewed_at": "2026-12-31T19:59:13.421781+00:00",
+  "reviewer": "OpenAI Codex (AI review, batch 001)",
+  "training_run": false,
+  "withheld": 479
+}

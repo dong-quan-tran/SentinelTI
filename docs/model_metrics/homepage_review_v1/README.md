@@ -1,6 +1,6 @@
 # HTTP homepage review queue
 
-**Status** — collection only. No labels assigned or model fitted. The [previous candidate](../HTTP_COVERAGE_V1.md) included no plain HTTP homepages. This queue preserves original HTTP URLs from active Research Organization Registry records. No homepage was visited, resolved or scored.
+**Collection snapshot** — the original queues remain unlabeled. See the [first review](#batch-001) for subsequent decisions. The [previous candidate](../HTTP_COVERAGE_V1.md) included no plain HTTP homepages. This queue preserves original HTTP URLs from active Research Organization Registry records. Collection itself used offline records only.
 
 ## Coverage
 
@@ -17,6 +17,18 @@ The initial batch includes 126 apex hosts and 374 subdomains. Directory matches 
 The [repeat screen](registry_pool.json) includes both verified external datasets. It left 43,681 domains after project exclusions and 40,439 after removing 3,242 distinct matches across PhiUSIIL and PhreshPhish training metadata. The [earlier count](../source_audit_v1/registry_pool.json) predated the restored files. The stricter queue also excludes identifiable domains on unsupported source rows, malformed host labels, query or fragment delimiters, and domains shared by multiple eligible records. Grouping uses the bundled suffix list including private suffixes. Counts refer to source metadata, not geographic traffic or current ownership.
 
 The [builder](../../../scripts/homepage_review.py) reserves approximately one fifth by hashing registrable domains before prioritizing any reviews. The reserved pool stays separate from training. It has no verified labels and cannot yet serve as a final benchmark. Its source is shared with the review pool. Future independent evaluations and prior private experiments still need overlap checks. PhreshPhish test data remains untouched.
+
+## Batch 001
+
+**21 of 500 approved for experimental use, 479 withheld.** See the [aggregate decisions and private file fingerprints](batch_001.json). This was an AI review by OpenAI Codex. The label is an assumption about an observed organizational URL for a controlled trial. No independent human sign-off, present safety certification or training run is implied.
+
+The first 500 records in the hash-verified review queue matched active ROR entries. All were screened against the project and reserved domains. Of those, 478 also matched the organization ID, country and HTTP homepage host in [ROR v1.58](https://github.com/ror-community/ror-data/blob/main/v1.58-2024-12-11-ror-data.zip). The review compared the pinned directories below and retrieved official website statements ([Wikidata P856](https://www.wikidata.org/wiki/Property:P856)) for 225 linked entities. It excluded deprecated and ended statements. Directory sources may share upstream data.
+
+199 records had enough secondary host evidence for public homepage checks. The other 301 received a records-only review. No scripts were executed. A candidate needed a permanent HTTP 301 or 308 upgrade directly to the same host's HTTPS root, successful HTML responses, consistent titles on repeat retrieval and an organization name matching the registry or local-language label in the title, heading or sampled text. The review held back ambiguous names, inconsistent directories, missing evidence, and redirects outside the policy. Limited HTML samples cannot rule out compromise or later ownership changes.
+
+43 records reached repeat checking. Nine were inconclusive, 13 had unresolved identity evidence and 21 passed. Among approvals, 11 had Hipo and Wikidata support, one had Hipo alone and nine had Wikidata alone. All 21 passed the reviewed supplement loader with unique groups and no protected overlap. The original HTTP strings are retained. Only three are apex hosts and 15 are educational institutions. These examples cannot establish coverage for a diverse homepage trial.
+
+Keep the private ledger, manifest and approved CSV together. Verify their hashes before reuse. Decision counts use the first applicable reason, so a held record may have multiple issues. Withholding does not imply maliciousness. Future batches should preserve the same standard while improving independent evidence for apex and non-education organizations.
 
 ## Review process
 
