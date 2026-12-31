@@ -1,0 +1,450 @@
+{
+  "conflicting_keys_removed": 0,
+  "coverage": {
+    "http/benign": {
+      "eligible_domains": 1268,
+      "plain_root_domains": 391,
+      "rows": 1680
+    },
+    "http/phishing": {
+      "eligible_domains": 21304,
+      "plain_root_domains": 14615,
+      "rows": 29585
+    },
+    "https/benign": {
+      "eligible_domains": 87629,
+      "plain_root_domains": 16419,
+      "rows": 270860
+    },
+    "https/phishing": {
+      "eligible_domains": 82552,
+      "plain_root_domains": 48572,
+      "rows": 191941
+    },
+    "other/benign": {
+      "eligible_domains": 0,
+      "plain_root_domains": 0,
+      "rows": 4189
+    }
+  },
+  "excluded_rows": {
+    "previous_domain": 139682,
+    "repeat_key": 34,
+    "unsupported": 5561
+  },
+  "inputs_sha256": [
+    "5550dab1c7dd039b5e2a45ff0448c3b0c0592a4c7153a74471343ff9b0bad796",
+    "a15ffa825fbf2b477588ff87ff6735fe6c39776d7f8b3f76e55f3cd21851f73d",
+    "eb422f54441eb34768cc67485e5a7a228a2d2d8306ec018389f2ba33825721c2",
+    "c236bb610f34a3f93d2928fd8cd58b3c249d9bb6c8f5121318a4c40858c250d1",
+    "eebd4d69506df9bef3b83d68dbab920d2e903d796e77e82ccb4d668e248dd2ae",
+    "1ff5d2029f48a66e92879f0ac5476ee389e1d1f81d70b3c32a3223ed361c83b7",
+    "b560bcb6bfab363237f810e9b9f6618c7e3a64918871ac0c3a3756b1dced5c38",
+    "d4496b155ddad4ccd39c8cda4047a42c085445a6bfc87e4af3c2ac9dfddb9090",
+    "017b9d60cc9e02f6909efc31a41e8def88fe910e09b958a6747e7366af3c59bb",
+    "09a2865a21039296340a795b8f5bdaec78ae7a0b1b0762667a927eac0612b266",
+    "09de24a8a792d09631951b091b7a94ce0ce53418c130a4119db45dee1974f1a1",
+    "1589a54baca69f6e87046e88020c9f52872d8f6a3d6f8423a0aed149f4f06f4f",
+    "e121efc91c6127f6023c1c35c2c42e8482611c548d0ca0633c9e3ff1f1844776",
+    "e60913060da5c8be4f88eb392d148e54d6994d2eb49e816f87cf8a667ce22997",
+    "9a98f1be3980812119a79fba40f07c49a8def51c1283a8573aa84042d3e0694f",
+    "b070501c42372b11fe0c0bdbcac80d4539291fae6dad432890f78dc1b01329fa",
+    "7b23238e589be5eba000d4e0ab14aef414f8a070041fc9296b33aad41591abc3",
+    "10fb9342888743adea8903c94bdea4d236c542391cc1cc6d0afbb8c9d1639277",
+    "603489dd5a16821afef99b908b288d955dfc1f6676be9fa08bfbc2a09a27dd76",
+    "2a4dded5f035340b4ca03fd2eae11bfd8009c028c89174c11bd5ae6f54b52464",
+    "dbd973b6a8173e0e2742dfbf4711a95619095db3dec10678c44fb5603692ee4b",
+    "17935fdccdc921b278afa86fa49ff05ab4f85a4e36aae3eb099e9b7af941461d",
+    "72b4bc873b89356ae22776578debfbe480ec11a055204707ef7d48c64ed0a1a9",
+    "b10bb38338c04339e93a100e9a875a49b13537c3c19372180922acdddbe45284",
+    "144fb3b81d88dbd46314629ab1f8b1ca0af3bbf08f895f22fcc552302a63ace1",
+    "77b8083c805badf2832177d75e990bf20b7825d455f823579a6a5be66196bf01",
+    "7b518b007fc55c883dc352dbe58d6740120c2057972f095773db9b4aa22a93eb",
+    "dd7df8dbb922624438fa6a4ff0758c5f6c500d8eccb7d391b41d44cada2ede41",
+    "8408cea7fd72199c78d91fdf99061aefa20c42e985b00db5698b77de6823f5f0",
+    "370c15113269806c4547c92211dfbd56a157989737b1a2ad6eeebff3109d74a5",
+    "7498398671b4db8ad56f5741eaac4f10bfe6e0e941f8381899b7901c3701e476",
+    "0901ff98a275e90aaafac7c5101c93d8f9d79a60acc1101219e7210f3a20750f",
+    "226ab826173b449690fcda22359815a2f051a6ca26734ba7edde72e078427d48",
+    "641086c19db13a8d677c8dec5894e6bc9b368aa96f8fae79d6557db398c402be",
+    "6b05e7f6fb60c9c43465757927007a2cb02ff271fb56744a71a2d5aa5e4b4da0",
+    "fb9f0d34850f65ed2cfd828384aa1f008ba28f4ba71c3ceecd758c2ccb738e7b",
+    "5366b763790a3fcb800b53a379694c18c59bc514652415f10d7f24c8cc641fcb",
+    "b7ecc1e1a674495cb488a407a784a388c9c7e051ab4eed21659fc3a4916a1e45",
+    "3d89f42dfc63870e4dd5e86633d8ba31ccc08ff0d9a21230141520c12eca94bb",
+    "2fe86cffe42e30098770d650a5317c0302bb6568326547d9a24177f3bb69beb7",
+    "69c23259ab9ede3edd070a682219e61985b3739c6226345b85b13bd65725b237",
+    "0333ad0b0acff4cd64c58b7cf29ec046ff340ffb1b2fe29956262ec44d61ef44",
+    "e17e80e40cffe1f1b302a2954fd0fe09eb8297e0ac1594e164218a7c24549913",
+    "691db6ca1782b54de44d9f756e8c23dcbd47faa524d03970f226823cd39fb63c",
+    "93d9ed232e19733afdf12e99227b0956e5e47072e3c84af6429a8bcfd8f8c625",
+    "efb12ae8d586c6a735ac23dbae5514bbe9c6c9250586e8c417e3e466f839a849",
+    "77a9363a97a19ebb92365ef204fd372c9bbcbab3d31b0b13ebb3556ea556131d",
+    "825753b06d92df4b22ac8af4ba4816387f8acbbcc64cb243296df945fc0b4777",
+    "53a59883d3d92d180a0d7212442858d31b629e90bc9967ceb6b9b53899e52bfe",
+    "53b579c0e9b9d336f3fd9a77ae0e677be2fc0ffa441c5e4ad8b2f74ab3c33126",
+    "49bf8be4167586c028064f213fb89468f749e7dc69420e0b4c73b09837c9faea",
+    "3daffb420f8d88c339f23899911be22d336426462b9098db5691a944d754e3da",
+    "12ca68c25aa777cd452a14073edf2543c98b2a4e343a7295e9b6a675c892d7bc",
+    "7ad2246ab43b24fc1128bc0c661f6713341f412365a54516592f3f525e76a986",
+    "f883a4c1774b9bf75d7fc0696e7ce920fdbe084402812d34873dd3c61083f674",
+    "6b6e62686561d462b20384d96f2f06875c8265ac9b79cc5a24c338102d529425"
+  ],
+  "max_domains_per_scheme_and_class": 5000,
+  "missing_exclusions": [
+    "docs/model_metrics/hannousse_external_eval_v1/urls.csv",
+    "docs/model_metrics/external_http_path_challenge_v1/urls.csv"
+  ],
+  "models_sha256": {
+    "lgbm": "4263d97ffc71c9216af193aa49e1a325c391147f561da9a4f7f4df3ac0dd5001",
+    "logreg": "cb8236fa70333794047ebd66b0861d53b989d3913c0f054074627901bc007594",
+    "xgb": "9783b5dcbb6ac748ebcebf4a176058012acaf4052318181d857d6abe95320379"
+  },
+  "purpose": "exploratory only",
+  "results": {
+    "lgbm": {
+      "http": {
+        "coverage": "historical only",
+        "distinct_domains_by_label": {
+          "benign": 1268,
+          "malicious": 5000
+        },
+        "final_malicious": {
+          "false_positive_rate": 0.00946372239747634,
+          "false_positive_rate_95": [
+            0.00473186119873817,
+            0.01498422712933754
+          ],
+          "fn": 4805,
+          "fp": 12,
+          "recall": 0.039,
+          "recall_95": [
+            0.0336,
+            0.0444
+          ],
+          "tn": 1256,
+          "tp": 195
+        },
+        "final_warning": {
+          "false_positive_rate": 1.0,
+          "false_positive_rate_95": [
+            1.0,
+            1.0
+          ],
+          "fn": 0,
+          "fp": 1268,
+          "recall": 1.0,
+          "recall_95": [
+            1.0,
+            1.0
+          ],
+          "tn": 0,
+          "tp": 5000
+        },
+        "model": {
+          "false_positive_rate": 1.0,
+          "false_positive_rate_95": [
+            1.0,
+            1.0
+          ],
+          "fn": 0,
+          "fp": 1268,
+          "recall": 1.0,
+          "recall_95": [
+            1.0,
+            1.0
+          ],
+          "tn": 0,
+          "tp": 5000
+        },
+        "rows": 6268
+      },
+      "https": {
+        "coverage": "historical only",
+        "distinct_domains_by_label": {
+          "benign": 5000,
+          "malicious": 5000
+        },
+        "final_malicious": {
+          "false_positive_rate": 0.005,
+          "false_positive_rate_95": [
+            0.0032,
+            0.0072
+          ],
+          "fn": 4873,
+          "fp": 25,
+          "recall": 0.0254,
+          "recall_95": [
+            0.0212,
+            0.0298
+          ],
+          "tn": 4975,
+          "tp": 127
+        },
+        "final_warning": {
+          "false_positive_rate": 0.3558,
+          "false_positive_rate_95": [
+            0.342795,
+            0.3698
+          ],
+          "fn": 936,
+          "fp": 1779,
+          "recall": 0.8128,
+          "recall_95": [
+            0.8014,
+            0.8236049999999999
+          ],
+          "tn": 3221,
+          "tp": 4064
+        },
+        "model": {
+          "false_positive_rate": 0.2948,
+          "false_positive_rate_95": [
+            0.2824,
+            0.308
+          ],
+          "fn": 2147,
+          "fp": 1474,
+          "recall": 0.5706,
+          "recall_95": [
+            0.555995,
+            0.5840049999999999
+          ],
+          "tn": 3526,
+          "tp": 2853
+        },
+        "rows": 10000
+      }
+    },
+    "logreg": {
+      "http": {
+        "coverage": "historical only",
+        "distinct_domains_by_label": {
+          "benign": 1268,
+          "malicious": 5000
+        },
+        "final_malicious": {
+          "false_positive_rate": 0.00946372239747634,
+          "false_positive_rate_95": [
+            0.00473186119873817,
+            0.01498422712933754
+          ],
+          "fn": 4805,
+          "fp": 12,
+          "recall": 0.039,
+          "recall_95": [
+            0.0336,
+            0.0444
+          ],
+          "tn": 1256,
+          "tp": 195
+        },
+        "final_warning": {
+          "false_positive_rate": 1.0,
+          "false_positive_rate_95": [
+            1.0,
+            1.0
+          ],
+          "fn": 0,
+          "fp": 1268,
+          "recall": 1.0,
+          "recall_95": [
+            1.0,
+            1.0
+          ],
+          "tn": 0,
+          "tp": 5000
+        },
+        "model": {
+          "false_positive_rate": 1.0,
+          "false_positive_rate_95": [
+            1.0,
+            1.0
+          ],
+          "fn": 0,
+          "fp": 1268,
+          "recall": 1.0,
+          "recall_95": [
+            1.0,
+            1.0
+          ],
+          "tn": 0,
+          "tp": 5000
+        },
+        "rows": 6268
+      },
+      "https": {
+        "coverage": "historical only",
+        "distinct_domains_by_label": {
+          "benign": 5000,
+          "malicious": 5000
+        },
+        "final_malicious": {
+          "false_positive_rate": 0.004,
+          "false_positive_rate_95": [
+            0.0024,
+            0.006
+          ],
+          "fn": 4904,
+          "fp": 20,
+          "recall": 0.0192,
+          "recall_95": [
+            0.0156,
+            0.023
+          ],
+          "tn": 4980,
+          "tp": 96
+        },
+        "final_warning": {
+          "false_positive_rate": 0.2508,
+          "false_positive_rate_95": [
+            0.239,
+            0.2634
+          ],
+          "fn": 1889,
+          "fp": 1254,
+          "recall": 0.6222,
+          "recall_95": [
+            0.608,
+            0.6354
+          ],
+          "tn": 3746,
+          "tp": 3111
+        },
+        "model": {
+          "false_positive_rate": 0.1726,
+          "false_positive_rate_95": [
+            0.16239499999999998,
+            0.1836
+          ],
+          "fn": 3390,
+          "fp": 863,
+          "recall": 0.322,
+          "recall_95": [
+            0.3094,
+            0.33540499999999995
+          ],
+          "tn": 4137,
+          "tp": 1610
+        },
+        "rows": 10000
+      }
+    },
+    "xgb": {
+      "http": {
+        "coverage": "historical only",
+        "distinct_domains_by_label": {
+          "benign": 1268,
+          "malicious": 5000
+        },
+        "final_malicious": {
+          "false_positive_rate": 0.00946372239747634,
+          "false_positive_rate_95": [
+            0.00473186119873817,
+            0.01498422712933754
+          ],
+          "fn": 4805,
+          "fp": 12,
+          "recall": 0.039,
+          "recall_95": [
+            0.0336,
+            0.0444
+          ],
+          "tn": 1256,
+          "tp": 195
+        },
+        "final_warning": {
+          "false_positive_rate": 1.0,
+          "false_positive_rate_95": [
+            1.0,
+            1.0
+          ],
+          "fn": 0,
+          "fp": 1268,
+          "recall": 1.0,
+          "recall_95": [
+            1.0,
+            1.0
+          ],
+          "tn": 0,
+          "tp": 5000
+        },
+        "model": {
+          "false_positive_rate": 1.0,
+          "false_positive_rate_95": [
+            1.0,
+            1.0
+          ],
+          "fn": 0,
+          "fp": 1268,
+          "recall": 1.0,
+          "recall_95": [
+            1.0,
+            1.0
+          ],
+          "tn": 0,
+          "tp": 5000
+        },
+        "rows": 6268
+      },
+      "https": {
+        "coverage": "historical only",
+        "distinct_domains_by_label": {
+          "benign": 5000,
+          "malicious": 5000
+        },
+        "final_malicious": {
+          "false_positive_rate": 0.0048,
+          "false_positive_rate_95": [
+            0.003,
+            0.0068
+          ],
+          "fn": 4880,
+          "fp": 24,
+          "recall": 0.024,
+          "recall_95": [
+            0.0198,
+            0.0282
+          ],
+          "tn": 4976,
+          "tp": 120
+        },
+        "final_warning": {
+          "false_positive_rate": 0.3398,
+          "false_positive_rate_95": [
+            0.327,
+            0.3536
+          ],
+          "fn": 1159,
+          "fp": 1699,
+          "recall": 0.7682,
+          "recall_95": [
+            0.7558,
+            0.7798
+          ],
+          "tn": 3301,
+          "tp": 3841
+        },
+        "model": {
+          "false_positive_rate": 0.295,
+          "false_positive_rate_95": [
+            0.2826,
+            0.3082
+          ],
+          "fn": 2118,
+          "fp": 1475,
+          "recall": 0.5764,
+          "recall_95": [
+            0.5617949999999999,
+            0.5898049999999999
+          ],
+          "tn": 3525,
+          "tp": 2882
+        },
+        "rows": 10000
+      }
+    }
+  },
+  "source": "phreshphish",
+  "threshold": 0.75
+}

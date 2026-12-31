@@ -5,12 +5,29 @@ import argparse
 import csv
 from pathlib import Path
 from typing import List, Optional
-import sys  # NEW
+import sys
+from urllib.parse import urlparse
 
 from sentinelti.scoring import enrich_score
 from .db import init_db
 from .feeds.urlhaus import upsert_indicators_from_urlhaus
 from sentinelti.ml.service import score_url, score_urls
+
+
+def _print_verdict(result: dict) -> None:
+    url = result["url"]
+    parsed = urlparse(url)
+    host = parsed.hostname or urlparse("//" + url).hostname
+    print(f"{host or 'Unknown host'} — {result['final_label']} ({result['risk']} risk)")
+    explanation = result.get("explanation", {})
+    for key in ("user_action", "why_flagged"):
+        if explanation.get(key):
+            print(explanation[key])
+    infra = result.get("infrastructure", {})
+    if infra.get("infra_flag") == "suspicious_infra":
+        print("Infrastructure: suspicious")
+    if infra.get("reputation") == "suspicious":
+        print("IP reputation: suspicious (local list)")
 
 
 def main() -> None:
@@ -130,28 +147,7 @@ def main() -> None:
                 indent = 2 if args.json_pretty else None
                 print(json.dumps(result, indent=indent))
             else:
-                infra = result.get("infrastructure", {})
-                infra_flag = infra.get("infra_flag")
-                reputation = infra.get("reputation")
-
-                if infra_flag == "internal":
-                    infra_summary = (
-                        "Infrastructure: internal or loopback IP "
-                        "(possible SSRF or internal service)."
-                    )
-                elif infra_flag == "suspicious_infra":
-                    infra_summary = (
-                        "Infrastructure: suspicious "
-                        "(local bad-IP list or external host resolving internal)."
-                    )
-                else:
-                    infra_summary = "Infrastructure: normal (no strong infra indicators)."
-
-                if reputation and reputation != "unknown":
-                    infra_summary += f" IP reputation: {reputation} (local)."
-
-                print(result)
-                print(infra_summary)
+                _print_verdict(result)
 
         elif args.command == "score-urls":
             results = [enrich_score(url) for url in args.urls]
@@ -161,28 +157,7 @@ def main() -> None:
                 print(json.dumps(results, indent=indent))
             else:
                 for result in results:
-                    infra = result.get("infrastructure", {})
-                    infra_flag = infra.get("infra_flag")
-                    reputation = infra.get("reputation")
-
-                    if infra_flag == "internal":
-                        infra_summary = (
-                            "Infrastructure: internal or loopback IP "
-                            "(possible SSRF or internal service)."
-                        )
-                    elif infra_flag == "suspicious_infra":
-                        infra_summary = (
-                            "Infrastructure: suspicious "
-                            "(local bad-IP list or external host resolving internal)."
-                        )
-                    else:
-                        infra_summary = "Infrastructure: normal (no strong infra indicators)."
-
-                    if reputation and reputation != "unknown":
-                        infra_summary += f" IP reputation: {reputation} (local)."
-
-                    print(result)
-                    print(infra_summary)
+                    _print_verdict(result)
 
         elif args.command == "score-file":
             if not args.input_path.exists():

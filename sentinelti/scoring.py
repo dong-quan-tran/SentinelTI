@@ -73,53 +73,34 @@ def build_explanation(result: Dict[str, Any]) -> Dict[str, Any]:
             "This URL currently appears low risk, although no automated check is perfect."
         )
 
-    why_parts: list[str] = []
-
-    if prob_malicious >= 0.90:
-        why_parts.append(
-            "The machine-learning model assigned a very high malicious probability."
-        )
+    # Lead with a concrete finding before general model evidence.
+    if infrastructure.get("reputation") == "suspicious":
+        evidence = "The IP address is on our local warning list."
+    elif infrastructure.get("infra_flag") == "suspicious_infra":
+        evidence = "This hostname points to a private or loopback address."
+    elif features.get("has_homoglyph_brand_pattern") or features.get("has_m_rn_homoglyph"):
+        evidence = "The hostname uses look-alike characters often seen in phishing domains."
+    elif infrastructure.get("infra_flag") == "internal":
+        evidence = "This looks like a local or internal address."
+    elif features.get("is_ip_host"):
+        evidence = "This link uses an IP address instead of a domain name."
+    elif features.get("has_at_symbol"):
+        evidence = "An @ symbol can hide the real destination."
+    elif heuristic.get("reasons"):
+        evidence = heuristic["reasons"][0]
     elif prob_malicious >= 0.60:
-        why_parts.append(
-            "The machine-learning model assigned an elevated malicious probability."
-        )
-    elif prob_malicious <= 0.10:
-        why_parts.append(
-            "The machine-learning model found relatively few malicious patterns."
-        )
+        evidence = "The model found patterns common in malicious URLs."
+    else:
+        evidence = "The model and URL checks found no strong warning signs."
 
-    if features.get("has_homoglyph_brand_pattern") or features.get("has_m_rn_homoglyph"):
-        why_parts.append(
-            "The hostname appears to use look-alike characters often seen in phishing domains."
-        )
-
-    if features.get("is_ip_host"):
-        why_parts.append(
-            "The URL uses a direct IP address instead of a normal domain name, which is often suspicious."
-        )
-
-    if features.get("has_at_symbol"):
-        why_parts.append(
-            "The URL contains an @ symbol, a trick sometimes used to hide the real destination."
-        )
-
-    if features.get("has_login_keyword") or features.get("has_verify_keyword"):
-        why_parts.append(
-            "The URL uses account-related wording such as login or verify, which is common in credential phishing."
-        )
-
-    infra_flag = infrastructure.get("infra_flag")
-    if infra_flag == "suspicious_infra":
-        why_parts.append(
-            "Its infrastructure signals also look suspicious based on IP resolution or local reputation checks."
-        )
-    elif infra_flag == "internal":
-        why_parts.append(
-            "The hostname appears to point to internal-style infrastructure rather than a normal public site."
-        )
-
-    if not why_parts and reasons:
-        why_parts.append(reasons[0])
+    why_parts = [evidence]
+    dns = infrastructure.get("dns_resolution")
+    if dns == "failed":
+        why_parts.append("We couldn’t check DNS or IP reputation.")
+    elif dns == "not_attempted":
+        why_parts.append("DNS and IP reputation were not checked.")
+    elif dns == "resolved" and infrastructure.get("reputation") == "unknown":
+        why_parts.append("We found an IP address, but its reputation is unknown.")
 
     if final_label == "malicious":
         user_action = (
@@ -131,7 +112,7 @@ def build_explanation(result: Dict[str, Any]) -> Dict[str, Any]:
         )
     else:
         user_action = (
-            "Proceed carefully and still verify the domain manually before sharing sensitive information."
+            "Verify the domain before signing in or sharing personal information."
         )
 
     technical_notes: list[str] = []
@@ -204,16 +185,7 @@ def enrich_score(url: str) -> Dict[str, Any]:
 
     reasons: list[str] = []
 
-    label = int(ml_result["label"])
-    if label == 1:
-        reasons.append(
-            f"Model predicts malicious with probability {p:.2f}."
-        )
-    else:
-        reasons.append(
-            f"Model predicts benign with probability {1 - p:.2f} "
-            f"(malicious probability {p:.2f})."
-        )
+    reasons.append(f"Model score {p:.2f} on a scale from 0 to 1.")
 
     heuristic_reasons = list(heur.reasons)
     if heuristic_reasons:
@@ -224,7 +196,7 @@ def enrich_score(url: str) -> Dict[str, Any]:
 
     if not heuristic_reasons and final_label == "benign":
         reasons.append(
-            "No strong malicious indicators detected by model or heuristics."
+            "No strong warning signs in the URL itself."
         )
     elif not heuristic_reasons and final_label != "benign":
         reasons.append(
@@ -246,14 +218,13 @@ def enrich_score(url: str) -> Dict[str, Any]:
     ip_class = _classify_ip(resolved_ip)
 
     infra_note: str | None = None
-    if host and not host.replace(".", "").isdigit():
+    if host and not heur.features.get("is_internal"):
         if ip_class in {"private", "loopback"}:
             infra_note = (
                 "Infrastructure anomaly: external-looking hostname resolves to an internal "
                 "or loopback IP address; this can indicate DNS rebinding, tunneling, or "
                 "exposed internal services."
             )
-            h += 0.25
 
     if infra_note:
         reasons.append(infra_note)
@@ -270,7 +241,6 @@ def enrich_score(url: str) -> Dict[str, Any]:
     reputation: str | None = rep_result.reputation if rep_result else "unknown"
 
     if reputation == "suspicious":
-        h += 0.25
         reasons.append(
             "Infrastructure: resolved IP appears in a locally maintained suspicious IP list."
         )
@@ -293,6 +263,9 @@ def enrich_score(url: str) -> Dict[str, Any]:
         ip_class in {"private", "loopback"} and not is_internal
     ):
         infra_flag = "suspicious_infra"
+        # Apply a warning floor after trusted-domain exceptions. Never downgrade.
+        if final_label == "benign":
+            final_label, risk = "suspicious", "medium"
 
     infra = {
         "ip": resolved_ip,

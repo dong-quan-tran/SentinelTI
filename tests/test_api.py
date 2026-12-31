@@ -1207,3 +1207,25 @@ def test_explain_score_rate_limit_exceeded_returns_429(client, auth_headers):
 
     assert response.status_code == 429
     assert response.json()["detail"] == "Rate limit exceeded. Try again later."
+
+def test_api_and_cli_agree_on_conflicting_evidence(
+    client, auth_headers, fake_ml_score, monkeypatch, capsys
+):
+    from sentinelti import cli, scoring
+
+    _mock_model_meta(monkeypatch)
+    fake_ml_score(prob=0.02, label=0)
+    monkeypatch.setattr(scoring, "resolve_hostname_to_ip", lambda host: "10.0.0.1")
+    url = "https://example.com/?key=private-value"
+    response = client.post("/score-url", json={"url": url}, headers=auth_headers)
+    assert response.status_code == 200
+    body = response.json()
+    assert (body["final_label"], body["risk"]) == ("suspicious", "medium")
+    for command in ("score-url", "score-urls"):
+        monkeypatch.setattr("sys.argv", ["sentinelti", command, url])
+        cli.main()
+        output = capsys.readouterr().out
+        assert "example.com — suspicious (medium risk)" in output
+        assert body["explanation"]["user_action"] in output
+        assert body["explanation"]["why_flagged"] in output
+        assert "private-value" not in output

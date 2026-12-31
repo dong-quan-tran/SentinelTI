@@ -27,6 +27,7 @@ describe("normalizeScoreResponse", () => {
     ["missing verdict", { final_label: undefined }],
     ["unknown verdict", { final_label: "unknown" }],
     ["missing risk", { risk: undefined }],
+    ["inconsistent risk", { risk: "high" }],
     ["missing malicious score", { prob_malicious: undefined }],
     ["invalid malicious score", { prob_malicious: 1.5 }],
     ["missing URL", { url: undefined }],

@@ -1,0 +1,33 @@
+{
+  "conflicting_keys_removed": 0,
+  "coverage": {
+    "http/unlabeled": {
+      "eligible_domains": 55150,
+      "plain_root_domains": 43716,
+      "rows": 62739
+    },
+    "https/unlabeled": {
+      "eligible_domains": 63948,
+      "plain_root_domains": 59363,
+      "rows": 80936
+    }
+  },
+  "excluded_rows": {
+    "previous_domain": 10318,
+    "repeat_key": 1401,
+    "unsupported": 37
+  },
+  "inputs_sha256": [
+    "40bdfe53bcf8c5216ce9f1af35ab07b4851aa6083738654ac6c570834f98136b"
+  ],
+  "max_domains_per_scheme_and_class": 5000,
+  "missing_exclusions": [
+    "docs/model_metrics/hannousse_external_eval_v1/urls.csv",
+    "docs/model_metrics/external_http_path_challenge_v1/urls.csv"
+  ],
+  "models_sha256": {},
+  "purpose": "exploratory only",
+  "results": {},
+  "source": "ror",
+  "threshold": 0.75
+}

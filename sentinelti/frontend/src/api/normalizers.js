@@ -91,14 +91,13 @@ export function normalizeScoreResponse(value) {
   }
 
   const payload = value;
-  const validLabels = new Set(["benign", "suspicious", "malicious"]);
-  const validRisks = new Set(["low", "medium", "high"]);
+  const risks = new Map([["benign", "low"], ["suspicious", "medium"], ["malicious", "high"]]);
 
   if (
     typeof payload.url !== "string" ||
     !payload.url.trim() ||
-    !validLabels.has(payload.final_label) ||
-    !validRisks.has(payload.risk) ||
+    !risks.has(payload.final_label) ||
+    risks.get(payload.final_label) !== payload.risk ||
     typeof payload.prob_malicious !== "number" ||
     !Number.isFinite(payload.prob_malicious) ||
     payload.prob_malicious < 0 ||

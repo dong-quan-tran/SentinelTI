@@ -315,6 +315,17 @@ def _save_artifact(
     return model_path
 
 
+HOLDOUT_SIZE = 0.3
+SPLIT_SEED = 42
+
+
+def stratified_holdout(rows, labels):
+    """Use the same row partition for training and offline replay."""
+    return train_test_split(
+        rows, labels, test_size=HOLDOUT_SIZE, random_state=SPLIT_SEED, stratify=labels
+    )
+
+
 def _prepare_training_split(
     *,
     use_real_data: bool,
@@ -333,13 +344,7 @@ def _prepare_training_split(
         urlhaus_max_benign=urlhaus_max_benign,
     )
 
-    X_train, X_test, y_train, y_test = train_test_split(
-        X,
-        y,
-        test_size=0.3,
-        random_state=42,
-        stratify=y,
-    )
+    X_train, X_test, y_train, y_test = stratified_holdout(X, y)
 
     return X_train, X_test, y_train, y_test, feature_names
 

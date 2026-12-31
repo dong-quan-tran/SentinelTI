@@ -1,111 +1,50 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import DetailPanel from "./DetailPanel";
 
-function getVerdictTone(finalLabel, risk) {
-  if (finalLabel === "malicious" || risk === "high") {
-    return {
-      badgeClass: "badge-danger",
-      cardClass: "verdict-card verdict-danger",
-      title: "Potentially unsafe URL",
-    };
-  }
+const verdicts = {
+  benign: { tone: "safe", title: "No strong warning signs in the URL" },
+  suspicious: { tone: "warning", title: "Use caution" },
+  malicious: { tone: "danger", title: "Potentially unsafe URL" },
+};
 
-  if (risk === "medium" || finalLabel === "suspicious") {
-    return {
-      badgeClass: "badge-warning",
-      cardClass: "verdict-card verdict-warning",
-      title: "Use caution",
-    };
+function scannedHost(url) {
+  try {
+    const address = url.startsWith("//") ? "https:" + url
+      : /^[a-z][a-z\d+.-]*:\/\//i.test(url) ? url : "https://" + url;
+    return new URL(address).hostname || "Unknown host";
+  } catch {
+    return "Unknown host";
   }
-
-  return {
-    badgeClass: "badge-safe",
-    cardClass: "verdict-card verdict-safe",
-    title: "Looks relatively safe",
-  };
 }
 
-function formatPercent(value) {
-  if (typeof value !== "number" || Number.isNaN(value)) {
-    return "N/A";
-  }
-  return `${Math.round(value * 100)}%`;
-}
-
-export default function VerdictCard({ result, isLoading = false }) {
+export default function VerdictCard({ result, edited }) {
   const [showAdvanced, setShowAdvanced] = useState(false);
-
-  const tone = useMemo(() => {
-    return getVerdictTone(result?.final_label, result?.risk);
-  }, [result?.final_label, result?.risk]);
-
-  if (isLoading) {
-    return (
-      <section className="verdict-card verdict-loading" aria-live="polite">
-        <div className="skeleton skeleton-title" />
-        <div className="skeleton skeleton-line" />
-        <div className="skeleton skeleton-line short" />
-      </section>
-    );
-  }
-
-  if (!result) {
-    return null;
-  }
-
+  const { tone, title } = verdicts[result.final_label];
   const explanation = result.explanation ?? {};
-  const summary =
-    explanation.summary ??
-    "A URL analysis result is available, but no summary was returned.";
-  const whyFlagged =
-    explanation.why_flagged ??
-    "No additional explanation was returned by the backend.";
-  const userAction =
-    explanation.user_action ??
-    "Use caution and verify the destination before visiting the link.";
-  const confidenceText = formatPercent(result.prob_malicious);
 
   return (
-    <section className={tone.cardClass} aria-live="polite">
+    <section className={`verdict-card verdict-${tone}`} aria-labelledby="scan-host">
       <div className="verdict-card__header">
         <div>
-          <p className="eyebrow">SentinelTI verdict</p>
-          <h2>{tone.title}</h2>
+          <span className="scan-caption">{edited ? "Last scan" : "Scanned host"}</span>
+          <h2 id="scan-host" dir="ltr">{scannedHost(result.url)}</h2>
         </div>
-
-        <span className={`verdict-badge ${tone.badgeClass}`}>
-          {result.final_label ?? "unknown"}
+        <span className={`verdict-badge badge-${tone}`}>
+          {result.final_label} · {result.risk} risk
         </span>
       </div>
-
       <div className="verdict-card__body">
-        <p className="verdict-summary">{summary}</p>
-
-        <div className="verdict-key-facts">
-          <div className="fact-chip">
-            <span className="fact-chip__label">Risk</span>
-            <span className="fact-chip__value">{result.risk ?? "unknown"}</span>
-          </div>
-
-          <div className="fact-chip">
-            <span className="fact-chip__label">Malicious score</span>
-            <span className="fact-chip__value">{confidenceText}</span>
-          </div>
+        <div>
+          <h3>{title}</h3>
+          <p className="verdict-summary">
+            {explanation.user_action || "Verify the destination before opening this link."}
+          </p>
         </div>
-
-        <div className="verdict-guidance">
-          <div className="verdict-guidance__block">
-            <h3>Why this was flagged</h3>
-            <p>{whyFlagged}</p>
-          </div>
-
-          <div className="verdict-guidance__block">
-            <h3>What you should do</h3>
-            <p>{userAction}</p>
-          </div>
+        <div className="verdict-guidance__block">
+          <h3>{result.final_label === "benign" ? "What we checked" : "Why this was flagged"}</h3>
+          <p>{explanation.why_flagged || "No supporting evidence was returned."}</p>
         </div>
       </div>
-
       <div className="verdict-card__actions">
         <button
           type="button"
@@ -117,12 +56,9 @@ export default function VerdictCard({ result, isLoading = false }) {
           {showAdvanced ? "Hide technical details" : "Show technical details"}
         </button>
       </div>
-
-      {showAdvanced ? (
-        <div id="technical-details-panel" className="verdict-card__details">
-          <DetailPanel result={result} />
-        </div>
-      ) : null}
+      <div id="technical-details-panel" className="verdict-card__details" hidden={!showAdvanced}>
+        {showAdvanced && <DetailPanel result={result} />}
+      </div>
     </section>
   );
 }

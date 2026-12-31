@@ -1,0 +1,358 @@
+{
+  "conflicting_keys_removed": 1,
+  "coverage": {
+    "http/phishing": {
+      "eligible_domains": 36731,
+      "plain_root_domains": 33768,
+      "rows": 51749
+    },
+    "https/benign": {
+      "eligible_domains": 125374,
+      "plain_root_domains": 125374,
+      "rows": 134850
+    },
+    "https/phishing": {
+      "eligible_domains": 29939,
+      "plain_root_domains": 21046,
+      "rows": 49196
+    }
+  },
+  "excluded_rows": {
+    "previous_domain": 16192,
+    "repeat_key": 851,
+    "unsupported": 1399
+  },
+  "inputs_sha256": [
+    "0a639fd03aea6308c5b1c10c92aa23c2ce1505447a9137271865cd0badc9a59a"
+  ],
+  "max_domains_per_scheme_and_class": 5000,
+  "missing_exclusions": [
+    "docs/model_metrics/hannousse_external_eval_v1/urls.csv",
+    "docs/model_metrics/external_http_path_challenge_v1/urls.csv"
+  ],
+  "models_sha256": {
+    "lgbm": "4263d97ffc71c9216af193aa49e1a325c391147f561da9a4f7f4df3ac0dd5001",
+    "logreg": "cb8236fa70333794047ebd66b0861d53b989d3913c0f054074627901bc007594",
+    "xgb": "9783b5dcbb6ac748ebcebf4a176058012acaf4052318181d857d6abe95320379"
+  },
+  "purpose": "exploratory only",
+  "results": {
+    "lgbm": {
+      "http": {
+        "coverage": "insufficient evidence",
+        "distinct_domains_by_label": {
+          "benign": 0,
+          "malicious": 5000
+        },
+        "final_malicious": {
+          "false_positive_rate": null,
+          "false_positive_rate_95": null,
+          "fn": 4840,
+          "fp": 0,
+          "recall": 0.032,
+          "recall_95": [
+            0.0272,
+            0.037
+          ],
+          "tn": 0,
+          "tp": 160
+        },
+        "final_warning": {
+          "false_positive_rate": null,
+          "false_positive_rate_95": null,
+          "fn": 0,
+          "fp": 0,
+          "recall": 1.0,
+          "recall_95": [
+            1.0,
+            1.0
+          ],
+          "tn": 0,
+          "tp": 5000
+        },
+        "model": {
+          "false_positive_rate": null,
+          "false_positive_rate_95": null,
+          "fn": 0,
+          "fp": 0,
+          "recall": 1.0,
+          "recall_95": [
+            1.0,
+            1.0
+          ],
+          "tn": 0,
+          "tp": 5000
+        },
+        "rows": 5000
+      },
+      "https": {
+        "coverage": "historical only",
+        "distinct_domains_by_label": {
+          "benign": 5000,
+          "malicious": 5000
+        },
+        "final_malicious": {
+          "false_positive_rate": 0.0,
+          "false_positive_rate_95": [
+            0.0,
+            0.0
+          ],
+          "fn": 4825,
+          "fp": 0,
+          "recall": 0.035,
+          "recall_95": [
+            0.0298,
+            0.04
+          ],
+          "tn": 5000,
+          "tp": 175
+        },
+        "final_warning": {
+          "false_positive_rate": 0.0732,
+          "false_positive_rate_95": [
+            0.0662,
+            0.0806
+          ],
+          "fn": 1398,
+          "fp": 366,
+          "recall": 0.7204,
+          "recall_95": [
+            0.7074,
+            0.732605
+          ],
+          "tn": 4634,
+          "tp": 3602
+        },
+        "model": {
+          "false_positive_rate": 0.0006,
+          "false_positive_rate_95": [
+            0.0,
+            0.0014
+          ],
+          "fn": 2197,
+          "fp": 3,
+          "recall": 0.5606,
+          "recall_95": [
+            0.545995,
+            0.5742
+          ],
+          "tn": 4997,
+          "tp": 2803
+        },
+        "rows": 10000
+      }
+    },
+    "logreg": {
+      "http": {
+        "coverage": "insufficient evidence",
+        "distinct_domains_by_label": {
+          "benign": 0,
+          "malicious": 5000
+        },
+        "final_malicious": {
+          "false_positive_rate": null,
+          "false_positive_rate_95": null,
+          "fn": 4840,
+          "fp": 0,
+          "recall": 0.032,
+          "recall_95": [
+            0.0272,
+            0.037
+          ],
+          "tn": 0,
+          "tp": 160
+        },
+        "final_warning": {
+          "false_positive_rate": null,
+          "false_positive_rate_95": null,
+          "fn": 0,
+          "fp": 0,
+          "recall": 1.0,
+          "recall_95": [
+            1.0,
+            1.0
+          ],
+          "tn": 0,
+          "tp": 5000
+        },
+        "model": {
+          "false_positive_rate": null,
+          "false_positive_rate_95": null,
+          "fn": 0,
+          "fp": 0,
+          "recall": 1.0,
+          "recall_95": [
+            1.0,
+            1.0
+          ],
+          "tn": 0,
+          "tp": 5000
+        },
+        "rows": 5000
+      },
+      "https": {
+        "coverage": "historical only",
+        "distinct_domains_by_label": {
+          "benign": 5000,
+          "malicious": 5000
+        },
+        "final_malicious": {
+          "false_positive_rate": 0.0,
+          "false_positive_rate_95": [
+            0.0,
+            0.0
+          ],
+          "fn": 4911,
+          "fp": 0,
+          "recall": 0.0178,
+          "recall_95": [
+            0.014395,
+            0.0214
+          ],
+          "tn": 5000,
+          "tp": 89
+        },
+        "final_warning": {
+          "false_positive_rate": 0.0006,
+          "false_positive_rate_95": [
+            0.0,
+            0.0014
+          ],
+          "fn": 2278,
+          "fp": 3,
+          "recall": 0.5444,
+          "recall_95": [
+            0.5299900000000001,
+            0.558
+          ],
+          "tn": 4997,
+          "tp": 2722
+        },
+        "model": {
+          "false_positive_rate": 0.0,
+          "false_positive_rate_95": [
+            0.0,
+            0.0
+          ],
+          "fn": 3313,
+          "fp": 0,
+          "recall": 0.3374,
+          "recall_95": [
+            0.3246,
+            0.3512
+          ],
+          "tn": 5000,
+          "tp": 1687
+        },
+        "rows": 10000
+      }
+    },
+    "xgb": {
+      "http": {
+        "coverage": "insufficient evidence",
+        "distinct_domains_by_label": {
+          "benign": 0,
+          "malicious": 5000
+        },
+        "final_malicious": {
+          "false_positive_rate": null,
+          "false_positive_rate_95": null,
+          "fn": 4840,
+          "fp": 0,
+          "recall": 0.032,
+          "recall_95": [
+            0.0272,
+            0.037
+          ],
+          "tn": 0,
+          "tp": 160
+        },
+        "final_warning": {
+          "false_positive_rate": null,
+          "false_positive_rate_95": null,
+          "fn": 0,
+          "fp": 0,
+          "recall": 1.0,
+          "recall_95": [
+            1.0,
+            1.0
+          ],
+          "tn": 0,
+          "tp": 5000
+        },
+        "model": {
+          "false_positive_rate": null,
+          "false_positive_rate_95": null,
+          "fn": 0,
+          "fp": 0,
+          "recall": 1.0,
+          "recall_95": [
+            1.0,
+            1.0
+          ],
+          "tn": 0,
+          "tp": 5000
+        },
+        "rows": 5000
+      },
+      "https": {
+        "coverage": "historical only",
+        "distinct_domains_by_label": {
+          "benign": 5000,
+          "malicious": 5000
+        },
+        "final_malicious": {
+          "false_positive_rate": 0.0,
+          "false_positive_rate_95": [
+            0.0,
+            0.0
+          ],
+          "fn": 4818,
+          "fp": 0,
+          "recall": 0.0364,
+          "recall_95": [
+            0.0312,
+            0.0416
+          ],
+          "tn": 5000,
+          "tp": 182
+        },
+        "final_warning": {
+          "false_positive_rate": 0.0578,
+          "false_positive_rate_95": [
+            0.0514,
+            0.06420499999999997
+          ],
+          "fn": 1431,
+          "fp": 289,
+          "recall": 0.7138,
+          "recall_95": [
+            0.7008,
+            0.726
+          ],
+          "tn": 4711,
+          "tp": 3569
+        },
+        "model": {
+          "false_positive_rate": 0.005,
+          "false_positive_rate_95": [
+            0.0032,
+            0.0072
+          ],
+          "fn": 2183,
+          "fp": 25,
+          "recall": 0.5634,
+          "recall_95": [
+            0.5487949999999999,
+            0.577
+          ],
+          "tn": 4975,
+          "tp": 2817
+        },
+        "rows": 10000
+      }
+    }
+  },
+  "source": "phiusiil",
+  "threshold": 0.75
+}

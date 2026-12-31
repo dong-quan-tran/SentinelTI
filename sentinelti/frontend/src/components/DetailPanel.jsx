@@ -1,13 +1,6 @@
 import { useState } from "react";
 
-function formatProbability(value) {
-  if (typeof value !== "number" || Number.isNaN(value)) {
-    return "N/A";
-  }
-  return `${(value * 100).toFixed(1)}%`;
-}
-
-function formatThreshold(value) {
+function formatNumber(value) {
   if (typeof value !== "number" || Number.isNaN(value)) {
     return "N/A";
   }
@@ -34,6 +27,7 @@ export default function DetailPanel({ result }) {
       <div className="detail-panel__grid">
         <article className="detail-card">
           <h3>Decision details</h3>
+          <p className="detail-copy">The score ranks warning signs. It does not measure the chance of harm.</p>
           <dl className="detail-list">
             <div>
               <dt>Final label</dt>
@@ -44,12 +38,12 @@ export default function DetailPanel({ result }) {
               <dd>{result.risk ?? "unknown"}</dd>
             </div>
             <div>
-              <dt>Malicious probability</dt>
-              <dd>{formatProbability(result.prob_malicious)}</dd>
+              <dt>Model score (0–1)</dt>
+              <dd>{formatNumber(result.prob_malicious)}</dd>
             </div>
             <div>
               <dt>Threshold</dt>
-              <dd>{formatThreshold(result.threshold)}</dd>
+              <dd>{formatNumber(result.threshold)}</dd>
             </div>
             <div>
               <dt>Raw model label</dt>
@@ -139,7 +133,7 @@ export default function DetailPanel({ result }) {
         </button>
 
         {showRawJson ? (
-          <pre id="raw-json-panel" className="raw-json-block">
+          <pre id="raw-json-panel" className="raw-json-block" tabIndex={0} role="region" aria-label="Raw scan response">
             {JSON.stringify(result, null, 2)}
           </pre>
         ) : null}

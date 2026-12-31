@@ -1,6 +1,6 @@
 # Improving SentinelTI’s accuracy and usability
 
-**Status: step 1 implemented and tested locally.** Next, make the verdict easier to act on. The model stays unchanged while we build stronger evaluation evidence.
+**Step 3 is in progress.** The [historical replay](model_metrics/HOLDOUT_REPLAY.md) is reproducible. The [external source audit](model_metrics/source_audit_v1/README.md) is complete. Next, restore the protected exclusions and prepare an independent reviewed dataset. Human usability checks remain open. The model stays unchanged while we build stronger evaluation evidence.
 
 [Documentation](README.md) · [Model acceptance policy](model_metrics/model_acceptance.md) · [Deployment checklist](VERCEL_RENDER_DEPLOYMENT.md)
 
@@ -13,8 +13,8 @@ The audit used [revision 94f4afd](https://github.com/dong-quan-tran/SentinelTI/t
 | Two consecutive scans with a delayed AI response | The first scan’s low-risk advice appeared under a high-risk second verdict. | Reproduced with mocked React requests. Fix before adding more AI features. |
 | [Manual examples](../data/manual_eval_urls.csv) scored offline | Of 47 labeled benign, 11 were benign, 30 suspicious and 6 malicious. All 60 labeled malicious triggered warnings, including 58 malicious verdicts. | Deliberately difficult fixtures with DNS unavailable. Seven gray or suspicious rows were excluded. These rates cannot estimate live traffic. |
 | Historical split replay | 92,791 of 135,053 test URLs shared a hostname with training. No exact URL crossed the split. | Report performance on unseen domains separately. Host overlap alone does not explain the errors. |
-| Saved XGBoost model at 0.75 | Replay recall was 98.86% versus [99.08% historically](model_metrics/url_model_xgb_kaggle_20260531_034052.json). Both accuracies round to 99.69%. | Reconcile the 68 additional missed malicious examples before updating claims. |
-| Simulated infrastructure warning | An otherwise low-risk result retained its benign verdict while reporting suspicious infrastructure. | Define how conflicting evidence affects advice and test it explicitly. |
+| Saved XGBoost model at 0.75 | Replay recall was 98.86% versus [99.08% historically](model_metrics/url_model_xgb_kaggle_20260531_034052.json). Both accuracies round to 99.69%. | The classifier default versus the 0.75 cutoff explains all 68 extra misses. |
+| Simulated infrastructure warning | An otherwise low-risk result retained its benign verdict while reporting suspicious infrastructure. | Step 2 now raises that verdict to suspicious and tests the conflict. |
 
 ## 1. Keep advice attached to the right scan
 
@@ -26,12 +26,21 @@ The browser discards the scan on replacement or unmount. The server retains no s
 
 ## 2. Make the verdict easier to act on
 
-**Next change** · [Verdict card](../sentinelti/frontend/src/components/VerdictCard.jsx), [URL form](../sentinelti/frontend/src/components/UrlForm.jsx) and [scoring](../sentinelti/scoring.py)
+**Implementation** · [Verdict card](../sentinelti/frontend/src/components/VerdictCard.jsx), [URL form](../sentinelti/frontend/src/components/UrlForm.jsx) and [scoring](../sentinelti/scoring.py)
 
-- [ ] Show the scanned hostname above the verdict. Hide query values by default. If someone edits the input, clearly distinguish the last result from the unscanned address.
-- [ ] Lead with the recommended action and the strongest supporting evidence. Use “What we checked” for benign results. Move raw model scores and technical notes into details. Avoid presenting the score as a calibrated chance of harm.
-- [ ] Document which infrastructure signals change the verdict and which provide context. Cover failed DNS, unknown reputation, conflicting evidence and successful checks. Keep the label, color, risk and advice consistent across the UI, API and CLI.
-- [ ] Announce scan progress and failures to screen readers. Support keyboard operation, visible focus, long hostnames, narrow screens and retry after a failed request.
+- [x] Show the scanned hostname above the verdict. Hide query values by default. If someone edits the input, clearly distinguish the last result from the unscanned address.
+- [x] Lead with the recommended action and the strongest supporting evidence. Use “What we checked” for benign results. Move raw model scores and technical notes into details. Avoid presenting the score as a calibrated chance of harm.
+- [x] Document which infrastructure signals change the verdict and which provide context. Cover failed DNS, unknown reputation, conflicting evidence and successful checks. Keep the label, color, risk and advice consistent across the UI, API and CLI.
+- [x] Announce scan progress and failures to screen readers. Support keyboard operation, visible focus, long hostnames, narrow screens and retry after a failed request.
+
+[Infrastructure policy](../README.md#how-infrastructure-affects-the-verdict) · [Regression tests](../tests/test_scoring.py) · [API and CLI comparison](../tests/test_api.py)
+
+Local checks on the step 2 branch passed 593 Python tests and 55 frontend tests, ESLint and the production build. Chromium with mocked responses at 320 and 1280 px covered keyboard submission, failure, retry, visible focus, a long hostname, hidden query values and expanding both technical details and raw data without horizontal page overflow.
+
+At both widths, axe found a keyboard issue in the raw response panel. After adding it to the tab order, axe reported no violations in the tested states. Guidepup’s virtual reader exposed the hostname, action and missing DNS check without the hidden query value. Real assistive technology and user testing are still needed.
+
+- [ ] Verify announcements with a screen reader. Check progress, failure, retry, and edits after a scan.
+- [ ] With first-time users, record which host they believe was scanned, what they would do next and which checks were unavailable. Retest any misunderstandings.
 
 Example when DNS fails on an otherwise low-risk scan
 
@@ -42,10 +51,12 @@ Example when DNS fails on an otherwise low-risk scan
 
 ## 3. Establish a repeatable benchmark
 
-This work can run alongside the interface changes. Complete it before selecting a model.
+Run `python -m scripts.replay_holdout` from the project root. Two full offline runs produced identical [aggregate results](model_metrics/holdout_replay.json). Historical groups include errors and domain-level intervals where coverage permits. The independent comparison is still pending.
 
-- [ ] Add an offline evaluation command that records the model hash, feature code revision, dependency versions, dataset fingerprint, split IDs, thresholds and enrichment settings. Compare against the [saved baseline](model_metrics/deployment_baseline.json).
-- [ ] Reconstruct the stratified 30% holdout with seed 42 using the [training code](../sentinelti/ml/train.py). Compare class counts, feature order and predictions with the historical run. Document any unavailable inputs and unresolved differences.
+- [x] Add an offline evaluation command that records the model hash, feature code revision, dependency versions, dataset fingerprint, split IDs, thresholds and enrichment settings. Compare against the [saved baseline](model_metrics/deployment_baseline.json).
+- [x] Reconstruct the stratified 30% holdout with seed 42 using the [training code](../sentinelti/ml/train.py). Compare class counts, feature order and predictions with the historical run. Document any unavailable inputs and unresolved differences.
+- [x] [Compare data sources and the three saved models](model_metrics/source_audit_v1/README.md). All three warned on 1,268 of 1,268 source-labeled benign HTTP examples in the PhreshPhish sample. Keep the model unchanged. These samples are now development evidence.
+- [ ] Restore and verify the two local-only evaluation CSVs in the [reviewed data contract](model_metrics/REVIEWED_SUPPLEMENT_CONTRACT.md). Keep independent evaluation domains out of the training queue.
 - [ ] Freeze a separate reviewed dataset. Track label provenance, reject conflicting duplicates and keep registrable domains separate across training, validation and final test. Reserve later observations for a time-based check when dates permit.
 - [ ] Include observed HTTP and HTTPS URLs, bare domains, deep paths, legitimate sign-ins and redirects. Keep synthetic variants and previously inspected examples in regression tests only.
 - [ ] Report model-only and final-verdict confusion matrices, counts, distinct domains, uncertainty intervals and errors by group. Use fixed DNS and reputation fixtures for comparisons. Report live enrichment separately.

@@ -303,7 +303,7 @@ describe("App AI summary panel", () => {
     await submitUrl(user);
     await user.click(screen.getByRole("button", { name: /generate ai summary/i }));
     expect(await screen.findByText("AI summary unavailable")).toBeInTheDocument();
-    expect(screen.getByText("Looks relatively safe")).toBeInTheDocument();
+    expect(screen.getByText("No strong warning signs in the URL")).toBeInTheDocument();
     expect(fetchAIExplanation).not.toHaveBeenCalled();
   });
 
@@ -370,5 +370,69 @@ describe("App AI summary panel", () => {
     const panel = screen.getByRole("status");
     expect(panel).toHaveAttribute("aria-live", "polite");
     expect(panel).toHaveAttribute("aria-atomic", "true");
+  });
+});
+describe("Scan results", () => {
+  beforeEach(() => {
+    vi.resetAllMocks();
+    setupSuccessfulModelInfo();
+  });
+
+  it.each([
+    ["benign", "low", "safe", "What we checked"],
+    ["suspicious", "medium", "warning", "Why this was flagged"],
+    ["malicious", "high", "danger", "Why this was flagged"],
+  ])("shows the scanned host and %s guidance", async (final_label, risk, tone, heading) => {
+    const url = "https://example.com/path?token=private-value";
+    scoreUrl.mockResolvedValue({
+      ...mockScoreResponse, url, final_label, risk,
+      explanation: { user_action: "Check the sender.", why_flagged: "DNS unavailable." },
+    });
+    const user = userEvent.setup();
+    render(<App />);
+    await submitUrl(user, url);
+    const card = await screen.findByRole("region", { name: "example.com" });
+    expect(card).toHaveClass(`verdict-${tone}`);
+    expect(card).toHaveTextContent(`${final_label} · ${risk} risk`);
+    expect(card).toHaveTextContent("Check the sender.");
+    expect(card).toHaveTextContent(heading);
+    expect(card).toHaveTextContent("DNS unavailable.");
+    expect(screen.getByRole("textbox").value).not.toContain("private-value");
+    expect(screen.queryByText(/model score/i)).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /show technical details/i }));
+    expect(screen.getByText(/model score/i)).toBeVisible();
+    expect(document.body.textContent).not.toContain("private-value");
+    await user.type(screen.getByRole("textbox"), "x");
+    expect(screen.getByText(/address changed/i)).toBeVisible();
+    expect(card).toHaveTextContent("Last scan");
+  });
+
+  it("lets keyboard users scroll the raw response after expanding it", async () => {
+    scoreUrl.mockResolvedValue(mockScoreResponse);
+    const user = userEvent.setup();
+    render(<App />);
+    await submitUrl(user);
+    await user.click(screen.getByRole("button", { name: /show technical details/i }));
+    await user.click(screen.getByRole("button", { name: /show raw response/i }));
+    await user.tab();
+    expect(screen.getByRole("region", { name: "Raw scan response" })).toHaveFocus();
+  });
+
+  it("announces progress and allows keyboard retry without losing the URL", async () => {
+    let rejectScan;
+    scoreUrl.mockImplementationOnce(() => new Promise((_, reject) => { rejectScan = reject; }))
+      .mockResolvedValueOnce(mockScoreResponse);
+    const user = userEvent.setup();
+    render(<App />);
+    await submitUrl(user);
+    expect(screen.getByText("Analyzing URL...")).toHaveAttribute("aria-live", "polite");
+    await act(async () => rejectScan(new Error("offline")));
+    expect(screen.getByRole("alert")).toHaveTextContent("Scan failed");
+    const retry = screen.getByRole("button", { name: "Retry scan" });
+    retry.focus();
+    await user.keyboard("{Enter}");
+    expect(await screen.findByText("Scan complete.")).toBeVisible();
+    expect(screen.getByRole("alert")).toBeEmptyDOMElement();
+    expect(scoreUrl.mock.calls[1][0]).toBe(mockScoreResponse.url);
   });
 });

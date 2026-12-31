@@ -69,7 +69,7 @@ h1 {
   font-size: clamp(2.2rem, 5vw, 4rem);
   line-height: 0.98;
   letter-spacing: -0.05em;
-  max-width: 11ch;
+  max-width: 24ch;
 }
 
 .hero-copy {
@@ -94,7 +94,7 @@ h1 {
 }
 
 .result-grid {
-  grid-template-columns: 1.18fr 0.82fr;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
   margin-top: 20px;
   align-items: start;
 }
@@ -162,13 +162,13 @@ h1 {
   padding: 0 18px;
   border: 0;
   border-radius: var(--radius-sm);
-  color: white;
+  color: #090f1d;
   font-weight: 700;
   cursor: pointer;
   background: linear-gradient(180deg, var(--primary), var(--primary-strong));
 }
 
-.primary-btn:disabled {
+.primary-btn[aria-disabled="true"] {
   opacity: 0.7;
   cursor: wait;
 }
@@ -502,7 +502,7 @@ h1 {
 .detail-panel__grid {
   display: grid;
   gap: 1rem;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
 }
 
 .detail-card {
@@ -589,7 +589,7 @@ h1 {
   .top-grid,
   .result-grid,
   .form-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .primary-btn {
@@ -597,7 +597,7 @@ h1 {
   }
 
   .kv-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .hero-copy {
@@ -707,4 +707,63 @@ h1 {
   .ai-summary-actions .details-toggle {
     width: 100%;
   }
+}
+.app-shell {
+  overflow-wrap: anywhere;
+}
+
+.verdict-card__header > div,
+.detail-panel,
+.detail-panel__raw,
+.url-input {
+  min-width: 0;
+}
+
+.verdict-card__header h2,
+.verdict-card__body h3,
+.verdict-summary {
+  margin: 0.25rem 0;
+}
+
+.scan-caption,
+.model-details summary {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.verdict-badge {
+  flex-shrink: 0;
+}
+
+.verdict-card__actions,
+.model-details {
+  margin-top: 1.25rem;
+}
+
+.model-details summary {
+  cursor: pointer;
+  padding: 0.75rem 0;
+}
+
+.status-line strong {
+  color: #ffd086;
+}
+
+.app-shell :focus-visible {
+  outline: 3px solid #a9d7ff;
+  outline-offset: 4px;
+}
+
+.result-grid .ai-summary-header {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.ai-summary-actions {
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.ai-summary-actions .details-toggle {
+  margin: 0;
 }

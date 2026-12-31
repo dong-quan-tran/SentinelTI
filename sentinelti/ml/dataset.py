@@ -54,16 +54,16 @@ def build_dummy_dataset() -> Tuple[np.ndarray, np.ndarray, List[str]]:
     return X, y, numeric_keys
 
 
-def build_real_dataset(
+def load_real_rows(
     csv_path: str,
     url_column: str = "url",
     label_column: str = "label",
     benign_label_value=0,
     malicious_label_value=1,
     max_samples: int | None = None,
-) -> Tuple[np.ndarray, np.ndarray, List[str]]:
+) -> tuple[list[str], np.ndarray]:
     """
-    Build a dataset from a labeled CSV of URLs.
+    Apply the training filters in source order before extracting features.
     """
 
     df = pd.read_csv(csv_path)
@@ -95,28 +95,27 @@ def build_real_dataset(
         clean_urls.append(u)
         clean_labels.append(lab)
 
-    urls = clean_urls
-    labels = clean_labels
+    return clean_urls, np.asarray(clean_labels, dtype=int)
 
+
+def build_real_dataset(
+    csv_path: str,
+    url_column: str = "url",
+    label_column: str = "label",
+    benign_label_value=0,
+    malicious_label_value=1,
+    max_samples: int | None = None,
+) -> Tuple[np.ndarray, np.ndarray, List[str]]:
+    urls, y = load_real_rows(
+        csv_path, url_column, label_column, benign_label_value, malicious_label_value, max_samples
+    )
     feature_dicts = [extract_features(u) for u in urls]
     numeric_keys = [k for k in feature_dicts[0].keys() if not k.startswith("_")]
 
     X = np.array([[fd[k] for k in numeric_keys] for fd in feature_dicts], dtype=float)
-    y = np.array(labels, dtype=int)
-
-    print(f"Loaded {len(df)} rows from {csv_path}")
-    print(df[label_column].value_counts())
-    print(f"Dropped {len(df) - len(urls)} invalid URLs before feature extraction")
-
-
+    print(f"Loaded {len(urls)} valid rows from {csv_path}")
     return X, y, numeric_keys
 
-    df = df[df[label_column].isin([benign_label_value, malicious_label_value])]
-
-    if df.empty:
-        raise ValueError(
-            f"No rows found matching labels {benign_label_value} / {malicious_label_value} in column '{label_column}'"
-        )
 
 def build_urlhaus_plus_benign_dataset(
     benign_csv_path: str,

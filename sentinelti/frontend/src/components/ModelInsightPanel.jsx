@@ -120,7 +120,7 @@ export default function ModelInsightPanel({ modelInfo, loading, errorMessage }) 
       <div className="panel-label">Model insight</div>
       <h2>{modelMeta.model_type?.toUpperCase?.() || "Unknown"} model</h2>
       <p className="muted-copy">
-        Using the **effective** decision threshold of{" "}
+        Using a decision threshold of{" "}
         <span className="metric-value">{modelMeta.threshold}</span>{" "}
         ({formatThresholdSource(modelMeta.threshold_source)}).
       </p>

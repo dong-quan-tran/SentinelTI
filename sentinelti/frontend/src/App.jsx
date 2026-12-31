@@ -3,7 +3,6 @@ import { scoreUrl } from "./api/scanApi";
 import { fetchAIExplanation } from "./api/aiApi";
 import UrlForm from "./components/UrlForm";
 import VerdictCard from "./components/VerdictCard";
-import DetailPanel from "./components/DetailPanel";
 import ModelInsightPanel from "./components/ModelInsightPanel";
 import ErrorBoundary from "./components/ErrorBoundary";
 import useModelInfo from "./hooks/useModelInfo";
@@ -53,6 +52,9 @@ function getAIFallbackTone(error) {
 export default function App() {
   const { modelInfo, loadingModel, modelInfoError } = useModelInfo();
 
+  const [input, setInput] = useState("");
+  const [submitted, setSubmitted] = useState("");
+  const edited = input.trim() !== submitted;
   const [result, setResult] = useState(null);
   const [loadingScan, setLoadingScan] = useState(false);
   const [status, setStatus] = useState("");
@@ -68,6 +70,7 @@ export default function App() {
   useEffect(() => () => activeScan.current?.abort(), []);
 
   async function handleScan(url) {
+    setSubmitted(url);
     activeScan.current?.abort();
     activeScan.current = new AbortController();
     const { signal } = activeScan.current;
@@ -86,9 +89,9 @@ export default function App() {
       setResult(data);
       setStatus("Scan complete.");
       setStatusKind("success");
-    } catch (error) {
+    } catch {
       if (signal.aborted) return;
-      setStatus(`Scan failed: ${error.message}`);
+      setStatus("Scan failed. Check the address and try again.");
       setStatusKind("error");
     } finally {
       if (!signal.aborted) setLoadingScan(false);
@@ -128,124 +131,121 @@ export default function App() {
     <main className="app-shell">
       <section className="hero">
         <div className="eyebrow">SentinelTI · URL safety checker</div>
-        <h1>Check whether a URL looks safe before you open it.</h1>
-        <p className="hero-copy">
-          SentinelTI combines malicious-URL model scoring with heuristic analysis
-          to give you a simple verdict first and deeper technical detail when you
-          want it.
-        </p>
+        <h1>Check a link before you open it</h1>
       </section>
 
-      <section className="top-grid">
-        <div className="scan-column">
-          <UrlForm onSubmit={handleScan} loading={loadingScan} />
-          <div className={`status-line status-line--${status ? statusKind : modelInfoError ? "error" : statusKind}`}>
-            {loadingModel ? "Loading model info..." : status || modelInfoError}
-          </div>
-        </div>
+      <UrlForm
+        url={input}
+        onChange={setInput}
+        onSubmit={handleScan}
+        loading={loadingScan}
+        retry={statusKind === "error" && !edited}
+      />
+      <div className={`status-line status-line--${statusKind}`} aria-live="polite" aria-atomic="true">
+        {statusKind !== "error" && status}
+        {result && edited && (
+          <strong> The address changed. Scan it to update the result below.</strong>
+        )}
+      </div>
+      <div className="status-error" role="alert">{statusKind === "error" && status}</div>
 
+      {result && (
+        <ErrorBoundary>
+          <section className="result-grid">
+            <VerdictCard result={result} edited={edited} />
+
+            <section
+              className="ai-summary-card card"
+              aria-labelledby="ai-summary-heading"
+            >
+              <div className="section-header-row ai-summary-header">
+                <div>
+                  <h3 id="ai-summary-heading">AI summary</h3>
+                  <p className="ai-summary-note">
+                    Get a simpler explanation of this scan. The verdict stays the same.
+                  </p>
+                </div>
+
+                <div className="ai-summary-actions">
+                  <button
+                    type="button"
+                    className="details-toggle"
+                    onClick={() => setAIExpanded((value) => !value)}
+                    aria-expanded={aiExpanded}
+                    aria-controls="ai-summary-panel"
+                  >
+                    {aiExpanded ? "Hide AI summary" : "Show AI summary"}
+                  </button>
+
+                  <button
+                    type="button"
+                    className="details-toggle secondary"
+                    onClick={handleGenerateAISummary}
+                    disabled={loadingAI || !result?.url || aiFallback.needsRescan}
+                  >
+                    {loadingAI
+                      ? "Generating..."
+                      : aiExplanation
+                        ? "Regenerate summary"
+                        : "Generate AI summary"}
+                  </button>
+                </div>
+              </div>
+
+              {aiExpanded ? (
+                <div
+                  id="ai-summary-panel"
+                  className="ai-summary-panel"
+                  role="status"
+                  aria-live="polite"
+                  aria-atomic="true"
+                >
+                  {loadingAI ? (
+                    <p className="status-muted">
+                      Generating a plain-language AI summary...
+                    </p>
+                  ) : null}
+
+                  {aiError ? (
+                    <div className="ai-fallback-message">
+                      <p className="status-error">{aiFallback.title}</p>
+                      <p className="status-muted">{aiFallback.detail}</p>
+                      {!aiFallback.needsRescan && (
+                        <p className="status-muted">
+                          You can still rely on the deterministic verdict,
+                          explanation, and detailed reasons shown above.
+                        </p>
+                      )}
+                    </div>
+                  ) : null}
+
+                  {!aiExplanation && !loadingAI && !aiError ? (
+                    <p className="status-muted">
+                      Generate a plain-language AI summary for this result when
+                      you want a simpler explanation.
+                    </p>
+                  ) : null}
+
+                  {aiExplanation ? (
+                    <div className="ai-summary-content">
+                      <p>{aiExplanation.summary}</p>
+                      <p>{aiExplanation.guidance}</p>
+                    </div>
+                  ) : null}
+                </div>
+              ) : null}
+            </section>
+          </section>
+        </ErrorBoundary>
+      )}
+      <details className="model-details">
+        <summary>About the model</summary>
         <ModelInsightPanel
           modelInfo={modelInfo}
           loading={loadingModel}
           errorMessage={modelInfoError}
         />
-      </section>
-
-      {result && (
-        <ErrorBoundary>
-          <section className="result-grid">
-            <div className="result-main-column">
-              <VerdictCard result={result} />
-
-              <section
-                className="ai-summary-card card"
-                aria-labelledby="ai-summary-heading"
-              >
-                <div className="section-header-row ai-summary-header">
-                  <div>
-                    <h3 id="ai-summary-heading">AI summary</h3>
-                    <p className="ai-summary-note">
-                      Optional plain-language rewrite of the deterministic
-                      explanation. It does not change the score, threshold, risk,
-                      or final label.
-                    </p>
-                  </div>
-
-                  <div className="ai-summary-actions">
-                    <button
-                      type="button"
-                      className="details-toggle"
-                      onClick={() => setAIExpanded((value) => !value)}
-                      aria-expanded={aiExpanded}
-                      aria-controls="ai-summary-panel"
-                    >
-                      {aiExpanded ? "Hide AI summary" : "Show AI summary"}
-                    </button>
-
-                    <button
-                      type="button"
-                      className="details-toggle secondary"
-                      onClick={handleGenerateAISummary}
-                      disabled={loadingAI || !result?.url || aiFallback.needsRescan}
-                    >
-                      {loadingAI
-                        ? "Generating..."
-                        : aiExplanation
-                          ? "Regenerate summary"
-                          : "Generate AI summary"}
-                    </button>
-                  </div>
-                </div>
-
-                {aiExpanded ? (
-                  <div
-                    id="ai-summary-panel"
-                    className="ai-summary-panel"
-                    role="status"
-                    aria-live="polite"
-                    aria-atomic="true"
-                  >
-                    {loadingAI ? (
-                      <p className="status-muted">
-                        Generating a plain-language AI summary...
-                      </p>
-                    ) : null}
-
-                    {aiError ? (
-                      <div className="ai-fallback-message">
-                        <p className="status-error">{aiFallback.title}</p>
-                        <p className="status-muted">{aiFallback.detail}</p>
-                        {!aiFallback.needsRescan && (
-                          <p className="status-muted">
-                            You can still rely on the deterministic verdict,
-                            explanation, and detailed reasons shown above.
-                          </p>
-                        )}
-                      </div>
-                    ) : null}
-
-                    {!aiExplanation && !loadingAI && !aiError ? (
-                      <p className="status-muted">
-                        Generate a plain-language AI summary for this result when
-                        you want a simpler explanation.
-                      </p>
-                    ) : null}
-
-                    {aiExplanation ? (
-                      <div className="ai-summary-content">
-                        <p>{aiExplanation.summary}</p>
-                        <p>{aiExplanation.guidance}</p>
-                      </div>
-                    ) : null}
-                  </div>
-                ) : null}
-              </section>
-            </div>
-
-            <DetailPanel result={result} />
-          </section>
-        </ErrorBoundary>
-      )}
+      </details>
     </main>
   );
 }

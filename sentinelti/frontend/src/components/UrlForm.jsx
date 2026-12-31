@@ -1,12 +1,13 @@
 import { useState } from "react";
 
-export default function UrlForm({ onSubmit, loading }) {
-  const [url, setUrl] = useState("");
+export default function UrlForm({ url, onChange, onSubmit, loading, retry }) {
+  const [editing, setEditing] = useState(false);
 
   function handleSubmit(event) {
     event.preventDefault();
     const trimmed = url.trim();
-    if (!trimmed) return;
+    if (!trimmed || loading) return;
+    event.nativeEvent.submitter?.focus();
     onSubmit(trimmed);
   }
 
@@ -23,20 +24,22 @@ export default function UrlForm({ onSubmit, loading }) {
           type="text"
           placeholder="https://example.com/login"
           maxLength={4096}
-          value={url}
-          onChange={(e) => setUrl(e.target.value)}
+          required
+          value={editing ? url : url.replace(/[?#].*$/, "…")}
+          onFocus={() => setEditing(true)}
+          onBlur={() => setEditing(false)}
+          onChange={(e) => onChange(e.target.value)}
           autoComplete="off"
           spellCheck="false"
         />
-        <button className="primary-btn" type="submit" disabled={loading}>
-          {loading ? "Scanning..." : "Scan URL"}
+        <button className="primary-btn" type="submit" aria-disabled={loading}>
+          {loading ? "Scanning..." : retry ? "Retry scan" : "Scan URL"}
         </button>
       </div>
 
       <p className="helper-text">
-        Paste a suspicious link here instead of opening it directly. A benign
-        result is not a guarantee that a URL is safe. Do not submit links that
-        contain passwords, access tokens, or other private information.
+        Leave out passwords, access tokens, and private links. A low-risk result
+        does not guarantee a link is safe.
       </p>
     </form>
   );

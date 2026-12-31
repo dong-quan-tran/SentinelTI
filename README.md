@@ -272,16 +272,16 @@ Example response:
   "final_label": "benign",
   "risk": "low",
   "reasons": [
-    "Model predicts benign with probability 0.98 (malicious probability 0.02).",
-    "No strong malicious indicators detected by model or heuristics."
+    "Model score 0.02 on a scale from 0 to 1.",
+    "No strong warning signs in the URL itself."
   ],
   "explanation": {
     "summary": "This URL currently appears low risk, although no automated check is perfect.",
-    "why_flagged": "The machine-learning model found relatively few malicious patterns.",
-    "user_action": "Proceed carefully and still verify the domain manually before sharing sensitive information.",
+    "why_flagged": "The model and URL checks found no strong warning signs. We found an IP address, but its reputation is unknown.",
+    "user_action": "Verify the domain before signing in or sharing personal information.",
     "technical_notes": [
-      "Model predicts benign with probability 0.98 (malicious probability 0.02).",
-      "No strong malicious indicators detected by model or heuristics."
+      "Model score 0.02 on a scale from 0 to 1.",
+      "No strong warning signs in the URL itself."
     ],
     "risk": "low",
     "final_label": "benign"
@@ -314,10 +314,10 @@ Example response:
 ```json
 {
   "summary": "This URL currently appears low risk, although no automated check is perfect.",
-  "why_flagged": "The machine-learning model found relatively few malicious patterns.",
-  "user_action": "Proceed carefully and still verify the domain manually before sharing sensitive information.",
+  "why_flagged": "The model and URL checks found no strong warning signs. We found an IP address, but its reputation is unknown.",
+  "user_action": "Verify the domain before signing in or sharing personal information.",
   "technical_notes": [
-    "No strong malicious indicators detected by model or heuristics."
+    "No strong warning signs in the URL itself."
   ],
   "risk": "low",
   "final_label": "benign"
@@ -350,7 +350,7 @@ SentinelTI combines model output and deterministic enrichment in one scoring pat
    - Extracts lexical and structural URL features, including length, entropy, subdomain depth, host patterns, special characters, path patterns, protocol, risky keywords, and IP-host indicators.
 
 2. **Machine-learning prediction**
-   - Uses the preferred model artifact, currently XGBoost, to calculate malicious probability.
+   - Uses the preferred model artifact, currently XGBoost, to rank patterns associated with malicious URLs. The legacy field `prob_malicious` is a score from 0 to 1. It is not a calibrated chance of harm.
 
 3. **Heuristic analysis**
    - Applies deterministic rules for suspicious patterns such as direct IP hosts, login or verification keywords, deep paths, uncommon TLDs, encoded characters, look-alike domains, and known homoglyph patterns.
@@ -359,10 +359,23 @@ SentinelTI combines model output and deterministic enrichment in one scoring pat
    - Resolves hostnames, classifies resolved IPs, and checks local IP reputation data when applicable.
 
 5. **Risk fusion**
-   - Combines model probability and deterministic signals into `benign`, `suspicious`, or `malicious` labels with `low`, `medium`, or `high` risk levels.
+   - Combines the model score and deterministic signals into `benign`, `suspicious`, or `malicious` labels with `low`, `medium`, or `high` risk levels.
 
 6. **Explanation generation**
    - Produces stable, human-readable reasons, technical notes, and user-action guidance from the deterministic result.
+
+### How infrastructure affects the verdict
+
+The API, browser and CLI use the same final verdict. The raw model label can differ from it.
+
+| Observation | Effect on the final verdict |
+| --- | --- |
+| The IP matches the local warning list, or a host that is not explicitly internal resolves to a private or loopback address | Raise benign to suspicious (medium risk), even for a trusted domain. Keep existing suspicious and malicious verdicts. |
+| The input itself is internal, such as localhost | URL rules still apply. Resolving to a local address adds no extra warning by itself. |
+| DNS fails or is skipped | Explain which checks were unavailable. Keep the URL-based verdict. |
+| An IP is available but its reputation is unknown | Report the gap. An unlisted address may still be unsafe. |
+
+The browser hides query values outside editing. Plain-text CLI results show the host, verdict and advice. The browser’s raw response, JSON and CSV exports can include the full URL. Keep secrets out of submissions.
 
 ## Model evaluation
 
