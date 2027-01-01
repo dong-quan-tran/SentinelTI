@@ -1,6 +1,6 @@
 # HTTP homepage review queue
 
-**Collection snapshot** — the original queues remain unlabeled. See [batch 001](#batch-001), [batch 002](#batch-002), [batch 003](#batch-003), [batch 004](#batch-004) and [batch 005](#batch-005), plus [batch 007](#batch-007), for subsequent decisions. The [previous candidate](../HTTP_COVERAGE_V1.md) included no plain HTTP homepages. This queue preserves original HTTP URLs from active Research Organization Registry records. Collection itself used offline records only.
+**Collection snapshot** — the original queues remain unlabeled. See [batch 001](#batch-001), [batch 002](#batch-002), [batch 003](#batch-003), [batch 004](#batch-004), [batch 005](#batch-005), [batch 006](#batch-006) and [batch 007](#batch-007) for subsequent decisions. The [previous candidate](../HTTP_COVERAGE_V1.md) included no plain HTTP homepages. This queue preserves original HTTP URLs from active Research Organization Registry records. Collection itself used offline records only.
 
 ## Coverage
 
@@ -95,7 +95,22 @@ The loader accepted batch 005 alone and 133 distinct domains from batches 001, 0
 
 ## Batch 006
 
-Parked with 333 homepage checks pending after proxy failures. No labels were assigned. See the [handoff](../../HANDOFF.md#current-decision-and-next-step).
+**50 retained for experimental use, 450 withheld.** [Counts and fingerprints](batch_006.json) cover positions 2,501–3,000. The approvals span 38 country codes and include six healthcare organizations and ten nonprofits. Categories below overlap.
+
+| Category | Reviewed | Approved |
+| --- | ---: | ---: |
+| Business | 68 | 2 |
+| Apex | 147 | 14 |
+| Both | 23 | 0 |
+| Either or both | 192 | 16 |
+
+The initial records review withheld 167. After two rounds of Cloud proxy errors, a private Kaggle CPU run rebuilt the remaining 333 from the pinned public registry. The job output matched its checksum. All 333 original URLs, registry IDs, names and directory flags matched the checkpoint. The review checked the additional legal names separately.
+
+There were 84 repeat checks. Each approval required historical registry continuity, corroborating directory evidence, a permanent same-host HTTPS root upgrade, a stable HTML title and a full registered name or documented alias in both samples. Two of nine businesses reaching the repeat check passed using registry aliases. Six lacked matching names and one repeat was inconclusive. Three Global LEI Index records matched active entities and country codes, but two homepages redirected outside policy and one lacked a confirmed HTTPS page. One retained company disclosed insolvency proceedings. Its registered alias and identity matched both samples.
+
+The 75 unconfirmed requests included 45 name resolution failures. All inconclusive records stay unlabeled. GRID and ROR can share upstream data. Short repeat intervals and caching limit the evidence. The AI review does not establish current site safety or financial health.
+
+This batch finished after batch 007. The loader accepted 50 separately and 224 distinct domains across batches 001, 002, 004, 005, 006 and 007 together. The 51 batch 003 approvals still need their private archive for joint validation. No training ran.
 
 ## Batch 007
 

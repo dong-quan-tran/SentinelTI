@@ -1,0 +1,136 @@
+{
+  "apex_decisions": {
+    "ambiguous_content": 3,
+    "approved_for_experiment": 14,
+    "circular_evidence": 4,
+    "directory_variation": 23,
+    "identity_discrepancy": 2,
+    "identity_unresolved": 7,
+    "indirect_or_temporary": 3,
+    "insufficient_directory_evidence": 15,
+    "no_confirmed_https_page": 18,
+    "no_directory_citation": 7,
+    "no_historical_match": 10,
+    "redirect_outside_policy": 20,
+    "second_check_inconclusive": 1,
+    "unconfirmed": 20
+  },
+  "approved": {
+    "countries": 38,
+    "domains": 50,
+    "host_type": {
+      "apex": 14,
+      "subdomain": 36
+    },
+    "sector": {
+      "archive": 2,
+      "company": 2,
+      "education": 16,
+      "facility": 4,
+      "government": 4,
+      "healthcare": 6,
+      "nonprofit": 10,
+      "other": 6
+    }
+  },
+  "batch": "Positions 2501 to 3000, one-based, original queue order",
+  "business_decisions": {
+    "ambiguous_content": 1,
+    "approved_for_experiment": 2,
+    "circular_evidence": 6,
+    "directory_variation": 5,
+    "identity_unresolved": 6,
+    "indirect_or_temporary": 2,
+    "insufficient_directory_evidence": 7,
+    "no_confirmed_https_page": 9,
+    "no_historical_match": 1,
+    "redirect_outside_policy": 21,
+    "second_check_inconclusive": 1,
+    "unconfirmed": 7
+  },
+  "collection": {
+    "gleif_matches": 3,
+    "matched_records": 333,
+    "output_sha256": "751d686b2d68678183281c080067bab3c15ac5b49cecdb7f54b64af00a0b4a5d",
+    "pending_checkpoint_sha256": "6d6e04a66f2486630180129b8dc3eb21c03c3bf480154b11b3ec02a03b679cca",
+    "prior_withheld": 167,
+    "runner": "private Kaggle CPU",
+    "workflow_run": 53070676838
+  },
+  "coverage": {
+    "countries": 118,
+    "domains": 500,
+    "host_type": {
+      "apex": 147,
+      "subdomain": 353
+    },
+    "sector": {
+      "archive": 15,
+      "company": 68,
+      "education": 142,
+      "facility": 54,
+      "funder": 2,
+      "government": 47,
+      "healthcare": 59,
+      "nonprofit": 62,
+      "other": 51
+    }
+  },
+  "csv_sha256": "48f3e9344365552a18d6c1c92146de1aa8a8f9c3881deebdeb197a1606ed899f",
+  "current_safety_verified": false,
+  "decisions": {
+    "ambiguous_content": 7,
+    "approved_for_experiment": 50,
+    "circular_evidence": 7,
+    "directory_variation": 62,
+    "identity_discrepancy": 4,
+    "identity_unresolved": 28,
+    "indirect_or_temporary": 12,
+    "insufficient_directory_evidence": 39,
+    "no_confirmed_https_page": 65,
+    "no_directory_citation": 31,
+    "no_historical_match": 28,
+    "redirect_outside_policy": 91,
+    "second_check_inconclusive": 1,
+    "unconfirmed": 75
+  },
+  "historical_matches": 472,
+  "history_sha256": "07a1c16c44a2d7ef60c1f21dc8fae9cf2820d289861f1c5a672b7e100518d973",
+  "ledger_sha256": "004504f04d6cebd2d576e4888534967439f57e8cdac4f62aba2244ecd667fd29",
+  "manifest_sha256": "9152f393f4357b5a42c6b893036057ccb9ebc39bdbc103c053bdb568ca626572",
+  "policy": "Original ROR HTTP homepage listed in 2024 and 2026 for same organization, secondary directory, permanent same-host HTTPS root redirect on two reads, stable title, matching full identity in page text and no unresolved discrepancy. Experimental assumption only.",
+  "priority_sector_approvals": 2,
+  "priority_union": {
+    "approved": 16,
+    "reviewed": 192
+  },
+  "protected_and_reserved_overlap": 0,
+  "public_homepages_checked": 333,
+  "queue_sha256": "1a6faba394133bb0e92d4a0f946b58bf10827e1f824dff536f816e0c4208b803",
+  "repeat_checks": 84,
+  "reviewed_at": "2027-01-01T01:46:16.233108+00:00",
+  "reviewer": "OpenAI Codex (AI review, batch 006)",
+  "training_run": false,
+  "verified_batches_001_002_004_005_006_007": {
+    "apex": 69,
+    "csv_sha256": "e146b852e7991dbd243adfeb387be01737d2b1914c0c01e670d0561c1f26e22c",
+    "manifest_sha256": "1cc386d55f3b26c4c76e2f266cc60aadfe3f78be051aac7021c9e306adcc003c",
+    "sector": {
+      "archive": 11,
+      "company": 4,
+      "education": 76,
+      "facility": 18,
+      "government": 15,
+      "healthcare": 23,
+      "nonprofit": 48,
+      "other": 29
+    },
+    "unique_domains": 224
+  },
+  "wikidata": {
+    "entities": 500,
+    "registry_only_references": 22,
+    "via_reverse_lookup": 303
+  },
+  "withheld": 450
+}
