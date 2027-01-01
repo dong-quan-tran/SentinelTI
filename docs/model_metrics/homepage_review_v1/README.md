@@ -1,6 +1,6 @@
 # HTTP homepage review queue
 
-**Collection snapshot** — the original queues remain unlabeled. See [batch 001](#batch-001), [batch 002](#batch-002), [batch 003](#batch-003) and [batch 004](#batch-004) for subsequent decisions. The [previous candidate](../HTTP_COVERAGE_V1.md) included no plain HTTP homepages. This queue preserves original HTTP URLs from active Research Organization Registry records. Collection itself used offline records only.
+**Collection snapshot** — the original queues remain unlabeled. See [batch 001](#batch-001), [batch 002](#batch-002), [batch 003](#batch-003), [batch 004](#batch-004) and [batch 005](#batch-005) for subsequent decisions. The [previous candidate](../HTTP_COVERAGE_V1.md) included no plain HTTP homepages. This queue preserves original HTTP URLs from active Research Organization Registry records. Collection itself used offline records only.
 
 ## Coverage
 
@@ -74,18 +74,37 @@ The review attempted 347 public homepage checks and 106 repeats. It required a d
 
 The loader accepted batch 004 alone and 106 unique domains from batches 001, 002 and 004 together. Both earlier archives passed fingerprint checks. Across four reports, 157 of 2,000 passed, including 63 apex hosts. The batch 003 archive was unavailable here, so the four batches still need joint validation. No training ran.
 
+## Batch 005
+
+**27 retained for experimental use, 473 withheld.** [Counts and fingerprints](batch_005.json) cover positions 2,001–2,500. The approvals span 24 country codes. Codex reviewed businesses and apex hosts first within the original batch. The categories overlap.
+
+| Category | Reviewed | Approved |
+| --- | ---: | ---: |
+| Business | 31 | 0 |
+| Apex | 165 | 10 |
+| Both | 14 | 0 |
+| Either or both | 182 | 10 |
+
+Seven businesses reached a second check. One repeat was inconclusive. The other six had stable titles but lacked an exact registered name or documented label in both samples. Several registry names include a country in parentheses. We kept those qualifiers and withheld all six. The next review should seek additional documented legal names for businesses.
+
+All 500 passed the project and reserved domain exclusions. The 2024 registry matched 465 by organization ID, country and HTTP host. None had Hipo or CISA support in the original queue. The review checked Wikidata website statements for corroboration, excluding ROR-only citations. Some sources trace back to GRID and share history with ROR.
+
+Of 500 records, 196 stopped at the records check. Codex attempted 304 public homepages and 79 repeats. Approvals required a direct permanent redirect to the same host’s HTTPS root, a stable HTML title and a full name or documented alias in both samples. One page had unrelated content despite matching the expected name. Two others had conflicting organization names. All three stayed unlabeled. Short repeat intervals and proxy caching limit these checks. The AI review does not establish current safety.
+
+The loader accepted batch 005 alone and 133 distinct domains from batches 001, 002, 004 and 005 together. The five reports total 184 approvals out of 2,500, including 73 apex hosts. The batch 003 archive remains unavailable here. Joint validation across all five is pending. No training ran.
+
 ## Resume a review
 
-For batch 005, run this from the project root with the original private inputs. Use a fresh output directory outside the checkout.
+For batch 006, run this from the project root with the original private inputs. Use a fresh output directory outside the checkout.
 
 ```sh
 python -m scripts.resume_homepage_review \
-  ../homepage-data/final-a/review.jsonl ../homepage-data/batch-005 \
-  --batch 5 --archives ../homepage-data/review500/batch-001-private.zip \
+  ../homepage-data/final-a/review.jsonl ../homepage-data/batch-006 \
+  --batch 6 --archives ../homepage-data/review500/batch-001-private.zip \
   ../homepage-data/review1000/batch-002-private.zip
 ```
 
-The command verifies the review queue against the published SHA-256 before slicing positions 2,001–2,500. It checks the two ledgers, the individual CSVs and manifests, and the combined CSV and manifest by content inside the archives. It does not check unrelated ZIP members. Omit `--archives` to prepare new reviews without reusing previous approvals. Recover and verify both archives before reusing those approvals.
+The command verifies the review queue against the published SHA-256 before slicing positions 2,501–3,000. It checks the two ledgers, the individual CSVs and manifests, and the combined CSV and manifest by content inside the archives. It does not check unrelated ZIP members. Omit `--archives` to prepare new reviews without reusing previous approvals. Recover and verify both archives before reusing those approvals.
 
 The private `candidates.jsonl` keeps the original one-based position. Companies and healthcare organizations come first, with apex hosts first within each priority group. Only aggregate counts and a fingerprint go to stdout. The command never visits sites or labels records. Follow the review process below and record decisions against the original positions. Increment the batch number only after completing the current batch.
 

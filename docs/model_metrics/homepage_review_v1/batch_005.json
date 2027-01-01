@@ -1,0 +1,123 @@
+{
+  "apex_decisions": {
+    "approved_for_experiment": 10,
+    "circular_evidence": 3,
+    "directory_variation": 31,
+    "identity_unresolved": 14,
+    "indirect_or_temporary": 3,
+    "insufficient_directory_evidence": 16,
+    "no_confirmed_https_page": 29,
+    "no_directory_citation": 7,
+    "no_historical_match": 18,
+    "redirect_outside_policy": 21,
+    "second_check_inconclusive": 10,
+    "unconfirmed": 3
+  },
+  "approved": {
+    "countries": 24,
+    "domains": 27,
+    "host_type": {
+      "apex": 10,
+      "subdomain": 17
+    },
+    "sector": {
+      "archive": 3,
+      "education": 8,
+      "facility": 5,
+      "healthcare": 2,
+      "nonprofit": 6,
+      "other": 3
+    }
+  },
+  "batch": "Positions 2001 to 2500, one-based, original queue order",
+  "business_decisions": {
+    "ambiguous_content": 2,
+    "circular_evidence": 2,
+    "directory_variation": 1,
+    "identity_unresolved": 6,
+    "indirect_or_temporary": 1,
+    "insufficient_directory_evidence": 3,
+    "no_confirmed_https_page": 8,
+    "no_historical_match": 2,
+    "redirect_outside_policy": 4,
+    "second_check_inconclusive": 1,
+    "unconfirmed": 1
+  },
+  "coverage": {
+    "countries": 136,
+    "domains": 500,
+    "host_type": {
+      "apex": 165,
+      "subdomain": 335
+    },
+    "sector": {
+      "archive": 24,
+      "company": 31,
+      "education": 107,
+      "facility": 55,
+      "funder": 3,
+      "government": 66,
+      "healthcare": 67,
+      "nonprofit": 82,
+      "other": 65
+    }
+  },
+  "csv_sha256": "cffdba5ca09763c3e1591881bbcf94d06c8beae2420568a4c335c97ff16e52fd",
+  "current_safety_verified": false,
+  "decisions": {
+    "ambiguous_content": 5,
+    "approved_for_experiment": 27,
+    "circular_evidence": 12,
+    "directory_variation": 67,
+    "identity_unresolved": 33,
+    "indirect_or_temporary": 18,
+    "insufficient_directory_evidence": 46,
+    "no_confirmed_https_page": 99,
+    "no_directory_citation": 36,
+    "no_historical_match": 35,
+    "organization_name_discrepancy": 2,
+    "redirect_outside_policy": 84,
+    "second_check_inconclusive": 16,
+    "unconfirmed": 19,
+    "unrelated_content": 1
+  },
+  "historical_matches": 465,
+  "history_sha256": "07a1c16c44a2d7ef60c1f21dc8fae9cf2820d289861f1c5a672b7e100518d973",
+  "ledger_sha256": "4083f0f46c9df566b2f5d5e5365bc7a7ab1c6f89882196e4464e57c44182ae47",
+  "manifest_sha256": "5c596bbb78db73f46357a4acd9f6daf4fa172853b8404d15ef6767abb5272681",
+  "policy": "Original ROR HTTP homepage listed in 2024 and 2026 for same organization, secondary directory, permanent same-host HTTPS root redirect on two reads, stable title, matching full identity in page text and no unresolved discrepancy. Experimental assumption only.",
+  "priority_sector_approvals": 0,
+  "priority_union": {
+    "approved": 10,
+    "reviewed": 182
+  },
+  "protected_and_reserved_overlap": 0,
+  "public_homepages_checked": 304,
+  "queue_sha256": "1a6faba394133bb0e92d4a0f946b58bf10827e1f824dff536f816e0c4208b803",
+  "repeat_checks": 79,
+  "reviewed_at": "2027-01-01T01:08:50.347047+00:00",
+  "reviewer": "OpenAI Codex (AI review, batch 005)",
+  "training_run": false,
+  "verified_batches_001_002_004_005": {
+    "apex": 46,
+    "csv_sha256": "f862d9e8fd2b0f1695ec1338710f1af8f0b073f0e279a845ffa06940f0ec023a",
+    "manifest_sha256": "c4e9824f57496656606aa34870bef86bd8b8715bed1ff9c33353fc612912af84",
+    "sector": {
+      "archive": 9,
+      "company": 2,
+      "education": 44,
+      "facility": 11,
+      "government": 9,
+      "healthcare": 11,
+      "nonprofit": 28,
+      "other": 19
+    },
+    "unique_domains": 133
+  },
+  "wikidata": {
+    "entities": 500,
+    "registry_only_references": 31,
+    "via_reverse_lookup": 307
+  },
+  "withheld": 473
+}
